@@ -1,0 +1,26 @@
+.wrapper {
+  width: min(100vw, calc(100dvh * 16 / 9));
+  background: #000000;
+  overflow: hidden;
+  padding: 1.5vh 0;
+  margin: 0 auto;
+}
+
+.track {
+  display: flex;
+  gap: 2.4vw;
+  width: max-content;
+  animation: scroll 20s linear infinite;
+}
+
+.icon {
+  width: 2.8vw;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

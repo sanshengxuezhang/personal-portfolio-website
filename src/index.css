@@ -1,0 +1,65 @@
+/* ============================================
+   Design Tokens — extracted from Figma
+   作品网站首页 (node 61:1637, 1920×1080)
+   All font sizes use cqw (container query width units)
+   relative to the 16:9 canvas container.
+   ============================================ */
+
+:root {
+  /* -- Colors -- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-accent: rgb(255, 119, 0);
+
+  /* -- Typography -- */
+  --font-primary: 'Arial', 'Helvetica Neue', sans-serif;
+  --font-display: 'Monoton', cursive;
+}
+
+/* -- Reset -- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  background: var(--color-black);
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-y: hidden;
+  font-family: var(--font-primary);
+  background: var(--color-black);
+  color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.scrollable {
+  overflow-y: auto;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Utility: visually hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

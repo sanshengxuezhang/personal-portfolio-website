@@ -1,0 +1,23 @@
+/*
+ * Background video — fills the 16:9 canvas completely.
+ * Native 1920×1080, centered, no stretching.
+ */
+
+.container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--color-black);
+  /* Force GPU compositing layer for smooth frame presentation */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+

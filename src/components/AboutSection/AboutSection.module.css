@@ -1,0 +1,305 @@
+/*
+ * About Section — Figma node 239:10.
+ * ALL sizes in cqw — scales proportionally with canvas via container-type.
+ * Reference: 1920px canvas → 1cqw = 19.2px
+ */
+.container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  max-width: 88.021cqw;       /* 1690/1920*100 */
+  margin: 0 auto;
+  padding: 0.625cqw 5.99cqw 0 3.386cqw; /* top right bottom left: 12px, 115px, 0, 65px */
+  display: flex;
+  flex-direction: column;
+  gap: 10.417cqw;              /* 200/1920*100 */
+}
+
+.sectionTitle {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 3.333cqw;         /* 64/1920*100 — Figma: 64px Bold */
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  text-align: left;
+}
+
+.logo {
+  position: absolute;
+  top: -1.042cqw;              /* -20/1920*100 */
+  right: -2.0835cqw;          /* -40/1920*100 */
+  width: 8.854cqw;             /* 170/1920*100 */
+  height: auto;
+}
+
+/* ========== About Me ========== */
+.aboutBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6.25cqw;                /* 120/1920*100 */
+  position: relative;
+}
+
+.profileRow {
+  display: flex;
+  align-items: center;
+  gap: 11.719cqw;              /* 225/1920*100 */
+}
+
+.avatar {
+  width: 15.625cqw;            /* 300/1920*100 */
+  height: 20.781cqw;           /* 399/1920*100 */
+  border-radius: 0.833cqw;     /* 16/1920*100 */
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #333;
+}
+
+.aboutRight {
+  display: flex;
+  flex-direction: column;
+  gap: 3.906cqw;               /* 75/1920*100 */
+  width: 61.458cqw;            /* 1180/1920*100 */
+  margin-left: 1.823cqw;       /* 35/1920*100 */
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6.25cqw;                /* 120/1920*100 */
+  flex-wrap: nowrap;
+}
+
+.nameText {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 2.5cqw;           /* 48/1920*100 — matching 视觉设计总监 */
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.titleText {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 2.5cqw;           /* 48/1920*100 */
+  font-weight: 400;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bioText {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 1.458cqw;         /* 28/1920*100 */
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.8;
+  letter-spacing: 0.0375em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* ========== Handwriting Image ========== */
+.skillsBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.handwritingImg {
+  width: 100%;
+  max-width: 83.854cqw;        /* 1611/1920*100 — Figma Group 8 width */
+  height: auto;
+  display: block;
+}
+
+/* (keep old quote styles in case referenced elsewhere) */
+.quoteRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12.76cqw;               /* 245/1920*100 — English→Chinese offset */
+}
+
+.quoteEnglish {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 6.667cqw;         /* 128/1920*100 — Figma: 128px Bold */
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 7.813cqw;       /* 150/1920*100 */
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+.quoteRow.quoteVisible .quoteEnglish {
+  animation: quoteSlideInLeft 0.8s ease-out forwards;
+}
+
+.quoteEnglishFaded {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.quoteChinese {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 5cqw;             /* 96/1920*100 — Figma: 96px Regular */
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 7.813cqw;       /* 150/1920*100 */
+  letter-spacing: 10.42%;
+  margin: 0;
+  margin-left: -2.604cqw;      /* -50/1920*100 */
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.quoteRow.quoteVisible .quoteChinese {
+  animation: quoteSlideInRight 0.7s ease-out 0.15s forwards;
+}
+
+@keyframes quoteSlideInLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes quoteSlideInRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ========== Work Experience ========== */
+.experienceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6.25cqw;                /* 120/1920*100 — Figma title→content gap */
+  margin-top: 1.823cqw;        /* 35/1920*100 */
+}
+
+/* Container: relative for absolute timeline track */
+.expContainer {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+/* === Single vertical line === */
+.timelineBar {
+  position: absolute;
+  left: 0.78cqw;               /* 15/1920*100 — center of 30px dot */
+  top: 0.938cqw;               /* half dot from first row top */
+  bottom: 0.938cqw;            /* half dot from last row bottom */
+  width: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 0;
+}
+
+/* === Rows container === */
+.expRows {
+  display: flex;
+  flex-direction: column;
+  gap: 6.25cqw;                /* 120/1920*100 */
+  flex: 1;
+  margin-left: 9.115cqw;       /* 175/1920*100 */
+  position: relative;
+}
+
+/* === Each experience row === */
+.expRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 15.885cqw;              /* 305/1920*100 */
+  position: relative;
+}
+
+/* === Dot + line system === */
+.timelineDot {
+  display: block;
+  width: 1.563cqw;             /* 30/1920*100 */
+  height: 1.563cqw;            /* 30/1920*100 */
+  border-radius: 50%;
+  background: #05B8FF;
+  box-shadow: 0 0 0.26cqw rgba(5, 184, 255, 0.3);  /* smaller glow */
+  flex-shrink: 0;
+  position: absolute;
+  left: -9.115cqw;             /* -175/1920*100 — dot center at container x=15px */
+  top: 0.417cqw;
+  z-index: 2;
+}
+
+
+/* Left part: year + job title */
+.expRowTimeline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.823cqw;               /* 35/1920*100 */
+  width: 13.021cqw;            /* 250/1920*100 */
+  flex-shrink: 0;
+  margin-left: 6.51cqw;        /* 125/1920*100 */
+}
+
+/* Year: 36px Regular, white — line-height matches company name for baseline align */
+.timelineYear {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 1.875cqw;         /* 36/1920*100 */
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.0333em;
+  line-height: 2.5cqw;         /* 48/1920*100 — aligns with companyName */
+  white-space: nowrap;
+}
+
+/* Job title: 32px Regular, 50% white */
+.timelineJob {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 1.667cqw;         /* 32/1920*100 */
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.0375em;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Right part: company name + description */
+.expRowContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.563cqw;               /* 30/1920*100 */
+  flex: 1;
+  min-width: 46.25cqw;         /* 888/1920*100 — prevent text reflow */
+  width: 46.25cqw;             /* 888/1920*100 — fixed width locks line breaks */
+}
+
+/* Company name: 32px Regular, white */
+.companyName {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 1.667cqw;         /* 32/1920*100 */
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.0375em;
+  line-height: 2.5cqw;         /* 48/1920*100 — matches timelineYear for baseline alignment */
+  white-space: nowrap;
+}
+
+/* Description: 20px ExtraLight, 50% white */
+.expDetail {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: 1.042cqw;         /* 20/1920*100 — Figma 20px */
+  font-weight: 100;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+  line-height: 1.823cqw;       /* 35/1920*100 — roomy line-height */
+  margin: 0;
+  text-align: left;
+}

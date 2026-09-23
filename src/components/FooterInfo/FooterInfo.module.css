@@ -1,0 +1,41 @@
+/*
+ * Footer bar — "个人作品集" left, "2015-2026" right.
+ * Figma: y=952 → 88.15% from top.
+ * Left at x=111 (5.78%), right at x=1672 → 6.93% from right edge.
+ */
+
+.footer {
+  position: absolute;
+  /* Figma: y=952 → 952/1080 = 88.15% */
+  top: 88.15%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.left {
+  /* Figma: x=111 → 5.78% */
+  margin-left: 5.78%;
+  font-family: var(--font-primary);
+  font-size: 1.25cqw;             /* 24/1920*100 */
+  font-weight: 400;
+  color: var(--color-white);
+  line-height: 1;
+  text-align: left;
+}
+
+.right {
+  /* Figma: right edge at 1787 → 6.93% from right */
+  margin-right: 6.93%;
+  font-family: var(--font-primary);
+  font-size: 1.25cqw;             /* 24/1920*100 */
+  font-weight: 400;
+  color: var(--color-white);
+  line-height: 1;
+  text-align: right;
+}

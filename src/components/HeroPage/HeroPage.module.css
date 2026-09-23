@@ -1,0 +1,132 @@
+﻿/*
+ * Hero page — 16:9 canvas fixed in viewport while page scrolls.
+ * All content elements are absolutely positioned inside
+ * the canvas using percentage coordinates and cqw units,
+ * so everything scales with the video.
+ *
+ * Figma frame 61:1637 — 1920×1080, clipsContent=true
+ */
+
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-black);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/*
+ * 16:9 canvas wrapping video + content.
+ * container-type enables cqw/cqh units for children.
+ */
+.canvas {
+  container-type: inline-size;
+  position: absolute;
+  aspect-ratio: 16 / 9;
+
+  /*
+   * Fit within viewport without exceeding either dimension.
+   * On wide viewports: width limited by height (100dvh * 16/9)
+   * On tall viewports: width limited by width (100vw)
+   */
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: auto;
+
+  /* Center in viewport */
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + 8px), -50%);
+
+  overflow: hidden;          /* Figma: clipsContent=true */
+  pointer-events: auto;      /* Re-enable pointer events on canvas */
+}
+
+/*
+ * Content wrapper — contains all UI layers above video.
+ * Fades out on scroll while video stays visible.
+ */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.1s linear;
+}
+
+.content > * {
+  pointer-events: auto;
+}
+
+/*
+ * 60% black overlay — sits between video and text layers.
+ * Uniform darkness for text readability.
+ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lanyardBadge {
+  position: absolute;
+  top: 4%;
+  right: -1%;
+  width: 43%;
+  height: 86%;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translateX(7.292cqw) scale(1.21);  /* 140/1920*100 */
+  transform-origin: center center;
+}
+
+.lanyardBadge canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =============================================
+   "VISUAL DESIGNER" — Figma: x=111, y=64
+   Arial 32px Regular, white, LEFT aligned
+   ============================================= */
+
+.roleTitle {
+  position: absolute;
+  /* x=111/1920=5.78%, y=64/1080=5.93% */
+  left: 5.78%;
+  top: calc(5.93% + 0.26cqw);  /* 5/1920*100 */
+
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-white);
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =============================================
+   Navigation tags — right side of canvas
+   Figma: y=57 (5.28%), right edge at 1811 (5.68% from right)
+   ============================================= */
+
+.nav {
+  position: absolute;
+  /* y=57/1080=5.28% */
+  top: 5.28%;
+  /* Right edge at x=1811 → 5.68% from right */
+  right: 5.68%;
+  display: flex;
+  align-items: center;
+  gap: 0;                     /* Tags are adjacent, no gap */
+  z-index: 2;
+}

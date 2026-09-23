@@ -1,0 +1,167 @@
+.wrapper {
+  width: min(100vw, calc(100dvh * 16 / 9));
+  margin: 0 auto;
+  padding: 3.125cqw 8.854cqw 4.167cqw;  /* 60/170/80 at 1920px */
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+}
+
+.title {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: clamp(28px, 2.813cqw, 54px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin: 0 0 2.083cqw 0;
+  text-align: left;
+}
+
+.columns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: max(20px, 2.604cqw);
+  margin-top: max(40px, 6.25cqw);
+  flex-wrap: wrap;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: max(8px, 0.521cqw);
+  flex: 0 1 auto;
+  width: clamp(160px, 10.417cqw, 200px);
+  min-width: 150px;
+}
+
+/* === Glassmorphism card === */
+.card {
+  width: 100%;
+  height: clamp(48px, 3.125cqw, 60px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(30px) saturate(100%);
+  -webkit-backdrop-filter: blur(30px) saturate(100%);
+  box-shadow:
+    3px 7px 23.7px 5px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: max(12px, 1.042cqw) max(14px, 1.042cqw) 0 max(14px, 1.042cqw);
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  transition: height 0.4s ease;
+}
+
+.card[data-expanded="1"] {
+  height: clamp(120px, 7.813cqw, 150px);
+}
+
+.card[data-expanded="1"] .cardDetails {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.25s;
+}
+
+/* -45° highlight stripe */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  background: linear-gradient(-45deg, rgba(255,255,255,0.4) 0%, transparent 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card:hover {
+  background: rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.cardTitle, .cardDetails {
+  position: relative;
+  z-index: 1;
+}
+
+.cardTitle {
+  flex-shrink: 0;
+  font-size: clamp(14px, 1.458cqw, 28px);
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cardSans .cardTitle {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+}
+
+.cardArial .cardTitle {
+  font-family: Arial, sans-serif;
+}
+
+/* Detail lines */
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(4px, 0.313cqw);
+  margin-top: max(14px, 1.25cqw);
+  width: 100%;
+  opacity: 0;
+}
+
+.detailLine {
+  font-family: Arial, 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  font-size: clamp(11px, 0.833cqw, 16px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+  margin: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Tablet: 2 columns per side */
+@media (max-width: 1200px) {
+  .columns {
+    gap: 20px;
+  }
+  .col {
+    width: clamp(140px, 15cqw, 200px);
+  }
+}
+
+/* Narrow: stack all cards in one column */
+@media (max-width: 600px) {
+  .columns {
+    flex-direction: column;
+    align-items: center;
+  }
+  .col {
+    width: 100%;
+    max-width: 280px;
+    align-items: stretch;
+  }
+  .card {
+    width: 100%;
+  }
+  .wrapper {
+    padding: 40px 20px;
+  }
+}
