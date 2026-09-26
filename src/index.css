@@ -63,3 +63,8 @@ body.scrollable {
   white-space: nowrap;
   border: 0;
 }
+
+@keyframes showcaseFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
