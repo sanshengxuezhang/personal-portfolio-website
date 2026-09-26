@@ -26,10 +26,6 @@
   z-index: 2;
 }
 
-.overlay a {
-  pointer-events: auto;
-}
-
 /* 无 WebGL 时的降级提示 */
 .fallback {
   position: absolute;

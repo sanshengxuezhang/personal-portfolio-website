@@ -201,7 +201,7 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
   // well, so the wait for textures is spent at the start of the move rather
   // than sitting at the resting position and jumping backwards to open.
   function parkForEntry() {
-    scroll.state.current = -config.entrySpin;
+    scroll.state.current = cards.length / 2 - config.entrySpin;
     scroll.state.target = scroll.state.current;
     shuffleEntryOrder();
     for (const card of cards) {
@@ -218,7 +218,7 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
   function beginEntry() {
     if (!config.entry) return;
     parkForEntry();
-    scroll.goTo(0, {
+    scroll.goTo(cards.length / 2, {
       duration: config.entrySpinDuration,
       easeIn: config.entryEaseIn,
       easeOut: config.entryEaseOut,
@@ -367,8 +367,19 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
     // Centred index is progress plus half a turn, rounded. Only reported on
     // change so we're not touching the DOM every frame.
     const total = cards.length;
+
+    // The arrival spin crosses every slot on its way to rest, so report the
+    // active card only once the entry has finished — otherwise the overlay
+    // flashes the whole set during the spin.
+    const entryElapsed = !config.entry
+      ? Infinity
+      : entryStart === null
+        ? -Infinity
+        : performance.now() - entryStart;
+    const entryDone = entryElapsed > config.entryDuration + config.entryStagger * total;
+
     const centred = (((Math.round(progress + total / 2) % total) + total) % total);
-    if (centred !== activeIndex) {
+    if (entryDone && centred !== activeIndex) {
       activeIndex = centred;
       onActiveChange?.(activeIndex);
     }
@@ -401,16 +412,6 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
 
     const anyHovered = hovered >= 0;
     const count = cards.length;
-
-    // Entry clock, in ms since the arrival opened. A null start means the
-    // textures aren't in yet, so cards stay away rather than arriving black;
-    // the master switch brings all of them in on the spot instead. Both ends
-    // are infinities so the per-card arithmetic below needs no special case.
-    const entryElapsed = !config.entry
-      ? Infinity
-      : entryStart === null
-        ? -Infinity
-        : performance.now() - entryStart;
 
     // Slot, not index, and deliberately not wrapped. The first and last slots
     // are neighbours in the loop but sit at opposite ends of the frame, so

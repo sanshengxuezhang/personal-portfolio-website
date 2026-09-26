@@ -45,6 +45,11 @@ export function createScrollController(element, config) {
 
   let dragging = false;
   let lastPointerY = 0;
+  // Ignore input for a short window after creation so the gesture that ended
+  // the intro video doesn't leak into the carousel and abort its entry spin.
+  const createdAt = performance.now();
+  const inputLocked = () =>
+    config.inputLockMs > 0 && performance.now() - createdAt < config.inputLockMs;
   // Held once chosen so the destination cannot flip between two cards while
   // the spring is still travelling toward it.
   let snapTarget = null;
@@ -66,12 +71,14 @@ export function createScrollController(element, config) {
   };
 
   const onWheel = (e) => {
+    if (inputLocked()) return;
     e.preventDefault();
     state.target += e.deltaY * config.wheelStrength;
     interrupt();
   };
 
   const onPointerDown = (e) => {
+    if (inputLocked()) return;
     dragging = true;
     interrupt();
     lastPointerY = e.clientY;

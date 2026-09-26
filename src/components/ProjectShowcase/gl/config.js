@@ -32,6 +32,9 @@ export const config = {
   dragStrength: 0.007,
   ease: 0.075,
   autoSpin: 0.0,
+  // Ignore input for this long after creation, so the gesture that ended the
+  // intro video doesn't leak into the carousel and abort the entry spin.
+  inputLockMs: 600,
 
   // Snap — once a fling has mostly spent itself, settle on the nearest card
   // rather than stopping wherever the drift ran out.
