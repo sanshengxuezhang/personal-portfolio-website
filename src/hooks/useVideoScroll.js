@@ -1,6 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
-export default function useVideoScroll(videoRef, sensitivity = 0.005) {
+// 滚轮驱动背景视频逐帧 scrub。滚到结尾时调用一次 onEnd（用于切换到作品主界面），
+// 之后不再拦截滚轮事件（放行给轮播的 scroll controller）。
+export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005 } = {}) {
+  const endedRef = useRef(false)
+  const onEndRef = useRef(onEnd)
+  onEndRef.current = onEnd
+
   useEffect(() => {
     const video = videoRef?.current
     if (!video) return
@@ -35,27 +41,16 @@ export default function useVideoScroll(videoRef, sensitivity = 0.005) {
 
     const onWheel = (e) => {
       if (!ready || !video.duration) return
-
-      const atEnd = targetTime >= video.duration - 0.01
-      const bodyScrolled = window.scrollY > 1
-
-      if (e.deltaY > 0 && atEnd) {
-        document.body.classList.add('scrollable')
-        return
-      }
-
-      if (e.deltaY < 0 && bodyScrolled) {
-        return
-      }
+      if (endedRef.current) return // 已进入主界面，放行给轮播
 
       e.preventDefault()
 
       targetTime = Math.max(0, Math.min(video.duration, targetTime + e.deltaY * sensitivity))
 
       if (targetTime >= video.duration - 0.01) {
-        document.body.classList.add('scrollable')
-      } else {
-        document.body.classList.remove('scrollable')
+        endedRef.current = true
+        onEndRef.current?.()
+        return
       }
 
       if (!animating) {
