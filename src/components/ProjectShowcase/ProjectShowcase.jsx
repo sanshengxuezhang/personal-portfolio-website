@@ -37,7 +37,7 @@ export default function ProjectShowcase() {
       {webglFailed ? (
         <div className={styles.fallback}>当前浏览器不支持 WebGL，无法显示作品轮播。</div>
       ) : (
-        <TextOverlay project={PROJECTS[activeIndex]} index={activeIndex} />
+        <TextOverlay projects={PROJECTS} activeIndex={activeIndex} />
       )}
     </section>
   )

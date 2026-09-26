@@ -1,4 +1,5 @@
-/* 作品主界面：全屏黑底，文字覆盖层用容器查询单位随视口缩放。 */
+/* 作品主界面：全屏黑底，文字覆盖层用容器查询单位随视口缩放。
+   版式对照 Figma node 83:9（Frame 60, 2873×1026.43）。 */
 .container {
   position: absolute;
   inset: 0;
@@ -24,6 +25,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 2;
+  font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
 }
 
 /* 无 WebGL 时的降级提示 */
@@ -40,152 +42,196 @@
   pointer-events: none;
 }
 
-/* 左侧导航 */
-.nav {
+/* ===== 顶部栏 ===== */
+.menu {
   position: absolute;
-  top: 5cqw;
-  left: 5cqw;
-  display: flex;
-  flex-direction: column;
-  gap: 1cqw;
+  left: 13.7%;
+  top: 5.8%;
+  font-size: 0.95cqw;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1;
 }
 
-.navMeta {
-  font-family: var(--font-primary);
-  font-size: 2.2cqw;
+.audioOff {
+  position: absolute;
+  left: 32.6%;
+  top: 5.8%;
+  font-size: 0.95cqw;
   color: rgba(255, 255, 255, 0.6);
-  line-height: 1.4;
-  text-transform: uppercase;
+  line-height: 1;
+}
+
+.audioOffOn {
+  color: #fff;
+}
+
+.email {
+  position: absolute;
+  left: 75.5%;
+  top: 5.8%;
+  font-size: 0.95cqw;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1;
+}
+
+/* ===== 左侧导航 ===== */
+.nav {
+  position: absolute;
+  left: 13.7%;
+  top: 13.75%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5cqw;
 }
 
 .navLink {
-  font-family: var(--font-primary);
-  font-size: 3.4cqw;
-  font-weight: 700;
-  color: #fff;
+  font-size: 1.16cqw;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
   text-decoration: none;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.navLinkActive {
+  color: #fff;
 }
 
 .navLink:hover {
-  color: var(--color-accent);
+  color: #fff;
 }
 
-/* 大标题 Cases */
+/* ===== 右上 Cases ===== */
 .casesTitle {
   position: absolute;
-  top: 8cqw;
-  left: 50%;
+  left: 81.2%;
+  top: 13.75%;
   transform: translateX(-50%);
-  font-family: var(--font-primary);
-  font-size: 22cqw;
-  font-weight: 800;
+  font-size: 3.5cqw;
+  font-weight: 400;
   color: #fff;
   line-height: 1;
-  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
   user-select: none;
 }
 
-/* 项目详情（左下） */
-.projectInfo {
+/* ===== 左侧日期 ===== */
+.date {
   position: absolute;
-  left: 5cqw;
-  bottom: 9cqw;
-  max-width: 60cqw;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2cqw;
-}
-
-.index {
-  font-family: var(--font-primary);
-  font-size: 4cqw;
-  font-weight: 400;
-  color: var(--color-accent);
+  left: 13.7%;
+  top: 46.7%;
+  font-size: 0.95cqw;
+  color: #fff;
   line-height: 1;
 }
 
-.projectTitle {
-  font-family: var(--font-primary);
-  font-size: 6cqw;
-  font-weight: 800;
+/* ===== 左下大序号 ===== */
+.index {
+  position: absolute;
+  left: 13.7%;
+  top: 71.8%;
+  font-size: 6.2cqw;
+  font-weight: 400;
   color: #fff;
-  line-height: 1.05;
+  line-height: 0.9;
+  user-select: none;
+}
+
+/* ===== 右侧项目详情 ===== */
+.projectInfo {
+  position: absolute;
+  left: 81.4%;
+  top: 41.1%;
+  transform: translateX(-50%);
+  width: 14.1%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7cqw;
+  text-align: center;
 }
 
 .projectSubtitle {
-  font-family: var(--font-primary);
-  font-size: 3cqw;
+  font-size: 0.75cqw;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.4;
+}
+
+.projectTitle {
+  font-size: 1.4cqw;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.divider {
+  width: 0.44%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .projectDescription {
-  font-family: var(--font-primary);
-  font-size: 2.4cqw;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.7;
-  max-width: 46cqw;
+  font-size: 0.6cqw;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.9;
 }
 
-/* 底部日期与邮箱 */
-.meta {
+/* ===== 右下作品列表 ===== */
+.productList {
   position: absolute;
-  right: 5cqw;
-  bottom: 4cqw;
+  right: 15.4%;
+  top: 73.6%;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.6cqw;
+  gap: 0.4cqw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.date,
-.email {
-  font-family: var(--font-primary);
-  font-size: 2cqw;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1;
+.productList li {
+  font-size: 0.93cqw;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1.35;
+  text-align: right;
+  cursor: default;
 }
 
-/* 窄屏：纵向重排，标题缩小，项目详情占满宽度 */
+.productActive {
+  color: #fff !important;
+}
+
+/* ===== 窄屏：整体缩小的同时简单重排 ===== */
 @media (max-width: 768px) {
-  .casesTitle {
-    top: 10cqw;
-    font-size: 26cqw;
-  }
-  .nav {
-    top: 4cqw;
-    left: 4cqw;
-    gap: 0.8cqw;
-  }
-  .navMeta {
-    font-size: 3.4cqw;
+  .menu,
+  .audioOff,
+  .email,
+  .date {
+    font-size: 1.6cqw;
   }
   .navLink {
-    font-size: 5cqw;
+    font-size: 1.9cqw;
   }
-  .projectInfo {
-    left: 4cqw;
-    bottom: 12cqw;
-    max-width: 92cqw;
+  .casesTitle {
+    font-size: 5.5cqw;
   }
-  .projectTitle {
+  .index {
     font-size: 9cqw;
   }
   .projectSubtitle {
-    font-size: 4.4cqw;
+    font-size: 1.3cqw;
+  }
+  .projectTitle {
+    font-size: 2.4cqw;
   }
   .projectDescription {
-    font-size: 3.6cqw;
-    max-width: 92cqw;
+    font-size: 1.1cqw;
   }
-  .meta {
-    left: 4cqw;
-    right: auto;
-    align-items: flex-start;
-    bottom: 4cqw;
+  .productList li {
+    font-size: 1.5cqw;
   }
 }
