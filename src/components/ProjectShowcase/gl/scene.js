@@ -5,7 +5,6 @@ import { createScrollController } from "./scroll.js";
 import { createPostPipeline } from "./post.js";
 import { createCardBuffer } from "./cardbuffer.js";
 import { createTrail } from "./trail.js";
-import { createGui } from "./gui.js";
 import { hexToSRGB } from "./color.js";
 
 // A texture request that neither loads nor errors — a hung connection — would
@@ -356,47 +355,6 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
     trail.setSize(width, height, renderer.getPixelRatio());
   }
 
-  const gui = createGui(config, {
-    onGeometryChange: rebuildGeometry,
-    // An arrival can't be tuned if it only plays once per reload.
-    onEntryReplay: beginEntry,
-    onCameraChange() {
-      camera.fov = config.fov;
-      camera.position.z = config.cameraZ;
-      camera.updateProjectionMatrix();
-    },
-    onBackgroundChange() {
-      backgroundLinear.set(config.background);
-      backgroundSRGB.copy(hexToSRGB(config.background));
-    },
-    // Hex parsing is cheap but pointless every frame, so palettes get pushed on
-    // change rather than alongside the sliders in tick.
-    onPaletteChange() {
-      const u = post.compositeMaterial.uniforms;
-      u.uInk.value.copy(hexToSRGB(config.ditherInk));
-      u.uAccent.value.copy(hexToSRGB(config.ditherAccent));
-      u.uPaper.value.copy(hexToSRGB(config.ditherPaper));
-      u.uHoverInk.value.copy(hexToSRGB(config.hoverDitherInk));
-      u.uHoverAccent.value.copy(hexToSRGB(config.hoverDitherAccent));
-      u.uHoverPaper.value.copy(hexToSRGB(config.hoverDitherPaper));
-      u.uTrailInk.value.copy(hexToSRGB(config.trailInk));
-      u.uTrailAccent.value.copy(hexToSRGB(config.trailAccent));
-      u.uTrailPaper.value.copy(hexToSRGB(config.trailPaper));
-      u.uTrailRimColor.value.copy(hexToSRGB(config.trailRimColor));
-      u.uEntryInk.value.copy(hexToSRGB(config.entryDitherInk));
-      u.uEntryAccent.value.copy(hexToSRGB(config.entryDitherAccent));
-      u.uEntryPaper.value.copy(hexToSRGB(config.entryDitherPaper));
-    },
-  });
-
-  // Panel starts hidden and lil-gui binds no keys of its own, so `g` toggles.
-  const onKeyDown = (event) => {
-    if (event.key === "g" && !event.metaKey && !event.ctrlKey) {
-      gui.show(gui._hidden);
-    }
-  };
-  window.addEventListener("keydown", onKeyDown);
-
   let frame = 0;
   let activeIndex = -1;
 
@@ -586,19 +544,6 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
   const onResize = () => resize();
   window.addEventListener("resize", onResize);
 
-  if (process.env.NODE_ENV !== "production") {
-    window.__carousel = {
-      renderer,
-      scene,
-      camera,
-      cards,
-      config,
-      scroll,
-      post,
-      gui,
-    };
-  }
-
   resize();
   tick();
 
@@ -606,7 +551,6 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
     cancelAnimationFrame(frame);
     clearTimeout(entryWait);
     window.removeEventListener("resize", onResize);
-    window.removeEventListener("keydown", onKeyDown);
     canvas.removeEventListener("pointermove", onPointerMove);
     canvas.removeEventListener("pointerleave", onPointerLeave);
     canvas.removeEventListener("pointerdown", onPointerDown);
@@ -616,7 +560,6 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
     post.dispose();
     cardBuffer.dispose();
     trail.dispose();
-    gui.destroy();
     geometry.dispose();
     cards.forEach((card) => {
       card.material.uniforms.uMap.value?.dispose();
