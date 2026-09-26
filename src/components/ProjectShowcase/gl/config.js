@@ -1,3 +1,5 @@
+import { PROJECTS as PROJECTS_DATA } from "../../../data/projects.js";
+
 // Every tunable lives here and is wired straight to lil-gui, so the whole look
 // can be dialled in the browser instead of by editing shaders. Press `g` to
 // open the panel.
@@ -6,7 +8,7 @@ export const config = {
   // Helix
   radius: 3.8,
   pitch: 1.27,
-  angleStep: 0.8,
+  angleStep: 1.5,
   curve: 1.0,
   cardWidth: 3.2,
   cardHeight: 1.6,
@@ -282,35 +284,5 @@ export const config = {
   background: "#000000",
 };
 
-// Placeholder names, ordered to loosely suit the image they label. Indexed
-// against the centred card — keep both arrays the same length or they cycle.
-export const PROJECTS = [
-  "Pacekeeper",
-  "Nocturne Radio",
-  "Aurelia Objects",
-  "Granite Capital",
-  "Encore Live",
-  "Turfline",
-  "Kinesis Festival",
-  "Volta Mobility",
-  "Redshift Agency",
-  "Cobalt Card",
-  "Highsign Studio",
-  "Monochrome Supply",
-];
-
-// See CREDITS.md before reusing these — they are not mine to license.
-export const IMAGES = [
-  "/1.webp",
-  "/3.png",
-  "/5.jpg",
-  "/6.png",
-  "/8.jpg",
-  "/10.jpg",
-  "/13.png",
-  "/14.jpg",
-  "/15.png",
-  "/16.png",
-  "/17.jpg",
-  "/18.jpg",
-];
+export const PROJECTS = PROJECTS_DATA.map((p) => p.name);
+export const IMAGES = PROJECTS_DATA.map((p) => p.image);
