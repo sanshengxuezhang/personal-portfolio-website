@@ -100,10 +100,10 @@
   position: absolute;
   /* x=111/1920=5.78%, y=64/1080=5.93% */
   left: 5.78%;
-  top: calc(5.93% + 0.26cqw);  /* 5/1920*100 */
+  top: calc(5.8% - 30px);  /* 顶部与音乐开关/邮箱对齐 */
 
   font-family: var(--font-primary);
-  font-size: 24px;
+  font-size: 16.8px;  /* 24px 缩小 30% */
   font-weight: 400;
   color: var(--color-white);
   line-height: 1;
@@ -115,18 +115,22 @@
 }
 
 /* =============================================
-   Navigation tags — right side of canvas
-   Figma: y=57 (5.28%), right edge at 1811 (5.68% from right)
+   顶部栏：音乐开关 + 邮箱（与主页保持一致）
    ============================================= */
 
-.nav {
+.audioToggle {
   position: absolute;
-  /* y=57/1080=5.28% */
-  top: 5.28%;
-  /* Right edge at x=1811 → 5.68% from right */
-  right: 5.68%;
-  display: flex;
-  align-items: center;
-  gap: 0;                     /* Tags are adjacent, no gap */
-  z-index: 2;
+  left: 50%;
+  top: calc(5.8% - 30px);
+  transform: translateX(-50%);
+  font-size: 0.665cqw;
 }
+
+.email {
+  position: absolute;
+  right: calc(15.4% - 200px);
+  top: calc(5.8% - 30px);
+  font-size: 0.56cqw;
+  z-index: 3; /* 置于 3D 胸卡（z-index:2）之上，保证邮箱可悬停/点击 */
+}
+

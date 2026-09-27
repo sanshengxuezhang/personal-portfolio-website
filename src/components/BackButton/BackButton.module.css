@@ -1,0 +1,23 @@
+/* 返回键公共控件：视觉外观。位置（含 font-size）由父级通过 className 注入。 */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.button:hover {
+  color: #fff;
+}
+
+.icon {
+  display: block;
+  width: 1.82em; /* 放大 30% */
+  height: 1.82em;
+}

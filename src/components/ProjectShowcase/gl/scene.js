@@ -40,7 +40,7 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-export function createCarousel(canvas, { onActiveChange } = {}) {
+export function createCarousel(canvas, { onActiveChange, onCardClick } = {}) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,
@@ -328,6 +328,12 @@ export function createCarousel(canvas, { onActiveChange } = {}) {
     // it if the pointer barely moved.
     const travelled = Math.hypot(event.clientX - press.x, event.clientY - press.y);
     if (travelled > config.clickSlop) return;
+
+    // 点击卡片 → 跳转项目详情页；未接 onCardClick 时回退为聚焦该卡。
+    if (onCardClick) {
+      onCardClick(hovered);
+      return;
+    }
 
     locked = hovered;
     lockOrigin.x = event.clientX;

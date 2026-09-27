@@ -1,32 +1,24 @@
+import TopBarControls from '../TopBarControls/TopBarControls'
+import BackButton from '../BackButton/BackButton'
+import NavMenu from '../NavMenu/NavMenu'
 import styles from './ProjectShowcase.module.css'
 
-const NAV_ITEMS = ['WORK', 'ABOUT', 'PLAYGROUND', 'CONTACT']
-
-export default function TextOverlay({ projects, activeIndex }) {
+export default function TextOverlay({ projects, activeIndex, audioOn, onToggleAudio, onBack, onNavigate }) {
   const project = projects[activeIndex]
 
   return (
     <div className={styles.overlay}>
       {/* 顶部栏 */}
-      <span className={styles.menu}>Menu</span>
-      <span className={styles.audioOff}>
-        Audio <span className={styles.audioOffOn}>Off —</span>
-      </span>
-      <span className={styles.email}>1041228722sc@gmail.com</span>
+      <BackButton className={styles.menu} onClick={onBack} />
+      <TopBarControls
+        audioOn={audioOn}
+        onToggleAudio={onToggleAudio}
+        audioClassName={styles.audioToggle}
+        emailClassName={styles.email}
+      />
 
-      {/* 左侧导航 */}
-      <nav className={styles.nav}>
-        {NAV_ITEMS.map((item, i) => (
-          <a
-            key={item}
-            className={`${styles.navLink} ${i === 0 ? styles.navLinkActive : ''}`}
-            href="#"
-            onClick={(e) => e.preventDefault()}
-          >
-            {i === 0 ? `→${item}` : item}
-          </a>
-        ))}
-      </nav>
+      {/* 左侧导航（返回键下方） */}
+      <NavMenu className={styles.nav} onNavigate={onNavigate} />
 
       {/* 右上 Cases */}
       <h1 className={styles.casesTitle}>Cases</h1>

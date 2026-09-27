@@ -3,7 +3,7 @@ import TextOverlay from './TextOverlay'
 import { PROJECTS } from '../../data/projects'
 import styles from './ProjectShowcase.module.css'
 
-export default function ProjectShowcase() {
+export default function ProjectShowcase({ onOpenProject, onBack, onNavigate, audioOn, onToggleAudio }) {
   const canvasRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [webglFailed, setWebglFailed] = useState(false)
@@ -19,6 +19,10 @@ export default function ProjectShowcase() {
         if (cancelled) return
         dispose = createCarousel(canvasRef.current, {
           onActiveChange: (index) => setActiveIndex(index % PROJECTS.length),
+          onCardClick: (slot) => {
+            const project = PROJECTS[slot % PROJECTS.length]
+            onOpenProject?.(project?.id)
+          },
         })
       })
       .catch(() => {
@@ -37,7 +41,14 @@ export default function ProjectShowcase() {
       {webglFailed ? (
         <div className={styles.fallback}>当前浏览器不支持 WebGL，无法显示作品轮播。</div>
       ) : (
-        <TextOverlay projects={PROJECTS} activeIndex={activeIndex} />
+        <TextOverlay
+          projects={PROJECTS}
+          activeIndex={activeIndex}
+          audioOn={audioOn}
+          onToggleAudio={onToggleAudio}
+          onBack={onBack}
+          onNavigate={onNavigate}
+        />
       )}
     </section>
   )

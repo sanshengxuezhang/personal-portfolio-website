@@ -1,0 +1,41 @@
+/* 左侧导航菜单：视觉样式。定位由父级通过 className 注入。 */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5cqw;
+}
+
+.link {
+  font-size: 1.16cqw;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  line-height: 1.3;
+  pointer-events: auto; /* 父级覆盖层为 pointer-events:none，这里开启交互 */
+  cursor: pointer;
+  filter: blur(0px); /* 默认无模糊 */
+  transition: filter 0.2s ease, color 0.2s ease;
+}
+
+/* 激活项：白色 + 箭头，箭头与文字一体、紧贴文字左侧 */
+.linkActive {
+  color: #fff;
+}
+
+.linkActive::before {
+  content: '→ ';
+}
+
+/* 悬浮导航栏时，非激活项加高斯模糊 */
+.linkBlur {
+  filter: blur(2px);
+}
+
+/* 窄屏字号调整（与主页面一致） */
+@media (max-width: 768px) {
+  .link {
+    font-size: 1.9cqw;
+  }
+}

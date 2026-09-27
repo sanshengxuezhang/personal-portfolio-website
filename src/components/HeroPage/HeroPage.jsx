@@ -3,10 +3,10 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import BackgroundVideo from '../BackgroundVideo/BackgroundVideo'
 import LanyardBadge from '../LanyardBadge/LanyardBadge'
-import TagButton from '../TagButton/TagButton'
 import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import AboutSection from '../AboutSection/AboutSection'
+import TopBarControls from '../TopBarControls/TopBarControls'
 import styles from './HeroPage.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -15,7 +15,7 @@ const FADE_DURATION = 1          // seconds of video to fade hero content
 const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
-export default function HeroPage({ videoRef }) {
+export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
   const [badgeVisible, setBadgeVisible] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
@@ -23,7 +23,6 @@ export default function HeroPage({ videoRef }) {
   const canvasRef = useRef(null)
   const contentRef = useRef(null)
   const roleRef = useRef(null)
-  const navRef = useRef(null)
   const footerRef = useRef(null)
   const aboutRef = useRef(null)
 
@@ -49,14 +48,6 @@ export default function HeroPage({ videoRef }) {
       duration: 0.8,
       ease: 'power3.out',
       delay: 0.2,
-    })
-    gsap.from(navRef.current?.children, {
-      x: 40,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.08,
-      ease: 'power3.out',
-      delay: 0.4,
     })
     gsap.from(footerRef.current, {
       y: 20,
@@ -126,16 +117,6 @@ export default function HeroPage({ videoRef }) {
     return () => cancelAnimationFrame(rafId)
   }, [videoRef, titleScaleDone])
 
-  // "联系我" click → toggle badge
-  const handleContactClick = useCallback(
-    (e) => {
-      e.preventDefault()
-      setBadgeVisible((prev) => !prev)
-      resetInactivityTimer()
-    },
-    [resetInactivityTimer],
-  )
-
   return (
     <main className={styles.hero}>
       <div ref={canvasRef} className={styles.canvas}>
@@ -146,13 +127,12 @@ export default function HeroPage({ videoRef }) {
         <div ref={contentRef} className={styles.content}>
           <LanyardBadge className={styles.lanyardBadge} visible={badgeVisible} />
           <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
-          <nav ref={navRef} className={styles.nav}>
-            <TagButton label="品牌设计" href="#brand" />
-            <TagButton label="电商设计" href="#ecommerce" />
-            <TagButton label="三维渲染" href="#3d" />
-            <TagButton label="AI设计" href="#ai" width="120" />
-            <TagButton label="联系我" href="#contact" width="120" accent onClick={handleContactClick} />
-          </nav>
+          <TopBarControls
+            audioOn={audioOn}
+            onToggleAudio={onToggleAudio}
+            audioClassName={styles.audioToggle}
+            emailClassName={styles.email}
+          />
           <FooterInfo ref={footerRef} />
         </div>
 

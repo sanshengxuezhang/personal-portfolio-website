@@ -1,0 +1,58 @@
+/* 顶部栏公共控件（音乐开关 + 邮箱复制）。
+   位置由父级通过 audioClassName / emailClassName 注入，这里只管视觉外观。 */
+
+.audioToggle,
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* 邮箱按钮让“点击复制”与邮箱地址按文字基线对齐 */
+.email {
+  align-items: baseline;
+}
+
+.audioState {
+  color: #fff;
+}
+
+.audioToggle:hover .audioState {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+  text-underline-offset: 0.35em;
+}
+
+.audioIcon {
+  display: block;
+  width: 1.15em;
+  height: 1em;
+  color: #fff;
+}
+
+.audioDash {
+  color: #fff;
+  line-height: 1;
+}
+
+.copyHint {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.emailText {
+  color: #fff;
+}
+
+.email:hover .emailText {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+  text-underline-offset: 0.35em;
+}

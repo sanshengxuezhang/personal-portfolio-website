@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 // 滚轮驱动背景视频逐帧 scrub。滚到结尾时调用一次 onEnd（用于切换到作品主界面），
 // 之后不再拦截滚轮事件（放行给轮播的 scroll controller）。
-export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005 } = {}) {
+export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005 } = {}, resetKey = 0) {
   const endedRef = useRef(false)
   const onEndRef = useRef(onEnd)
   onEndRef.current = onEnd
@@ -10,6 +10,8 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005 } 
   useEffect(() => {
     const video = videoRef?.current
     if (!video) return
+
+    endedRef.current = false // 回到开场时重置“已结束”标记，重新启用滚轮 scrub
 
     let targetTime = 0
     let animating = false
@@ -65,5 +67,5 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005 } 
       window.removeEventListener('wheel', onWheel)
       video.removeEventListener('loadedmetadata', onReady)
     }
-  }, [videoRef, sensitivity])
+  }, [videoRef, sensitivity, resetKey])
 }

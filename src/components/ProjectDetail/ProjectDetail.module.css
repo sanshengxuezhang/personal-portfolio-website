@@ -1,0 +1,167 @@
+/* 项目详情页：黑底，纵向长图滚动（电商详情页长图从上到下排列）。
+   版式对照 Figma 各项目详情稿（如 TG01 node 1525:322）。
+   顶部栏与主页面保持一致：返回键 + 音乐开关 + 邮箱。 */
+.container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
+  color: #fff;
+  -webkit-overflow-scrolling: touch;
+  container-type: inline-size; /* 支持 cqw，顶部栏字号随视口缩放 */
+}
+
+/* 顶部栏：fixed 覆盖在长图上、滚动时固定；三元素与主页面一致 */
+.header {
+  position: fixed;
+  inset: 0; /* 覆盖全屏，为内部 absolute 子元素提供视口高度的定位上下文 */
+  z-index: 10;
+  pointer-events: none; /* 让长图可滚动，按钮自身通过组件样式开启 pointer-events */
+}
+
+/* 返回键：左上 */
+.back {
+  position: absolute;
+  left: calc(13.7% - 80px);
+  top: calc(5.8% - 30px);
+  font-size: 0.865cqw;
+}
+
+/* 左侧导航菜单：返回键下方，与主页面一致（视觉样式见 NavMenu 组件） */
+.nav {
+  position: absolute;
+  left: calc(13.7% - 80px);
+  top: 13.75%;
+}
+
+/* 音乐开关：左中 */
+.audio {
+  position: absolute;
+  left: calc(32.6% - 80px);
+  top: calc(5.8% - 30px);
+  font-size: 0.665cqw;
+}
+
+/* 邮箱：右上 */
+.email {
+  position: absolute;
+  right: calc(15.4% - 190px);
+  top: calc(5.8% - 30px);
+  font-size: 0.56cqw;
+}
+
+/* ===== 右侧整体缩略图导航：拖动控制滚动进度 ===== */
+.thumbRail {
+  position: absolute;
+  right: 2cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.89cqw; /* 原 2.7cqw，再缩小 30% */
+  height: 64dvh;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: auto; /* 覆盖层为 pointer-events:none，这里开启拖动交互 */
+  cursor: grab;
+  touch-action: none; /* 支持触摸拖动 */
+}
+
+.thumbRail:active {
+  cursor: grabbing;
+}
+
+.thumbStrip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  will-change: transform;
+}
+
+.thumbImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none; /* 图片不拦截拖动 */
+  user-select: none;
+}
+
+.thumbIndicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%; /* 与缩略图等宽：占满轨道宽度 */
+  height: 40px; /* 初始值，JS 中随宽度同步为正方形 */
+  border: 2px solid #fff;
+  border-radius: 2px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+/* ===== 左侧项目分工（菜单栏下方） ===== */
+.credits {
+  position: absolute;
+  left: calc(13.7% - 80px); /* 与左侧菜单栏左对齐 */
+  top: 50%;
+  transform: translateY(-50%); /* 垂直居中 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5cqw;
+  font-size: 0.8cqw;
+  pointer-events: none;
+  user-select: none;
+}
+
+.creditsRow {
+  display: flex;
+  align-items: baseline;
+  line-height: 1; /* 行间距 1 */
+}
+
+.creditsRole {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.creditsName {
+  margin-left: 1.2em;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: pre; /* 保留“星星   三生”中的多个空格 */
+}
+
+/* 窄屏无侧边空间时隐藏缩略图导航 */
+@media (max-width: 1100px) {
+  .thumbRail {
+    display: none;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0 96px; /* 顶部留出固定顶栏空间，避免长图被遮挡 */
+}
+
+.image {
+  display: block;
+  width: min(100%, 960px);
+  height: auto;
+  margin-bottom: 0;
+}
+
+.placeholder {
+  margin: 32px auto 0;
+  padding: 14px 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  max-width: 560px;
+}

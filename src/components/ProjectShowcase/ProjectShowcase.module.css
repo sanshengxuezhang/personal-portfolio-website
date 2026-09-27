@@ -45,73 +45,43 @@
 /* ===== 顶部栏 ===== */
 .menu {
   position: absolute;
-  left: 13.7%;
-  top: 5.8%;
-  font-size: 0.95cqw;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1;
+  left: calc(13.7% - 80px);
+  top: calc(5.8% - 30px);
+  font-size: 0.865cqw;
 }
 
-.audioOff {
+.audioToggle {
   position: absolute;
-  left: 32.6%;
-  top: 5.8%;
-  font-size: 0.95cqw;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1;
-}
-
-.audioOffOn {
-  color: #fff;
+  left: calc(32.6% - 80px);
+  top: calc(5.8% - 30px);
+  font-size: 0.665cqw;
 }
 
 .email {
   position: absolute;
-  left: 75.5%;
-  top: 5.8%;
-  font-size: 0.95cqw;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1;
+  right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
+  top: calc(5.8% - 30px);
+  font-size: 0.56cqw;
 }
 
 /* ===== 左侧导航 ===== */
+/* 定位在此，视觉样式见 NavMenu 组件 */
 .nav {
   position: absolute;
-  left: 13.7%;
+  left: calc(13.7% - 80px);
   top: 13.75%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5cqw;
-}
-
-.navLink {
-  font-size: 1.16cqw;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.3);
-  text-decoration: none;
-  line-height: 1.3;
-}
-
-.navLinkActive {
-  color: #fff;
-}
-
-.navLink:hover {
-  color: #fff;
 }
 
 /* ===== 右上 Cases ===== */
 .casesTitle {
   position: absolute;
-  left: 81.2%;
+  right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
   top: 13.75%;
-  transform: translateX(-50%);
   font-size: 3.5cqw;
   font-weight: 400;
   color: #fff;
   line-height: 1;
-  text-align: center;
+  text-align: right;
   white-space: nowrap;
   user-select: none;
 }
@@ -119,7 +89,7 @@
 /* ===== 左侧日期 ===== */
 .date {
   position: absolute;
-  left: 13.7%;
+  left: calc(13.7% - 80px);
   top: 46.7%;
   font-size: 0.95cqw;
   color: #fff;
@@ -129,8 +99,8 @@
 /* ===== 左下大序号 ===== */
 .index {
   position: absolute;
-  left: 13.7%;
-  top: 71.8%;
+  left: calc(13.7% - 80px);
+  top: 79%;
   font-size: 6.2cqw;
   font-weight: 400;
   color: #fff;
@@ -141,15 +111,14 @@
 /* ===== 右侧项目详情 ===== */
 .projectInfo {
   position: absolute;
-  left: 81.4%;
+  right: calc(15.4% - 190px); /* 右边缘与邮箱、Cases、作品列表对齐 */
   top: 41.1%;
-  transform: translateX(-50%);
-  width: 14.1%;
+  width: 19%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end; /* 文字右对齐 */
   gap: 0.7cqw;
-  text-align: center;
+  text-align: right; /* 文字右对齐 */
 }
 
 .projectSubtitle {
@@ -167,13 +136,13 @@
 }
 
 .divider {
-  width: 0.44%;
+  width: 1.2cqw;
   height: 1px;
   background: rgba(255, 255, 255, 0.6);
 }
 
 .projectDescription {
-  font-size: 0.6cqw;
+  font-size: 0.5cqw;
   font-weight: 300;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.9;
@@ -182,7 +151,7 @@
 /* ===== 右下作品列表 ===== */
 .productList {
   position: absolute;
-  right: 15.4%;
+  right: calc(15.4% - 190px); /* 原 -200px，左移 60px，与其余右侧模块右边缘对齐 */
   top: 73.6%;
   display: flex;
   flex-direction: column;
@@ -194,9 +163,9 @@
 }
 
 .productList li {
-  font-size: 0.93cqw;
+  font-size: 1.1cqw;
   color: rgba(255, 255, 255, 0.3);
-  line-height: 1.35;
+  line-height: 1;
   text-align: right;
   cursor: default;
 }
@@ -207,14 +176,17 @@
 
 /* ===== 窄屏：整体缩小的同时简单重排 ===== */
 @media (max-width: 768px) {
-  .menu,
-  .audioOff,
-  .email,
+  .menu {
+    font-size: 1.456cqw;
+  }
+
+  .audioToggle,
+  .email {
+    font-size: 1.12cqw;
+  }
+
   .date {
     font-size: 1.6cqw;
-  }
-  .navLink {
-    font-size: 1.9cqw;
   }
   .casesTitle {
     font-size: 5.5cqw;
@@ -229,7 +201,7 @@
     font-size: 2.4cqw;
   }
   .projectDescription {
-    font-size: 1.1cqw;
+    font-size: 0.9cqw;
   }
   .productList li {
     font-size: 1.5cqw;

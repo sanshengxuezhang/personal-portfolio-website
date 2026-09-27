@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
+import ProjectDetail from './components/ProjectDetail/ProjectDetail'
+import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 import useVideoScroll from './hooks/useVideoScroll'
+import { PROJECTS } from './data/projects'
 
 const FADE_MS = 800
 
@@ -10,10 +13,16 @@ function App() {
   const audioRef = useRef(null)
   const [phase, setPhase] = useState('intro')
   const [heroGone, setHeroGone] = useState(false)
+  const [selectedProjectId, setSelectedProjectId] = useState(null)
+  const [audioOn, setAudioOn] = useState(true)
+  const [introKey, setIntroKey] = useState(0)
+  const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
 
-  useVideoScroll(videoRef, {
-    onEnd: () => setPhase('showcase'),
-  })
+  useVideoScroll(
+    videoRef,
+    { onEnd: () => setPhase('showcase') },
+    introKey,
+  )
 
   // 进入主界面后，淡出 hero，FADE_MS 后卸载以释放视频资源。
   useEffect(() => {
@@ -22,26 +31,72 @@ function App() {
     return () => clearTimeout(t)
   }, [phase])
 
+  // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
+  // 浏览器禁止带声音的自动播放，故先用静音自动播放，首次交互时解除静音出声。
   useEffect(() => {
     const audio = new Audio('/bgm.mp3')
     audioRef.current = audio
-    audio.volume = 0
     audio.loop = true
+    audio.volume = 0.6
+    audio.muted = true // 静音状态下先自动播放，绕过浏览器自动播放限制
 
-    const tryPlay = () => {
-      if (audio.paused) {
-        audio.play().then(() => { console.log('Audio playing') }).catch(() => {})
-      }
+    audio.play().catch(() => {})
+
+    const unmute = () => {
+      audio.muted = false
+      if (audio.paused) audio.play().catch(() => {})
     }
-    tryPlay()
-    const events = ['click', 'wheel', 'touchstart', 'keydown']
-    events.forEach((e) => window.addEventListener(e, tryPlay, { once: true }))
+    const events = ['pointerdown', 'click', 'wheel', 'touchstart', 'keydown']
+    events.forEach((e) => window.addEventListener(e, unmute, { once: true }))
+
     return () => {
       audio.pause()
       audio.src = ''
-      events.forEach((e) => window.removeEventListener(e, tryPlay))
+      events.forEach((e) => window.removeEventListener(e, unmute))
     }
   }, [])
+
+  // 跟随开关状态播放 / 暂停。
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audioOn) audio.play().catch(() => {})
+    else audio.pause()
+  }, [audioOn])
+
+  // 背景音乐开关。
+  const toggleAudio = () => setAudioOn((v) => !v)
+
+  // 返回开场页（首页）：重置开场视频并回到 intro 阶段。
+  const goHome = () => {
+    setSelectedProjectId(null)
+    setHeroGone(false)
+    setIntroKey((k) => k + 1)
+    setPhase('intro')
+  }
+
+  // 点击卡片 → 进入项目详情页；返回 → 回到作品主界面。
+  const openProject = (id) => {
+    setSelectedProjectId(id)
+    setPhase('detail')
+  }
+
+  const closeProject = () => {
+    setSelectedProjectId(null)
+    setPhase('showcase')
+  }
+
+  // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
+  const openMenuSection = (item) => {
+    setMenuSection(item)
+    setPhase('section')
+  }
+
+  // 关闭占位新界面，返回作品主界面。
+  const closeSection = () => {
+    setMenuSection(null)
+    setPhase('showcase')
+  }
 
   return (
     <div
@@ -63,7 +118,7 @@ function App() {
             pointerEvents: phase === 'showcase' ? 'none' : 'auto',
           }}
         >
-          <HeroPage videoRef={videoRef} />
+          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 
@@ -76,8 +131,30 @@ function App() {
             animation: `showcaseFadeIn ${FADE_MS}ms ease`,
           }}
         >
-          <ProjectShowcase />
+          <ProjectShowcase onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
+      )}
+
+      {phase === 'detail' && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            animation: `showcaseFadeIn 400ms ease`,
+          }}
+        >
+          <ProjectDetail
+            project={PROJECTS.find((p) => p.id === selectedProjectId)}
+            onBack={closeProject}
+            audioOn={audioOn}
+            onToggleAudio={toggleAudio}
+            onNavigate={openMenuSection}
+          />
+        </div>
+      )}
+
+      {phase === 'section' && (
+        <SectionPlaceholder section={menuSection} onBack={closeSection} />
       )}
     </div>
   )

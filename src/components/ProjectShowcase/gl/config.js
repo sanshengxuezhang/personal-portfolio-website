@@ -8,7 +8,8 @@ export const config = {
   // Helix
   radius: 3.8,
   pitch: 1.27,
-  angleStep: 1.5,
+  // 12 卡槽（6 项目 × 2）沿用开源原版间距；缩到 6 卡时才需拉大到 1.5。
+  angleStep: 0.8,
   curve: 1.0,
   cardWidth: 3.2,
   cardHeight: 1.6,
@@ -287,5 +288,8 @@ export const config = {
   background: "#000000",
 };
 
-export const PROJECTS = PROJECTS_DATA.map((p) => p.name);
-export const IMAGES = PROJECTS_DATA.map((p) => p.image);
+// 12 个卡槽 = 6 个项目各出现两次（方案 A：先验证开源版 12 卡的视觉密度）。
+// 真实素材到位后可改为每个项目两张图（封面 + 详情），仍保持 12 槽不变。
+const SLOTS = [...PROJECTS_DATA, ...PROJECTS_DATA];
+export const PROJECTS = SLOTS.map((p) => p.name);
+export const IMAGES = SLOTS.map((p) => p.image);
