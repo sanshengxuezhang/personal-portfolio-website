@@ -46,10 +46,10 @@
   font-size: 0.665cqw;
 }
 
-/* 邮箱：右上 */
+/* 邮箱：右上，右边缘与缩略图导航右边缘对齐 */
 .email {
   position: absolute;
-  right: calc(15.4% - 190px);
+  right: 2cqw; /* 与 .thumbRail 的 right 一致 */
   top: calc(5.8% - 30px);
   font-size: 0.56cqw;
 }
@@ -102,6 +102,46 @@
   pointer-events: none;
 }
 
+/* ===== 右侧项目标签：Viauco K1，垂直居中 ===== */
+.sideLabel {
+  position: absolute;
+  /* 水平居中于详情图右边缘与缩略图左边缘之间（左移 50px 后右移 100px，即净右移 50px）：
+     (图右边缘距右 (100cqw-960px)/2 + 缩略图左边缘距右 3.89cqw) / 2 */
+  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4.6cqw;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8cqw;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 第一行：Viauco 贴左、K1 贴右 */
+.sideLabelRow {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+/* 年份：右侧底部，与左下声明板块（两行，bottom 4.5%）中线对齐。
+   right 与 .sideLabel 相同：letter-spacing 已把年份拉伸到与 Viauco K1 等宽，
+   相同 right 值 ⇒ 左右边缘都对齐。 */
+.sideLabelYear {
+  position: absolute;
+  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
+  bottom: calc(4.5% + 0.113cqw); /* 声明两行高 2×1.7×0.49cqw，本行高 1.8×0.8cqw，中线差的一半 */
+  font-size: 0.8cqw;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ===== 左侧项目分工（菜单栏下方） ===== */
 .credits {
   position: absolute;
@@ -133,9 +173,22 @@
   white-space: pre; /* 保留“星星   三生”中的多个空格 */
 }
 
-/* 窄屏无侧边空间时隐藏缩略图导航 */
+/* ===== 左侧底部声明 ===== */
+.disclaimer {
+  position: absolute;
+  left: calc(13.7% - 80px); /* 与左侧菜单栏/分工模块左对齐 */
+  bottom: 4.5%;
+  font-size: 0.49cqw; /* 原 0.7cqw 缩小 30% */
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.7;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 窄屏无侧边空间时隐藏缩略图导航与项目标签 */
 @media (max-width: 1100px) {
-  .thumbRail {
+  .thumbRail,
+  .sideLabel {
     display: none;
   }
 }

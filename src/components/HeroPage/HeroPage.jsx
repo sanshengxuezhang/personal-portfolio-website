@@ -7,6 +7,7 @@ import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import AboutSection from '../AboutSection/AboutSection'
 import TopBarControls from '../TopBarControls/TopBarControls'
+import NavMenu from '../NavMenu/NavMenu'
 import styles from './HeroPage.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -15,7 +16,7 @@ const FADE_DURATION = 1          // seconds of video to fade hero content
 const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
-export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
+export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate, onWork }) {
   const [badgeVisible, setBadgeVisible] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
@@ -127,6 +128,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
         <div ref={contentRef} className={styles.content}>
           <LanyardBadge className={styles.lanyardBadge} visible={badgeVisible} />
           <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
+          <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onWork} />
           <TopBarControls
             audioOn={audioOn}
             onToggleAudio={onToggleAudio}

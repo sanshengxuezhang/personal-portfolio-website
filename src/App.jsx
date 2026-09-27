@@ -20,7 +20,7 @@ function App() {
 
   useVideoScroll(
     videoRef,
-    { onEnd: () => setPhase('showcase') },
+    { onEnd: () => setPhase('showcase'), disabled: phase !== 'intro' },
     introKey,
   )
 
@@ -98,6 +98,9 @@ function App() {
     setPhase('showcase')
   }
 
+  // hero 开场页点击 WORK 菜单 → 直接进入作品主界面。
+  const goShowcase = () => setPhase('showcase')
+
   return (
     <div
       style={{
@@ -118,7 +121,7 @@ function App() {
             pointerEvents: phase === 'showcase' ? 'none' : 'auto',
           }}
         >
-          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} onNavigate={openMenuSection} onWork={goShowcase} />
         </div>
       )}
 

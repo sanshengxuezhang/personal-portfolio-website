@@ -19,6 +19,34 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
   const stripRef = useRef(null) // 缩略图列
   const indicatorRef = useRef(null) // 当前可视区域指示框
   const draggingRef = useRef(false)
+  const labelRef = useRef(null) // Viauco K1 板块（宽度基准）
+  const yearRef = useRef(null) // 2024-2026
+
+  // 2024-2026 无空格无法文本对齐，用 letter-spacing 精确拉伸到与 Viauco K1 等宽，
+  // 使两者左右边缘都对齐。
+  useEffect(() => {
+    const label = labelRef.current
+    const year = yearRef.current
+    if (!label || !year) return
+    const adjust = () => {
+      // getBoundingClientRect 提供亚像素宽度；offsetWidth 取整会让
+      // 88.3 vs 87.8 都读成 88，差永远为 0，拉伸停不下来。
+      const target = label.getBoundingClientRect().width
+      // letter-spacing 作用于每个字符之后（含末字符），9 个字符共有 9 个间隙
+      // 迭代消除取整误差
+      let ls = parseFloat(year.style.letterSpacing) || 0
+      for (let i = 0; i < 6; i++) {
+        year.style.letterSpacing = `${ls}px`
+        const diff = target - year.getBoundingClientRect().width
+        if (Math.abs(diff) < 0.1) break
+        ls = Math.max(0, ls + diff / 9)
+      }
+    }
+    adjust()
+    const ro = new ResizeObserver(adjust)
+    ro.observe(label)
+    return () => ro.disconnect()
+  }, [])
 
   // 进入详情时回到顶部
   useEffect(() => {
@@ -147,6 +175,17 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
           </div>
           <div className={styles.thumbIndicator} ref={indicatorRef} />
         </aside>
+        {/* 右侧项目标签：Viauco K1，垂直居中 */}
+        <p ref={labelRef} className={styles.sideLabel}>
+          <span className={styles.sideLabelRow}>
+            <span>Viauco</span>
+            <span>K1</span>
+          </span>
+        </p>
+        {/* 年份：右侧底部，与左下声明板块同一水平线，宽度与 Viauco K1 对齐 */}
+        <span ref={yearRef} className={styles.sideLabelYear}>
+          2024-2026
+        </span>
         {/* 左侧项目分工（菜单栏下方） */}
         <div className={styles.credits}>
           {CREDITS.map(([role, name]) => (
@@ -156,6 +195,12 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
             </p>
           ))}
         </div>
+        {/* 左侧底部声明 */}
+        <p className={styles.disclaimer}>
+          此处作品仅用展示交流分享，
+          <br />
+          所有视觉呈现以线上版本为准！
+        </p>
       </header>
 
       <main className={styles.body}>
