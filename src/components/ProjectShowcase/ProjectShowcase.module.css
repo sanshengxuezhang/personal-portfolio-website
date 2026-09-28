@@ -152,7 +152,7 @@
 .productList {
   position: absolute;
   right: calc(15.4% - 190px); /* 原 -200px，左移 60px，与其余右侧模块右边缘对齐 */
-  top: 73.6%;
+  bottom: calc(21% - 5.58cqw); /* 与左侧 01 数字底部对齐（01 top 79% + line-height 0.9×6.2cqw） */
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -163,9 +163,9 @@
 }
 
 .productList li {
-  font-size: 1.1cqw;
+  font-size: 0.88cqw;
   color: rgba(255, 255, 255, 0.3);
-  line-height: 1;
+  line-height: 0.8;
   text-align: right;
   cursor: default;
 }

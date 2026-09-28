@@ -14,6 +14,7 @@ function App() {
   const [phase, setPhase] = useState('intro')
   const [heroGone, setHeroGone] = useState(false)
   const [selectedProjectId, setSelectedProjectId] = useState(null)
+  const [lastCardIndex, setLastCardIndex] = useState(null) // 返回主界面时恢复到该卡片
   const [audioOn, setAudioOn] = useState(true)
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
@@ -70,13 +71,15 @@ function App() {
   // 返回开场页（首页）：重置开场视频并回到 intro 阶段。
   const goHome = () => {
     setSelectedProjectId(null)
+    setLastCardIndex(null) // 回到开场页后，下次进入主界面重新入场
     setHeroGone(false)
     setIntroKey((k) => k + 1)
     setPhase('intro')
   }
 
   // 点击卡片 → 进入项目详情页；返回 → 回到作品主界面。
-  const openProject = (id) => {
+  const openProject = (id, index) => {
+    setLastCardIndex(index)
     setSelectedProjectId(id)
     setPhase('detail')
   }
@@ -134,7 +137,7 @@ function App() {
             animation: `showcaseFadeIn ${FADE_MS}ms ease`,
           }}
         >
-          <ProjectShowcase onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <ProjectShowcase initialIndex={lastCardIndex} onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 

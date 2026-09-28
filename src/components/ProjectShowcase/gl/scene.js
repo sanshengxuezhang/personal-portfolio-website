@@ -40,7 +40,7 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-export function createCarousel(canvas, { onActiveChange, onCardClick } = {}) {
+export function createCarousel(canvas, { onActiveChange, onCardClick, initialIndex } = {}) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,
@@ -185,6 +185,11 @@ export function createCarousel(canvas, { onActiveChange, onCardClick } = {}) {
   let pending = IMAGES.length;
   let entryStart = null;
 
+  // 入场螺旋结束时要停在哪张卡。默认居中 index 0（停在 cards.length/2）；
+  // 从详情页返回时传入 initialIndex，螺旋会转到并停在对应的卡片上。
+  const restoreIndex = initialIndex != null ? initialIndex : null;
+  const entryTarget = restoreIndex != null ? restoreIndex - cards.length / 2 : cards.length / 2;
+
   // Fisher-Yates. Reshuffled on every run: a fixed order is legible after two
   // or three viewings and starts to read as a sequence being replayed rather
   // than as the set landing.
@@ -201,7 +206,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick } = {}) {
   // well, so the wait for textures is spent at the start of the move rather
   // than sitting at the resting position and jumping backwards to open.
   function parkForEntry() {
-    scroll.state.current = cards.length / 2 - config.entrySpin;
+    scroll.state.current = entryTarget - config.entrySpin;
     scroll.state.target = scroll.state.current;
     shuffleEntryOrder();
     for (const card of cards) {
@@ -218,7 +223,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick } = {}) {
   function beginEntry() {
     if (!config.entry) return;
     parkForEntry();
-    scroll.goTo(cards.length / 2, {
+    scroll.goTo(entryTarget, {
       duration: config.entrySpinDuration,
       easeIn: config.entryEaseIn,
       easeOut: config.entryEaseOut,
