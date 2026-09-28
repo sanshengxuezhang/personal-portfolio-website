@@ -46,21 +46,24 @@
 .menu {
   position: absolute;
   left: calc(13.7% - 80px);
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
+  transform: translateY(-50%);
   font-size: 0.865cqw;
 }
 
 .audioToggle {
   position: absolute;
   left: calc(32.6% - 80px);
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
+  transform: translateY(-50%);
   font-size: 0.665cqw;
 }
 
 .email {
   position: absolute;
   right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
+  transform: translateY(-50%);
   font-size: 0.56cqw;
 }
 
@@ -69,14 +72,14 @@
 .nav {
   position: absolute;
   left: calc(13.7% - 80px);
-  top: 13.75%;
+  top: calc(13.75% - 35px); /* 统一上移 35px（先上移 50px，再下移 15px） */
 }
 
 /* ===== 右上 Cases ===== */
 .casesTitle {
   position: absolute;
   right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
-  top: 13.75%;
+  top: calc(13.75% - 35px); /* 统一上移 35px（先上移 50px，再下移 15px） */
   font-size: 3.5cqw;
   font-weight: 400;
   color: #fff;
@@ -96,10 +99,10 @@
   line-height: 1;
 }
 
-/* ===== 左下大序号 ===== */
+/* ===== 右下大序号 ===== */
 .index {
   position: absolute;
-  left: calc(13.7% - 80px);
+  right: calc(15.4% - 190px); /* 移到右下，右边缘与邮箱、Cases、项目详情对齐 */
   top: 79%;
   font-size: 6.2cqw;
   font-weight: 400;
@@ -148,14 +151,14 @@
   line-height: 1.9;
 }
 
-/* ===== 右下作品列表 ===== */
+/* ===== 左下作品列表 ===== */
 .productList {
   position: absolute;
-  right: calc(15.4% - 190px); /* 原 -200px，左移 60px，与其余右侧模块右边缘对齐 */
-  bottom: calc(21% - 5.58cqw); /* 与左侧 01 数字底部对齐（01 top 79% + line-height 0.9×6.2cqw） */
+  left: calc(13.7% - 80px); /* 移到左下，左边缘与菜单、日期对齐 */
+  bottom: calc(21% - 5.58cqw); /* 底部与右侧 01 数字底部对齐（01 top 79% + line-height 0.9×6.2cqw） */
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start; /* 文字左对齐 */
   gap: 0.4cqw;
   list-style: none;
   margin: 0;
@@ -166,7 +169,7 @@
   font-size: 0.88cqw;
   color: rgba(255, 255, 255, 0.3);
   line-height: 0.8;
-  text-align: right;
+  text-align: left; /* 文字左对齐 */
   cursor: default;
 }
 

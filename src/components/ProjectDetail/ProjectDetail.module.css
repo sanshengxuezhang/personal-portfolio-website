@@ -27,7 +27,8 @@
 .back {
   position: absolute;
   left: calc(13.7% - 80px);
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
+  transform: translateY(-50%);
   font-size: 0.865cqw;
 }
 
@@ -35,14 +36,15 @@
 .nav {
   position: absolute;
   left: calc(13.7% - 80px);
-  top: 13.75%;
+  top: calc(13.75% - 35px); /* 与主页面统一上移 35px（先上移 50px，再下移 15px） */
 }
 
 /* 音乐开关：左中 */
 .audio {
   position: absolute;
   left: calc(32.6% - 80px);
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
+  transform: translateY(-50%);
   font-size: 0.665cqw;
 }
 
@@ -50,7 +52,8 @@
 .email {
   position: absolute;
   right: 2cqw; /* 与 .thumbRail 的 right 一致 */
-  top: calc(5.8% - 30px);
+  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
+  transform: translateY(-50%);
   font-size: 0.56cqw;
 }
 
@@ -102,38 +105,42 @@
   pointer-events: none;
 }
 
-/* ===== 右侧项目标签：Viauco K1，垂直居中 ===== */
+/* ===== 右侧项目代号：K1，垂直居中（更大） ===== */
 .sideLabel {
   position: absolute;
   /* 水平居中于详情图右边缘与缩略图左边缘之间（左移 50px 后右移 100px，即净右移 50px）：
      (图右边缘距右 (100cqw-960px)/2 + 缩略图左边缘距右 3.89cqw) / 2 */
   right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
   top: 50%;
-  transform: translateY(-50%);
-  width: 4.6cqw;
-  display: flex;
-  flex-direction: column;
-  font-size: 0.8cqw;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.8;
+  transform: translate(50%, -50%); /* 居中对齐：右边缘基准点改为元素中心 */
+  font-size: 2.6cqw; /* 更大的 K1（原 Viauco K1 为 0.8cqw） */
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  white-space: nowrap;
   pointer-events: none;
   user-select: none;
 }
 
-/* 第一行：Viauco 贴左、K1 贴右 */
-.sideLabelRow {
-  display: flex;
-  justify-content: space-between;
-  white-space: nowrap;
+/* ===== 右侧三生 logo：右上，顶部与导航菜单对齐、与 K1/年份居中 ===== */
+.logo {
+  position: absolute;
+  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
+  top: calc(13.75% - 35px); /* 与导航菜单顶部对齐 */
+  transform: translateX(50%); /* 居中对齐：右边缘基准点改为元素中心 */
+  width: 4cqw;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* 年份：右侧底部，与左下声明板块（两行，bottom 4.5%）中线对齐。
-   right 与 .sideLabel 相同：letter-spacing 已把年份拉伸到与 Viauco K1 等宽，
-   相同 right 值 ⇒ 左右边缘都对齐。 */
+   right 与 .logo、.sideLabel 相同 ⇒ 三者居中对齐。 */
 .sideLabelYear {
   position: absolute;
   right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
   bottom: calc(4.5% + 0.113cqw); /* 声明两行高 2×1.7×0.49cqw，本行高 1.8×0.8cqw，中线差的一半 */
+  transform: translateX(50%); /* 居中对齐：右边缘基准点改为元素中心 */
   font-size: 0.8cqw;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.8;
@@ -188,7 +195,8 @@
 /* 窄屏无侧边空间时隐藏缩略图导航与项目标签 */
 @media (max-width: 1100px) {
   .thumbRail,
-  .sideLabel {
+  .sideLabel,
+  .logo {
     display: none;
   }
 }
