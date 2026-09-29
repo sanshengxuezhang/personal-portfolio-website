@@ -42,7 +42,7 @@
 /* 音乐开关：左中 */
 .audio {
   position: absolute;
-  left: calc(32.6% - 160px);
+  left: calc(32.6% - 190px); /* 再左移 30px（原 -160px） */
   top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
   transform: translateY(-50%);
   font-size: 0.665cqw;

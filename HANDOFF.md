@@ -1,9 +1,9 @@
 # 作品集进度交接
 
-更新日期：2026-09-29（J: 盘，Node v24.15.0）
+更新日期：2026-09-30（E: 盘，Node v25.2.1）
 
 ## 当前目标
-作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**音乐开关左移**、**K1 详情页视频浮层**、**点击项目名旋转卡片 + 旋转翻页音效**。视觉微调与真实素材接入仍在进行中。
+作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**V3 详情长图接入（48 段）**、**音乐开关再左移 30px**。视觉微调与真实素材接入仍在进行中。
 
 ## 当前代码状态
 - React 19 + Vite 8 + Three.js（另有 GSAP 等）；准确版本见 `package.json` / 锁文件。
@@ -13,7 +13,15 @@
 - 卡片返回定位：`App.jsx` 的 `lastCardIndex` + `ProjectShowcase` 的 `initialIndex` + `scene.js` 的 `entryTarget`（点卡片进详情、返回时螺旋入场停在点的那张卡）。
 - 翻页音效：主页滚轮滑动、背景音乐关闭时播放一次（节流 150ms）。
 
-## 本次会话新增（J: 盘，未合并前最新）
+## 本次会话新增（E: 盘，2026-09-30）
+- **V3 详情长图接入（48 段）**：
+  - 从旧草稿 `public/项目V3/detail` 拷贝 48 张图到 `public/projects/v3/detail/`，重命名 `V3 (N).jpg` → `NN.jpg`（去空格/括号，01–48 按数字顺序）。
+  - `src/data/projects.js`：V3 的 `detailImages` 由空数组改为 48 段路径 `/projects/v3/detail/01.jpg`…`48.jpg`。
+  - 会话中按用户要求多次替换单张：`03`、`04`（两次）、`11`、`15`、`16`（源文件更新后重新拷贝）。
+- **音乐开关再左移 30px**（主页面 + 详情页）：
+  - `ProjectShowcase.module.css` `.audioToggle`、`ProjectDetail.module.css` `.audio`：`left: calc(32.6% - 160px)` → `calc(32.6% - 190px)`。
+
+## 上一会话（J: 盘，已提交 2013cef）
 - **音乐开关左移 80px**（主页面 + 详情页，hero 不变）：
   - `ProjectShowcase.module.css` `.audioToggle`、`ProjectDetail.module.css` `.audio`：`left: calc(32.6% - 80px)` → `calc(32.6% - 160px)`。
 - **K1 详情页视频浮层**（点击封面播放 → 全屏展开，背景变暗虚化，关闭按钮在视频右外侧 50px）：
@@ -54,7 +62,7 @@
 - 轮播输入锁 600ms：持续滚动过久会轻微扰动落点。
 - MiSans 字体未加载（`font-family` 已设 MiSans，无 @font-face/CDN，回退 Arial）。
 - Figma 右下黑矩形（`Rectangle 16`）未实现，用途待确认。
-- 6 个项目真实图片与文案未完全接入（`public/projects/` 已放部分素材，`detailImages` 长图待填）。
+- 项目详情长图：K1（34 段）、V3（48 段）已接入；TG01 / H26 / V1 / H22 的 `detailImages` 仍为空（待填）。
 - 翻页音效节流 150ms 可再调；点击旋转音效间隔 120ms 为默认值，可再调。
 
 ## 下一步
