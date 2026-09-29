@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import BackButton from '../BackButton/BackButton'
 import TopBarControls from '../TopBarControls/TopBarControls'
 import NavMenu from '../NavMenu/NavMenu'
@@ -13,12 +13,34 @@ const CREDITS = [
   ['摄影师:', '星星   三生'],
 ]
 
-export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio, onNavigate }) {
+export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio, onSetAudio, onNavigate }) {
   const scrollRef = useRef(null)
   const railRef = useRef(null) // 缩略图轨道
   const stripRef = useRef(null) // 缩略图列
   const indicatorRef = useRef(null) // 当前可视区域指示框
   const draggingRef = useRef(false)
+  const videoRef = useRef(null)
+  const [videoOpen, setVideoOpen] = useState(false)
+  const wasAudioOnRef = useRef(false)
+  const onSetAudioRef = useRef(onSetAudio)
+  onSetAudioRef.current = onSetAudio
+
+  // 离开详情页时，若视频曾暂停背景音乐，恢复它。
+  useEffect(() => {
+    return () => {
+      if (wasAudioOnRef.current) {
+        wasAudioOnRef.current = false
+        onSetAudioRef.current?.(true)
+      }
+    }
+  }, [])
+
+  // 打开视频浮层后自动播放。
+  useEffect(() => {
+    if (videoOpen && videoRef.current) {
+      videoRef.current.play().catch(() => {})
+    }
+  }, [videoOpen])
 
   // 进入详情时回到顶部
   useEffect(() => {
@@ -106,6 +128,21 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
     }
   }
 
+  // 打开视频浮层（点击封面播放按钮）：暂停背景音乐并展开视频。
+  const openVideo = () => {
+    wasAudioOnRef.current = audioOn
+    if (audioOn) onSetAudio?.(false)
+    setVideoOpen(true)
+  }
+
+  // 关闭视频浮层：暂停视频并恢复背景音乐，返回详情页。
+  const closeVideo = () => {
+    videoRef.current?.pause()
+    if (wasAudioOnRef.current) onSetAudio?.(true)
+    wasAudioOnRef.current = false
+    setVideoOpen(false)
+  }
+
   if (!project) return null
 
   const images = project.detailImages?.length
@@ -171,6 +208,21 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
       </header>
 
       <main className={styles.body}>
+        {project.video && (
+          <div className={styles.videoCoverWrap} onClick={openVideo}>
+            <img
+              className={styles.videoCover}
+              src={project.videoCover}
+              alt={`${project.name} 视频`}
+              draggable={false}
+            />
+            <span className={styles.videoCoverPlay} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </div>
+        )}
         {images.map((src, i) => (
           <img
             key={`${src}-${i}`}
@@ -188,6 +240,28 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
           </p>
         )}
       </main>
+
+      {/* 视频浮层：点击封面播放后展开，悬浮于整个详情页之上 */}
+      {videoOpen && project.video && (
+        <div className={styles.videoOverlay}>
+          <div className={styles.videoBackdrop} onClick={closeVideo} aria-hidden="true" />
+          <div className={styles.videoStage}>
+            <button type="button" className={styles.videoClose} onClick={closeVideo} aria-label="关闭视频">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+            <video
+              ref={videoRef}
+              className={styles.videoOverlayVideo}
+              src={project.video}
+              controls
+              playsInline
+            />
+          </div>
+        </div>
+      )}
     </section>
   )
 }

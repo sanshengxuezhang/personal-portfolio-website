@@ -559,24 +559,29 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   resize();
   tick();
 
-  return function dispose() {
-    cancelAnimationFrame(frame);
-    clearTimeout(entryWait);
-    window.removeEventListener("resize", onResize);
-    canvas.removeEventListener("pointermove", onPointerMove);
-    canvas.removeEventListener("pointerleave", onPointerLeave);
-    canvas.removeEventListener("pointerdown", onPointerDown);
-    canvas.removeEventListener("pointerup", onPointerUp);
-    canvas.removeEventListener("wheel", releaseLock);
-    scroll.dispose();
-    post.dispose();
-    cardBuffer.dispose();
-    trail.dispose();
-    geometry.dispose();
-    cards.forEach((card) => {
-      card.material.uniforms.uMap.value?.dispose();
-      card.material.dispose();
-    });
-    renderer.dispose();
+  return {
+    // 外部把某张卡片旋转到中间（供左下角项目名列表点击）。
+    focusCard,
+
+    dispose() {
+      cancelAnimationFrame(frame);
+      clearTimeout(entryWait);
+      window.removeEventListener("resize", onResize);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("wheel", releaseLock);
+      scroll.dispose();
+      post.dispose();
+      cardBuffer.dispose();
+      trail.dispose();
+      geometry.dispose();
+      cards.forEach((card) => {
+        card.material.uniforms.uMap.value?.dispose();
+        card.material.dispose();
+      });
+      renderer.dispose();
+    },
   };
 }

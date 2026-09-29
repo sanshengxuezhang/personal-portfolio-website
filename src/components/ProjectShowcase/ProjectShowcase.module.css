@@ -53,7 +53,7 @@
 
 .audioToggle {
   position: absolute;
-  left: calc(32.6% - 80px);
+  left: calc(32.6% - 160px);
   top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
   transform: translateY(-50%);
   font-size: 0.665cqw;
@@ -170,7 +170,8 @@
   color: rgba(255, 255, 255, 0.3);
   line-height: 0.8;
   text-align: left; /* 文字左对齐 */
-  cursor: default;
+  cursor: pointer;
+  pointer-events: auto; /* 覆盖层 pointer-events:none，这里开启点击 */
 }
 
 .productActive {

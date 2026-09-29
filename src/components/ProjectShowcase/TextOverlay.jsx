@@ -3,7 +3,7 @@ import BackButton from '../BackButton/BackButton'
 import NavMenu from '../NavMenu/NavMenu'
 import styles from './ProjectShowcase.module.css'
 
-export default function TextOverlay({ projects, activeIndex, audioOn, onToggleAudio, onBack, onNavigate }) {
+export default function TextOverlay({ projects, activeIndex, onSelectProject, audioOn, onToggleAudio, onBack, onNavigate }) {
   const project = projects[activeIndex]
 
   return (
@@ -40,7 +40,11 @@ export default function TextOverlay({ projects, activeIndex, audioOn, onToggleAu
       {/* 右下作品列表 */}
       <ul className={styles.productList}>
         {projects.map((p, i) => (
-          <li key={p.id} className={i === activeIndex ? styles.productActive : ''}>
+          <li
+            key={p.id}
+            className={i === activeIndex ? styles.productActive : ''}
+            onClick={() => onSelectProject?.(i)}
+          >
             {p.name}
           </li>
         ))}

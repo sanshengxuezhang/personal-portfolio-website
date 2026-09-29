@@ -67,6 +67,8 @@ function App() {
 
   // 背景音乐开关。
   const toggleAudio = () => setAudioOn((v) => !v)
+  // 直接设为开/关（供详情页视频播放时暂停/恢复背景音乐）。
+  const setAudio = (on) => setAudioOn(on)
 
   // 返回开场页（首页）：重置开场视频并回到 intro 阶段。
   const goHome = () => {
@@ -154,6 +156,7 @@ function App() {
             onBack={closeProject}
             audioOn={audioOn}
             onToggleAudio={toggleAudio}
+            onSetAudio={setAudio}
             onNavigate={openMenuSection}
           />
         </div>

@@ -5,13 +5,13 @@ import styles from './ProjectShowcase.module.css'
 
 export default function ProjectShowcase({ initialIndex = null, onOpenProject, onBack, onNavigate, audioOn, onToggleAudio }) {
   const canvasRef = useRef(null)
+  const carouselRef = useRef(null) // { focusCard, dispose }
   const [activeIndex, setActiveIndex] = useState(initialIndex ?? 0)
   const [webglFailed, setWebglFailed] = useState(false)
   const pageTurnAudioRef = useRef(null)
   const lastPageTurnRef = useRef(0)
 
   useEffect(() => {
-    let dispose
     let cancelled = false
 
     // 动态 import：WebGL 场景及其依赖（three + shaders）仅在进入主界面时才加载，
@@ -19,7 +19,7 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
     import('./gl/scene.js')
       .then(({ createCarousel }) => {
         if (cancelled) return
-        dispose = createCarousel(canvasRef.current, {
+        carouselRef.current = createCarousel(canvasRef.current, {
           initialIndex,
           onActiveChange: (index) => setActiveIndex(index % PROJECTS.length),
           onCardClick: (slot) => {
@@ -34,9 +34,27 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
 
     return () => {
       cancelled = true
-      dispose?.()
+      carouselRef.current?.dispose()
+      carouselRef.current = null
     }
   }, [])
+
+  // 点击左下角项目名 → 对应卡片旋转到中间；背景音乐关闭时按跨越的卡片数快速播放翻页音效。
+  const focusProject = (index) => {
+    const count = PROJECTS.length
+    const d = Math.abs(activeIndex - index)
+    const distance = Math.min(d, count - d) // 最短圆弧上跨越的卡片数
+    carouselRef.current?.focusCard(index)
+    if (audioOn || distance <= 0) return
+    for (let i = 0; i < distance; i++) {
+      setTimeout(() => {
+        const a = pageTurnAudioRef.current
+        if (!a) return
+        a.currentTime = 0
+        a.play().catch(() => {})
+      }, i * 120)
+    }
+  }
 
   // 翻页音效对象：仅在主页滚轮滑动时播放（背景音乐关闭时才生效）。
   useEffect(() => {
@@ -75,6 +93,7 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
         <TextOverlay
           projects={PROJECTS}
           activeIndex={activeIndex}
+          onSelectProject={focusProject}
           audioOn={audioOn}
           onToggleAudio={onToggleAudio}
           onBack={onBack}
