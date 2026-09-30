@@ -45,7 +45,7 @@
 /* ===== 顶部栏 ===== */
 .menu {
   position: absolute;
-  left: calc(13.7% - 80px);
+  left: calc(13.7% - 80px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
   top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
   transform: translateY(-50%);
   font-size: 0.865cqw;
