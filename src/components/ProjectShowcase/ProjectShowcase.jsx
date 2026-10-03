@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import TextOverlay from './TextOverlay'
 import { PROJECTS } from '../../data/projects'
 import styles from './ProjectShowcase.module.css'
@@ -10,6 +10,27 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
   const [webglFailed, setWebglFailed] = useState(false)
   const pageTurnAudioRef = useRef(null)
   const lastPageTurnRef = useRef(0)
+
+  // 按延迟数组（毫秒，相对触发时刻）依次播放翻页音效。无论背景音乐开关都生效。
+  const schedulePageTurns = useCallback((delays) => {
+    for (const delay of delays) {
+      setTimeout(() => {
+        const a = pageTurnAudioRef.current
+        if (!a) return
+        a.currentTime = 0
+        a.play().catch(() => {})
+      }, delay)
+    }
+  }, [])
+
+  // 等间隔（120ms）连播 times 次：点击项目名、滚轮滑动时用。
+  const playPageTurns = useCallback(
+    (times) => {
+      if (times <= 0) return
+      schedulePageTurns(Array.from({ length: times }, (_, i) => i * 120))
+    },
+    [schedulePageTurns]
+  )
 
   useEffect(() => {
     let cancelled = false
@@ -26,6 +47,9 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
             const i = slot % PROJECTS.length
             onOpenProject?.(PROJECTS[i]?.id, i)
           },
+          // 入场螺旋开始旋转（hero 进入 / 详情返回）时，按减速节奏连播 4 次翻页音效
+          //（间隔由短到长，最后一响在卡片定格前）。
+          onEntryStart: (delays) => schedulePageTurns(delays),
         })
       })
       .catch(() => {
@@ -39,24 +63,17 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
     }
   }, [])
 
-  // 点击左下角项目名 → 对应卡片旋转到中间；背景音乐关闭时按跨越的卡片数快速播放翻页音效。
+  // 点击左下角项目名 → 对应卡片旋转到中间；按跨越的卡片数快速播放翻页音效。
   const focusProject = (index) => {
     const count = PROJECTS.length
     const d = Math.abs(activeIndex - index)
     const distance = Math.min(d, count - d) // 最短圆弧上跨越的卡片数
     carouselRef.current?.focusCard(index)
-    if (audioOn || distance <= 0) return
-    for (let i = 0; i < distance; i++) {
-      setTimeout(() => {
-        const a = pageTurnAudioRef.current
-        if (!a) return
-        a.currentTime = 0
-        a.play().catch(() => {})
-      }, i * 120)
-    }
+    if (distance <= 0) return
+    playPageTurns(distance)
   }
 
-  // 翻页音效对象：仅在主页滚轮滑动时播放（背景音乐关闭时才生效）。
+  // 翻页音效对象：入场螺旋、点击项目名、滚轮滑动时播放，与背景音乐开关无关。
   useEffect(() => {
     const audio = new Audio('/music/翻页声.mp3')
     audio.preload = 'auto'
@@ -71,18 +88,14 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
   // 滚轮滑动 → 播放一次翻页音效（节流 150ms，避免连续滚动刷屏）。
   useEffect(() => {
     const onWheel = () => {
-      if (audioOn) return
       const now = performance.now()
       if (now - lastPageTurnRef.current < 150) return
       lastPageTurnRef.current = now
-      const a = pageTurnAudioRef.current
-      if (!a) return
-      a.currentTime = 0
-      a.play().catch(() => {})
+      playPageTurns(1)
     }
     window.addEventListener('wheel', onWheel, { passive: true })
     return () => window.removeEventListener('wheel', onWheel)
-  }, [audioOn])
+  }, [playPageTurns])
 
   return (
     <section className={styles.container}>

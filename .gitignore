@@ -30,3 +30,9 @@ test-results/
 Thumbs.db
 desktop.ini
 *.tmp
+
+# Debug / scratch artifacts (not part of the project)
+build_out.txt
+dbg1.png
+dbg2.png
+zoom-open.png

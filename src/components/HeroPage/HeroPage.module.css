@@ -36,7 +36,7 @@
   /* Center in viewport */
   top: 50%;
   left: 50%;
-  transform: translate(calc(-50% + 8px), -50%);
+  transform: translate(-50%, -50%);
 
   overflow: hidden;          /* Figma: clipsContent=true */
   pointer-events: auto;      /* Re-enable pointer events on canvas */
@@ -121,7 +121,7 @@
 .nav {
   position: absolute;
   left: 5.78%; /* 与左下「个人作品集」左对齐（FooterInfo .left margin-left 同为 5.78%） */
-  top: calc(13.75% - 35px); /* 与主页面/详情页统一上移 35px */
+  top: calc(13.75% - 65px); /* 与主页面/详情页统一上移 65px（原 -35px，再整体上移 30px） */
   /* hero 画布是 16:9 信箱（letterbox），cqw 会随画布宽度缩小；
      改用视口单位，字号/间距与主页面（全视口容器）保持一致 */
   --nav-link-size: 1.16vw;

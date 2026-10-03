@@ -45,7 +45,7 @@
 /* ===== 顶部栏 ===== */
 .menu {
   position: absolute;
-  left: calc(13.7% - 80px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
+  left: calc(13.7% - 40px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
   top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
   transform: translateY(-50%);
   font-size: 0.865cqw;
@@ -61,7 +61,7 @@
 
 .email {
   position: absolute;
-  right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
+  right: calc(15.4% - 240px); /* 整体右移 50px */
   top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
   transform: translateY(-50%);
   font-size: 0.56cqw;
@@ -71,15 +71,23 @@
 /* 定位在此，视觉样式见 NavMenu 组件 */
 .nav {
   position: absolute;
-  left: calc(13.7% - 80px);
-  top: calc(13.75% - 35px); /* 统一上移 35px（先上移 50px，再下移 15px） */
+  left: calc(13.7% - 40px);
+  top: calc(13.75% - 65px); /* 统一上移 65px（原 -35px，再整体上移 30px） */
+}
+
+/* ===== 左上角卡片（滚轮驱动四面转筒绕轴转动：人物卡 + 竖排标题交替排布） =====
+   组件容器为 0×0 锚点：left 定位卡片左边缘，top 定位卡片顶边。 */
+.card {
+  position: absolute;
+  left: 40px; /* 距屏幕左边缘 40px */
+  top: calc(5.8% - 30px + 6px); /* 返回键顶边(5.8% - 30px)下方 6px，卡片顶不越出返回键视觉顶部 */
 }
 
 /* ===== 右上 Cases ===== */
 .casesTitle {
   position: absolute;
-  right: calc(15.4% - 190px); /* 原 -200px，左移 60px */
-  top: calc(13.75% - 35px); /* 统一上移 35px（先上移 50px，再下移 15px） */
+  right: calc(15.4% - 240px); /* 整体右移 50px */
+  top: calc(13.75% - 65px); /* 统一上移 65px（原 -35px，再整体上移 30px） */
   font-size: 3.5cqw;
   font-weight: 400;
   color: #fff;
@@ -89,11 +97,22 @@
   user-select: none;
 }
 
-/* ===== 左侧日期 ===== */
+/* ===== 左侧日期行：Launch 标签（卡片左边缘，灰色）+ 日期（左边缘与菜单导航对齐） ===== */
+.dateLaunch {
+  position: absolute;
+  left: 40px; /* 与卡片左边缘对齐 */
+  top: 50%; /* 与中心卡片水平中线对齐 */
+  transform: translateY(-50%);
+  font-size: 0.76cqw; /* 比日期小 20% */
+  color: rgba(255, 255, 255, 0.5); /* 灰色标签 */
+  line-height: 1;
+}
+
 .date {
   position: absolute;
-  left: calc(13.7% - 80px);
-  top: 46.7%;
+  left: calc(13.7% - 40px); /* 左边缘与菜单导航左边缘对齐 */
+  top: 50%; /* 与中心卡片水平中线对齐 */
+  transform: translateY(-50%);
   font-size: 0.95cqw;
   color: #fff;
   line-height: 1;
@@ -102,8 +121,8 @@
 /* ===== 右下大序号 ===== */
 .index {
   position: absolute;
-  right: calc(15.4% - 190px); /* 移到右下，右边缘与邮箱、Cases、项目详情对齐 */
-  top: 79%;
+  right: calc(15.4% - 240px); /* 移到右下，右边缘与邮箱、Cases、项目详情对齐 */
+  top: calc(79% + 30px); /* 与左侧项目名称底部对齐后，整体下移 30px */
   font-size: 6.2cqw;
   font-weight: 400;
   color: #fff;
@@ -114,7 +133,7 @@
 /* ===== 右侧项目详情 ===== */
 .projectInfo {
   position: absolute;
-  right: calc(15.4% - 190px); /* 右边缘与邮箱、Cases、作品列表对齐 */
+  right: calc(15.4% - 240px); /* 右边缘与邮箱、Cases、作品列表对齐 */
   top: 41.1%;
   width: 19%;
   display: flex;
@@ -151,11 +170,20 @@
   line-height: 1.9;
 }
 
-/* ===== 左下作品列表 ===== */
+/* ===== 左下作品列表：Scroll 标签（卡片左边缘，灰色）+ 项目名称（左边缘与菜单导航对齐） ===== */
+.scrollLabel {
+  position: absolute;
+  left: 40px; /* 与卡片左边缘对齐 */
+  bottom: calc(21% - 5.58cqw - 30px); /* 底部与项目名称底部对齐（整体下移 30px） */
+  font-size: 0.76cqw; /* 比日期小 20% */
+  color: rgba(255, 255, 255, 0.5); /* 灰色标签 */
+  line-height: 1;
+}
+
 .productList {
   position: absolute;
-  left: calc(13.7% - 80px); /* 移到左下，左边缘与菜单、日期对齐 */
-  bottom: calc(21% - 5.58cqw); /* 底部与右侧 01 数字底部对齐（01 top 79% + line-height 0.9×6.2cqw） */
+  left: calc(13.7% - 40px); /* 左边缘与菜单导航左边缘对齐 */
+  bottom: calc(21% - 5.58cqw - 30px); /* 底部与右侧 01 数字底部对齐，再整体下移 30px */
   display: flex;
   flex-direction: column;
   align-items: flex-start; /* 文字左对齐 */
@@ -191,6 +219,10 @@
 
   .date {
     font-size: 1.6cqw;
+  }
+  .dateLaunch,
+  .scrollLabel {
+    font-size: 1.28cqw; /* 比日期小 20% */
   }
   .casesTitle {
     font-size: 5.5cqw;

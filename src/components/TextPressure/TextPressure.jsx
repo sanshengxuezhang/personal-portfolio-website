@@ -170,7 +170,7 @@ const TextPressure = ({
 
         .flex {
           display: flex;
-          justify-content: space-between;
+          justify-content: center;
         }
 
         .stroke span {

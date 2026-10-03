@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import BackButton from '../BackButton/BackButton'
 import TopBarControls from '../TopBarControls/TopBarControls'
 import NavMenu from '../NavMenu/NavMenu'
+import CardSwap from '../CardSwap/CardSwap'
 import styles from './ProjectDetail.module.css'
 
 // 左侧项目分工信息（角色 + 人员）
@@ -13,7 +14,7 @@ const CREDITS = [
   ['摄影师:', '星星   三生'],
 ]
 
-export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio, onSetAudio, onNavigate }) {
+export default function ProjectDetail({ project, onBack, onHome, audioOn, onToggleAudio, onSetAudio, onNavigate }) {
   const scrollRef = useRef(null)
   const railRef = useRef(null) // 缩略图轨道
   const stripRef = useRef(null) // 缩略图列
@@ -21,9 +22,13 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
   const draggingRef = useRef(false)
   const videoRef = useRef(null)
   const [videoOpen, setVideoOpen] = useState(false)
+  const [zoomSrc, setZoomSrc] = useState(null) // 当前放大的单图（null = 未放大）
   const wasAudioOnRef = useRef(false)
   const onSetAudioRef = useRef(onSetAudio)
   onSetAudioRef.current = onSetAudio
+
+  // 详情长图路径 → 缩略图小图路径（01.webp → 01.thumb.webp）
+  const thumbOf = (src) => src.replace(/\.webp$/, '.thumb.webp')
 
   // 离开详情页时，若视频曾暂停背景音乐，恢复它。
   useEffect(() => {
@@ -47,10 +52,15 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
     scrollRef.current?.scrollTo(0, 0)
   }, [project?.id])
 
-  // Esc 返回
+  // Esc 返回（放大浮层打开时先关闭浮层）
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') onBack?.()
+      if (e.key !== 'Escape') return
+      setZoomSrc((cur) => {
+        if (cur) return null // 关闭放大浮层
+        onBack?.()
+        return cur
+      })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -155,6 +165,13 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
       <header className={styles.header}>
         <BackButton className={styles.back} onClick={onBack} />
         <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
+        {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
+        <CardSwap
+          className={styles.card}
+          cards={['/卡片/卡片.png', '/卡片/卡片-1.png']}
+          hoverCards={['/卡片/卡片-人物-蓝.png', '/卡片/卡片-文字-蓝.png']}
+          onClick={onHome}
+        />
         <TopBarControls
           audioOn={audioOn}
           onToggleAudio={onToggleAudio}
@@ -174,7 +191,7 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
             {images.map((src, i) => (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={thumbOf(src)}
                 alt=""
                 className={styles.thumbImg}
                 draggable={false}
@@ -184,12 +201,8 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
           </div>
           <div className={styles.thumbIndicator} ref={indicatorRef} />
         </aside>
-        {/* 右侧三生 logo：右上，与导航菜单顶部对齐、与下方年份右对齐 */}
-        <img className={styles.logo} src="/三生logo.svg" alt="三生" draggable={false} />
-        {/* 右侧项目代号：K1，垂直居中（更大） */}
-        <p className={styles.sideLabel}>K1</p>
-        {/* 年份：右侧底部，与 logo、K1 右对齐 */}
-        <span className={styles.sideLabelYear}>2024-2026</span>
+        {/* 左侧职责标签：职责板块左侧，顶部对齐、右边缘对齐卡片右边 */}
+        <span className={styles.roleLabel}>Role</span>
         {/* 左侧项目分工（菜单栏下方） */}
         <div className={styles.credits}>
           {CREDITS.map(([role, name]) => (
@@ -205,6 +218,8 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
           <br />
           所有视觉呈现以线上版本为准！
         </p>
+        {/* 左侧滚动标签：底部对齐声明板块、右边缘对齐卡片右边 */}
+        <span className={styles.scrollLabel}>Scroll</span>
       </header>
 
       <main className={styles.body}>
@@ -230,7 +245,9 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
             alt={`${project.name} 详情 ${i + 1}`}
             className={styles.image}
             loading="lazy"
+            decoding="async"
             draggable={false}
+            onClick={() => setZoomSrc(src)}
           />
         ))}
         {!project.detailImages?.length && (
@@ -260,6 +277,19 @@ export default function ProjectDetail({ project, onBack, audioOn, onToggleAudio,
               playsInline
             />
           </div>
+        </div>
+      )}
+
+      {/* 单图放大浮层：单击详情长图后全尺寸悬浮，背景变暗变模糊，单击退出 */}
+      {zoomSrc && (
+        <div
+          className={styles.zoomOverlay}
+          onClick={() => setZoomSrc(null)}
+          role="button"
+          aria-label="退出放大浏览"
+        >
+          <div className={styles.zoomBackdrop} aria-hidden="true" />
+          <img className={styles.zoomImage} src={zoomSrc} alt="详情图放大" draggable={false} />
         </div>
       )}
     </section>

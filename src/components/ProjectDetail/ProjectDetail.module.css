@@ -21,12 +21,14 @@
   inset: 0; /* 覆盖全屏，为内部 absolute 子元素提供视口高度的定位上下文 */
   z-index: 10;
   pointer-events: none; /* 让长图可滚动，按钮自身通过组件样式开启 pointer-events */
+  /* 左上角卡片右边缘 x 坐标：卡片 left 40px + 卡宽（卡高 × 104/245） */
+  --card-right: calc(40px + (7.95dvh - 35px + 6.632cqw - 18px) * 104 / 245);
 }
 
 /* 返回键：左上 */
 .back {
   position: absolute;
-  left: calc(13.7% - 80px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
+  left: calc(13.7% - 40px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
   top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
   transform: translateY(-50%);
   font-size: 0.865cqw;
@@ -35,8 +37,16 @@
 /* 左侧导航菜单：返回键下方，与主页面一致（视觉样式见 NavMenu 组件） */
 .nav {
   position: absolute;
-  left: calc(13.7% - 80px);
-  top: calc(13.75% - 35px); /* 与主页面统一上移 35px（先上移 50px，再下移 15px） */
+  left: calc(13.7% - 40px);
+  top: calc(13.75% - 65px); /* 与主页面统一上移 65px（原 -35px，再整体上移 30px） */
+}
+
+/* ===== 左上角卡片（滚轮驱动四面转筒绕轴转动，随顶栏固定） =====
+   组件容器为 0×0 锚点：left 定位卡片左边缘，top 定位卡片顶边。 */
+.card {
+  position: absolute;
+  left: 40px; /* 距屏幕左边缘 40px */
+  top: calc(5.8% - 30px + 6px); /* 返回键顶边(5.8% - 30px)下方 6px，卡片顶不越出返回键视觉顶部 */
 }
 
 /* 音乐开关：左中 */
@@ -92,6 +102,38 @@
   user-select: none;
 }
 
+/* ===== 单图放大浮层 ===== */
+.zoomOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  overflow-y: auto; /* 超高长图全尺寸显示时滚轮上下滚动浏览 */
+  overflow-x: hidden;
+  overscroll-behavior: contain; /* 滚到边界不连带滚动背后详情页 */
+  cursor: zoom-out;
+}
+
+.zoomBackdrop {
+  position: fixed; /* 固定覆盖视口，不随内容滚动 */
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.zoomImage {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: auto; /* 小于视口时居中，超出时可滚动 */
+  width: auto; /* 全尺寸：按原图原始分辨率显示，不铺满视口 */
+  max-width: 100vw; /* 超宽图缩到视口宽，超高图保持原尺寸可滚动 */
+  height: auto;
+  cursor: zoom-out;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
 .thumbIndicator {
   position: absolute;
   left: 0;
@@ -105,45 +147,29 @@
   pointer-events: none;
 }
 
-/* ===== 右侧项目代号：K1，垂直居中（更大） ===== */
-.sideLabel {
+/* ===== 左侧职责标签 Role：职责板块左侧，顶部对齐、右边缘对齐卡片右边 ===== */
+.roleLabel {
   position: absolute;
-  /* 水平居中于详情图右边缘与缩略图左边缘之间（左移 50px 后右移 100px，即净右移 50px）：
-     (图右边缘距右 (100cqw-960px)/2 + 缩略图左边缘距右 3.89cqw) / 2 */
-  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
-  top: 50%;
-  transform: translate(50%, -50%); /* 居中对齐：右边缘基准点改为元素中心 */
-  font-size: 2.6cqw; /* 更大的 K1（原 Viauco K1 为 0.8cqw） */
-  font-weight: 400;
-  color: #fff;
+  left: var(--card-right); /* 卡片右边缘（--card-right 定义在 .header） */
+  top: calc(50% - 3cqw); /* 职责板块顶部：5 行×0.8cqw + 4 间隙×0.5cqw = 6cqw 高，垂直居中于 50% */
+  transform: translateX(-100%); /* 右边缘对齐卡片右边 */
+  font-size: 0.76cqw; /* 与主页 Scroll 一致 */
+  color: rgba(255, 255, 255, 0.5); /* 灰色 */
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
 }
 
-/* ===== 右侧三生 logo：右上，顶部与导航菜单对齐、与 K1/年份居中 ===== */
-.logo {
+/* ===== 左侧滚动标签 Scroll：底部对齐声明板块、右边缘对齐卡片右边 ===== */
+.scrollLabel {
   position: absolute;
-  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
-  top: calc(13.75% - 35px); /* 与导航菜单顶部对齐 */
-  transform: translateX(50%); /* 居中对齐：右边缘基准点改为元素中心 */
-  width: 4cqw;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* 年份：右侧底部，与左下声明板块（两行，bottom 4.5%）中线对齐。
-   right 与 .logo、.sideLabel 相同 ⇒ 三者居中对齐。 */
-.sideLabelYear {
-  position: absolute;
-  right: calc((100cqw - 960px) / 4 + 1.945cqw - 50px);
-  bottom: calc(4.5% + 0.113cqw); /* 声明两行高 2×1.7×0.49cqw，本行高 1.8×0.8cqw，中线差的一半 */
-  transform: translateX(50%); /* 居中对齐：右边缘基准点改为元素中心 */
-  font-size: 0.8cqw;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.8;
+  left: var(--card-right);
+  bottom: 4.5%; /* 与声明板块底部对齐 */
+  transform: translateX(-100%);
+  font-size: 0.76cqw; /* 与主页 Scroll 一致 */
+  color: rgba(255, 255, 255, 0.5); /* 灰色 */
+  line-height: 1;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -152,7 +178,7 @@
 /* ===== 左侧项目分工（菜单栏下方） ===== */
 .credits {
   position: absolute;
-  left: calc(13.7% - 80px); /* 与左侧菜单栏左对齐 */
+  left: calc(13.7% - 40px); /* 与左侧菜单栏左对齐 */
   top: 50%;
   transform: translateY(-50%); /* 垂直居中 */
   display: flex;
@@ -183,7 +209,7 @@
 /* ===== 左侧底部声明 ===== */
 .disclaimer {
   position: absolute;
-  left: calc(13.7% - 80px); /* 与左侧菜单栏/分工模块左对齐 */
+  left: calc(13.7% - 40px); /* 与左侧菜单栏/分工模块左对齐 */
   bottom: 4.5%;
   font-size: 0.49cqw; /* 原 0.7cqw 缩小 30% */
   color: rgba(255, 255, 255, 0.35);
@@ -192,11 +218,9 @@
   user-select: none;
 }
 
-/* 窄屏无侧边空间时隐藏缩略图导航与项目标签 */
+/* 窄屏无侧边空间时隐藏缩略图导航 */
 @media (max-width: 1100px) {
-  .thumbRail,
-  .sideLabel,
-  .logo {
+  .thumbRail {
     display: none;
   }
 }
@@ -307,6 +331,7 @@
   width: min(100%, 960px);
   height: auto;
   margin-bottom: 0;
+  cursor: zoom-in; /* 鼠标悬浮显示放大镜（带 +），单击放大 */
 }
 
 .placeholder {

@@ -18,6 +18,8 @@ function App() {
   const [audioOn, setAudioOn] = useState(true)
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
+  const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
+  audioOnRef.current = audioOn
 
   useVideoScroll(
     videoRef,
@@ -43,17 +45,19 @@ function App() {
 
     audio.play().catch(() => {})
 
-    const unmute = () => {
+    // 首次交互解锁出声：取消静音；只有开关仍为 ON 时才真正播放。原来这里无条件地
+    // play()，会在开关已切到 OFF 时把音乐重新拉起（“off 却还在响”的根因）。
+    const unlock = () => {
       audio.muted = false
-      if (audio.paused) audio.play().catch(() => {})
+      if (audioOnRef.current) audio.play().catch(() => {})
     }
     const events = ['pointerdown', 'click', 'wheel', 'touchstart', 'keydown']
-    events.forEach((e) => window.addEventListener(e, unmute, { once: true }))
+    events.forEach((e) => window.addEventListener(e, unlock, { once: true }))
 
     return () => {
       audio.pause()
       audio.src = ''
-      events.forEach((e) => window.removeEventListener(e, unmute))
+      events.forEach((e) => window.removeEventListener(e, unlock))
     }
   }, [])
 
@@ -154,6 +158,7 @@ function App() {
           <ProjectDetail
             project={PROJECTS.find((p) => p.id === selectedProjectId)}
             onBack={closeProject}
+            onHome={goHome}
             audioOn={audioOn}
             onToggleAudio={toggleAudio}
             onSetAudio={setAudio}

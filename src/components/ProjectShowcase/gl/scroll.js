@@ -9,7 +9,7 @@
 // Endpoints are pinned at (0,0) and (1,1) with both handles at y = 0 and y = 1,
 // which forces zero velocity at each end. Start and stop stay smooth however
 // the handles move along x.
-function bezier(t, x1, y1, x2, y2) {
+export function bezier(t, x1, y1, x2, y2) {
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
   const ax = 1 - cx - bx;
@@ -98,7 +98,10 @@ export function createScrollController(element, config) {
     element.releasePointerCapture?.(e.pointerId);
   };
 
-  element.addEventListener("wheel", onWheel, { passive: false });
+  // Wheel 挂在 window 而不是 element（canvas）：左上角卡片现已 pointer-events:auto，
+  // 悬浮其上滚动时 wheel 目标为卡片、到不了 canvas，螺旋轮播就不会转。挂在 window
+  // 后任何位置滚动都能驱动轮播，与卡片自身的转筒（CardSwap 全局 wheel）并存。
+  window.addEventListener("wheel", onWheel, { passive: false });
   element.addEventListener("pointerdown", onPointerDown);
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
@@ -217,7 +220,7 @@ export function createScrollController(element, config) {
       return state.current;
     },
     dispose() {
-      element.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel);
       element.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);

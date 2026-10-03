@@ -22,7 +22,7 @@ export default function BackgroundVideo({ videoRef }) {
         loop
         playsInline
         preload="auto"
-        src="/首页背景视频-smooth.mp4"
+        src="/10月3日(6)-smooth.mp4"
       />
     </div>
   )

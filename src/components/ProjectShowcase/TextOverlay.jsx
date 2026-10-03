@@ -1,6 +1,7 @@
 import TopBarControls from '../TopBarControls/TopBarControls'
 import BackButton from '../BackButton/BackButton'
 import NavMenu from '../NavMenu/NavMenu'
+import CardSwap from '../CardSwap/CardSwap'
 import styles from './ProjectShowcase.module.css'
 
 export default function TextOverlay({ projects, activeIndex, onSelectProject, audioOn, onToggleAudio, onBack, onNavigate }) {
@@ -20,11 +21,20 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
       {/* 左侧导航（返回键下方） */}
       <NavMenu className={styles.nav} onNavigate={onNavigate} />
 
+      {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
+      <CardSwap
+        className={styles.card}
+        cards={['/卡片/卡片.png', '/卡片/卡片-1.png']}
+        hoverCards={['/卡片/卡片-人物-蓝.png', '/卡片/卡片-文字-蓝.png']}
+        onClick={onBack}
+      />
+
       {/* 右上 Cases */}
       <h1 className={styles.casesTitle}>Cases</h1>
 
-      {/* 左侧日期 */}
-      <span className={styles.date}>October 5, 2025</span>
+      {/* 左侧日期行：Launch 标签（卡片左边缘）+ 日期（左边缘与菜单导航对齐） */}
+      <span className={styles.dateLaunch}>Launch</span>
+      <span className={styles.date}>2025-10-5</span>
 
       {/* 左下大序号 */}
       <span className={styles.index}>{String(activeIndex + 1).padStart(2, '0')}</span>
@@ -37,7 +47,8 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
         <p className={styles.projectDescription}>{project.description}</p>
       </div>
 
-      {/* 右下作品列表 */}
+      {/* 左下作品列表：Scroll 标签（卡片左边缘）+ 项目名称（左边缘与菜单导航对齐） */}
+      <span className={styles.scrollLabel}>Scroll</span>
       <ul className={styles.productList}>
         {projects.map((p, i) => (
           <li

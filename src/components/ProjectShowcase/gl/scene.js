@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { config, IMAGES } from "./config.js";
 import { cardVertex, cardFragment } from "./shaders/card.js";
-import { createScrollController } from "./scroll.js";
+import { createScrollController, bezier } from "./scroll.js";
 import { createPostPipeline } from "./post.js";
 import { createCardBuffer } from "./cardbuffer.js";
 import { createTrail } from "./trail.js";
@@ -40,7 +40,35 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-export function createCarousel(canvas, { onActiveChange, onCardClick, initialIndex } = {}) {
+// 入场螺旋的进度函数：与 scroll.update 里 tween 的缓动完全一致。
+// 进度从 0 平滑涨到 1，先快后慢（由快到慢）。
+function entryEase(t) {
+  return bezier(t, config.entryEaseIn, 0, 1 - config.entryEaseOut, 1);
+}
+
+// 反解：进度到达 fraction 时对应的时刻 t ∈ [0,1]（二分查找）。
+function entryEaseTime(fraction) {
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (entryEase(mid) < fraction) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+// 入场螺旋的音效时刻（相对开始旋转的毫秒数）。等角间隔取点：旋转每走过全程的
+// 四分之一响一次，最后一响落在定格前（0.98）。螺旋由快到慢，等角间隔对应的
+// 时长自然由短到长，最后一响紧贴定格。
+function entrySoundDelays() {
+  const fractions = [0.25, 0.5, 0.75, 0.98];
+  return fractions.map((f) =>
+    Math.round(entryEaseTime(f) * config.entrySpinDuration)
+  );
+}
+
+export function createCarousel(canvas, { onActiveChange, onCardClick, initialIndex, onEntryStart } = {}) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,
@@ -229,6 +257,8 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
       easeOut: config.entryEaseOut,
     });
     entryStart = performance.now();
+    // 入场螺旋开始旋转（hero 进入 / 详情返回）时通知 React，按减速节奏连播 4 次翻页音效。
+    onEntryStart?.(entrySoundDelays());
   }
 
   const entryWait = setTimeout(() => {

@@ -1,0 +1,44 @@
+/* 四面转筒：四张面板（人物/文字/人物/文字）共用竖直转轴，排成横截面为正方形的四棱柱。
+   perspective 透视 + rotateY（90° 步进）+ translateZ（半宽）让相邻面板在转角处同时可见，
+   backface-visibility 隐藏背对观众的面板。.stage 定位（position/left/top）由调用方传入。 */
+
+.stage {
+  width: 0;
+  height: 0;
+  perspective: 1200px;
+  perspective-origin: center center;
+  pointer-events: auto; /* 卡片可悬浮/点击：滚轮仍全局绑定，卡片不拦截滚轮 */
+  cursor: pointer; /* 单击返回 hero，悬浮提示可点击 */
+}
+
+/* 3D 上下文：让 rotateY 绕轴 + translateZ 半径带透视 */
+.carousel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* 高度 = 返回键顶到导航菜单底的全高(7.95dvh - 35px + 6.632cqw) 再收窄 18px，
+     顶部在页面里再下移 6px。收窄后底边落在菜单文字上方、不越出菜单底，且给
+     3D 透视放大(约 +3%)留出余量。宽度随 104:245 比例自适应，JS 同步转筒半径 = 卡宽/2。 */
+  height: calc(7.95dvh - 35px + 6.632cqw - 18px);
+  aspect-ratio: 104 / 245; /* 与卡片图 104×245 同比例，宽度自动 = 高 × 104/245 */
+  backface-visibility: hidden; /* 隐藏背对观众的面板；转角处相邻两面仍同时可见 */
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}

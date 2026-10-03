@@ -5,7 +5,6 @@ import BackgroundVideo from '../BackgroundVideo/BackgroundVideo'
 import LanyardBadge from '../LanyardBadge/LanyardBadge'
 import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
-import AboutSection from '../AboutSection/AboutSection'
 import TopBarControls from '../TopBarControls/TopBarControls'
 import NavMenu from '../NavMenu/NavMenu'
 import styles from './HeroPage.module.css'
@@ -25,7 +24,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
   const contentRef = useRef(null)
   const roleRef = useRef(null)
   const footerRef = useRef(null)
-  const aboutRef = useRef(null)
 
   // Reset / start the 5-second inactivity timer
   const resetInactivityTimer = useCallback(() => {
@@ -102,10 +100,9 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
       }
 
       const canvasEl = canvasRef.current
-      const aboutEl = aboutRef.current
       const canvasH = canvasEl ? canvasEl.getBoundingClientRect().height : 0
-      const aboutH = aboutEl ? aboutEl.getBoundingClientRect().height : 0
-      const totalScroll = aboutH + 180
+      // Title scrolls up by one canvas-height so it fully exits the viewport.
+      const totalScroll = canvasH
 
       const remainingVideo = Math.max(0.001, video.duration - FADE_DURATION)
       const scrollProgress = Math.max(0, Math.min(1, (ct - FADE_DURATION) / remainingVideo))
@@ -138,10 +135,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
           <FooterInfo ref={footerRef} />
         </div>
 
-        {/* Title + About: move together with scroll.
-             Title always visible. About only visible when scrolling past hero fade point.
-             position: absolute fills canvas so AboutSection's top:100% works.
-             z-index 2 matches VISUAL DESIGNER layer. */}
+        {/* Title: moves up and off-screen as the video scrubs. */}
         <div
           style={{
             transform: `translateY(-${scrollOffset}px)`,
@@ -152,9 +146,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
           }}
         >
           <MainTitle />
-          <div style={{ opacity: scrollOffset > 0 ? 1 : 0, transition: 'opacity 0.3s' }}>
-            <AboutSection ref={aboutRef} visible={scrollOffset > 0} scrollOffset={scrollOffset} />
-          </div>
         </div>
       </div>
     </main>
