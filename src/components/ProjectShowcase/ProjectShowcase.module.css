@@ -103,7 +103,7 @@
   left: 40px; /* 与卡片左边缘对齐 */
   top: 50%; /* 与中心卡片水平中线对齐 */
   transform: translateY(-50%);
-  font-size: 0.76cqw; /* 比日期小 20% */
+  font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
   color: rgba(255, 255, 255, 0.5); /* 灰色标签 */
   line-height: 1;
 }
@@ -175,7 +175,7 @@
   position: absolute;
   left: 40px; /* 与卡片左边缘对齐 */
   bottom: calc(21% - 5.58cqw - 30px); /* 底部与项目名称底部对齐（整体下移 30px） */
-  font-size: 0.76cqw; /* 比日期小 20% */
+  font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
   color: rgba(255, 255, 255, 0.5); /* 灰色标签 */
   line-height: 1;
 }
@@ -222,7 +222,7 @@
   }
   .dateLaunch,
   .scrollLabel {
-    font-size: 1.28cqw; /* 比日期小 20% */
+    font-size: 0.896cqw; /* 原 1.28cqw，缩小 30% */
   }
   .casesTitle {
     font-size: 5.5cqw;

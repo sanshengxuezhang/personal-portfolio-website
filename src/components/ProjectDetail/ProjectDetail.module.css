@@ -147,13 +147,12 @@
   pointer-events: none;
 }
 
-/* ===== 左侧职责标签 Role：职责板块左侧，顶部对齐、右边缘对齐卡片右边 ===== */
+/* ===== 左侧职责标签 Role：职责板块左侧，顶部对齐、左边缘对齐左上角卡片左边缘 ===== */
 .roleLabel {
   position: absolute;
-  left: var(--card-right); /* 卡片右边缘（--card-right 定义在 .header） */
+  left: 40px; /* 左边缘对齐左上角卡片左边缘（卡片 left 40px） */
   top: calc(50% - 3cqw); /* 职责板块顶部：5 行×0.8cqw + 4 间隙×0.5cqw = 6cqw 高，垂直居中于 50% */
-  transform: translateX(-100%); /* 右边缘对齐卡片右边 */
-  font-size: 0.76cqw; /* 与主页 Scroll 一致 */
+  font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
   color: rgba(255, 255, 255, 0.5); /* 灰色 */
   line-height: 1;
   white-space: nowrap;
@@ -161,13 +160,12 @@
   user-select: none;
 }
 
-/* ===== 左侧滚动标签 Scroll：底部对齐声明板块、右边缘对齐卡片右边 ===== */
+/* ===== 左侧滚动标签 Scroll：底部对齐声明板块、左边缘对齐左上角卡片左边缘 ===== */
 .scrollLabel {
   position: absolute;
-  left: var(--card-right);
-  bottom: 4.5%; /* 与声明板块底部对齐 */
-  transform: translateX(-100%);
-  font-size: 0.76cqw; /* 与主页 Scroll 一致 */
+  left: 40px; /* 左边缘对齐左上角卡片左边缘（卡片 left 40px） */
+  bottom: calc(21% - 5.58cqw - 30px); /* 与主页 Scroll 相同位置 */
+  font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
   color: rgba(255, 255, 255, 0.5); /* 灰色 */
   line-height: 1;
   white-space: nowrap;
@@ -210,7 +208,7 @@
 .disclaimer {
   position: absolute;
   left: calc(13.7% - 40px); /* 与左侧菜单栏/分工模块左对齐 */
-  bottom: 4.5%;
+  bottom: calc(21% - 5.58cqw - 30px); /* 与 Scroll 底部对齐（同主页位置） */
   font-size: 0.49cqw; /* 原 0.7cqw 缩小 30% */
   color: rgba(255, 255, 255, 0.35);
   line-height: 1.7;

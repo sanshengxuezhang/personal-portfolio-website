@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import BackgroundVideo from '../BackgroundVideo/BackgroundVideo'
@@ -6,7 +6,6 @@ import LanyardBadge from '../LanyardBadge/LanyardBadge'
 import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import TopBarControls from '../TopBarControls/TopBarControls'
-import NavMenu from '../NavMenu/NavMenu'
 import styles from './HeroPage.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -15,29 +14,21 @@ const FADE_DURATION = 1          // seconds of video to fade hero content
 const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
-export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate, onWork }) {
+export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
   const [badgeVisible, setBadgeVisible] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
-  const inactivityTimer = useRef(null)
   const canvasRef = useRef(null)
   const contentRef = useRef(null)
   const roleRef = useRef(null)
   const footerRef = useRef(null)
 
-  // Reset / start the 5-second inactivity timer
-  const resetInactivityTimer = useCallback(() => {
-    if (inactivityTimer.current) clearTimeout(inactivityTimer.current)
-    inactivityTimer.current = setTimeout(() => {
-      setBadgeVisible(true)
-    }, 5000)
-  }, [])
-
-  // Start timer on mount
+  // 鼠标单击页面任意区域 → 工牌落下
   useEffect(() => {
-    resetInactivityTimer()
-    return () => clearTimeout(inactivityTimer.current)
-  }, [resetInactivityTimer])
+    const handleClick = () => setBadgeVisible(true)
+    window.addEventListener('click', handleClick)
+    return () => window.removeEventListener('click', handleClick)
+  }, [])
 
   // GSAP entrance animations — staggered reveal on mount
   useGSAP(() => {
@@ -60,14 +51,11 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
   // Wheel / scroll → retract badge
   useEffect(() => {
     const handleWheel = () => {
-      if (badgeVisible) {
-        setBadgeVisible(false)
-        resetInactivityTimer()
-      }
+      if (badgeVisible) setBadgeVisible(false)
     }
     window.addEventListener('wheel', handleWheel, { passive: true })
     return () => window.removeEventListener('wheel', handleWheel)
-  }, [badgeVisible, resetInactivityTimer])
+  }, [badgeVisible])
 
   // Video-driven: content fade + title scale + scroll tracking
   useEffect(() => {
@@ -125,7 +113,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onNavigate,
         <div ref={contentRef} className={styles.content}>
           <LanyardBadge className={styles.lanyardBadge} visible={badgeVisible} />
           <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
-          <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onWork} />
           <TopBarControls
             audioOn={audioOn}
             onToggleAudio={onToggleAudio}

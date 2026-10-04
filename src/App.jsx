@@ -6,8 +6,6 @@ import SectionPlaceholder from './components/SectionPlaceholder/SectionPlacehold
 import useVideoScroll from './hooks/useVideoScroll'
 import { PROJECTS } from './data/projects'
 
-const FADE_MS = 800
-
 function App() {
   const videoRef = useRef(null)
   const audioRef = useRef(null)
@@ -27,11 +25,10 @@ function App() {
     introKey,
   )
 
-  // 进入主界面后，淡出 hero，FADE_MS 后卸载以释放视频资源。
+  // 进入主界面后立即卸载 hero 以释放视频资源（直接进入，不做渐隐过渡）。
   useEffect(() => {
     if (phase !== 'showcase') return
-    const t = setTimeout(() => setHeroGone(true), FADE_MS)
-    return () => clearTimeout(t)
+    setHeroGone(true)
   }, [phase])
 
   // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
@@ -107,9 +104,6 @@ function App() {
     setPhase('showcase')
   }
 
-  // hero 开场页点击 WORK 菜单 → 直接进入作品主界面。
-  const goShowcase = () => setPhase('showcase')
-
   return (
     <div
       style={{
@@ -126,11 +120,10 @@ function App() {
             position: 'absolute',
             inset: 0,
             opacity: phase === 'showcase' ? 0 : 1,
-            transition: `opacity ${FADE_MS}ms ease`,
             pointerEvents: phase === 'showcase' ? 'none' : 'auto',
           }}
         >
-          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} onNavigate={openMenuSection} onWork={goShowcase} />
+          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 
@@ -140,7 +133,6 @@ function App() {
             position: 'absolute',
             inset: 0,
             opacity: 1,
-            animation: `showcaseFadeIn ${FADE_MS}ms ease`,
           }}
         >
           <ProjectShowcase initialIndex={lastCardIndex} onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />

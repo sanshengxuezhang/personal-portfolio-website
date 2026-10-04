@@ -238,13 +238,11 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     scroll.state.target = scroll.state.current;
     shuffleEntryOrder();
     for (const card of cards) {
-      card.userData.entry = 1;
-      // Written straight through as well as onto the card. The buffer is drawn
-      // at the top of the frame and only picks up uniforms the loop below sets,
-      // so going through the loop alone would draw one frame of whole cards —
-      // and this runs on the frame the textures land, which is exactly when
-      // that frame would be visible.
-      card.material.uniforms.uEntry.value = 1;
+      // 直接进入：卡片一入场就完全可见（uEntry=0），去掉「缺席→溶解浮现」的黑场，
+      // 只保留螺旋旋转（beginEntry 里的 scroll.goTo）。仍直接写入 uniform 覆盖初始值，
+      // 供每帧开头先绘制的卡缓冲区读到正确状态，避免闪现一整张卡。
+      card.userData.entry = 0;
+      card.material.uniforms.uEntry.value = 0;
     }
   }
 
