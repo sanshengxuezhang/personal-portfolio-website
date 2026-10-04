@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import styles from './TopBarControls.module.css'
 
 const EMAIL = '1041228722sc@gmail.com'
@@ -6,10 +5,7 @@ const EMAIL = '1041228722sc@gmail.com'
 // 顶部栏公共控件：音乐开关 + 邮箱复制。
 // 视觉样式在 TopBarControls.module.css，位置由父级通过 audioClassName / emailClassName 注入。
 export default function TopBarControls({ audioOn, onToggleAudio, audioClassName = '', emailClassName = '' }) {
-  const [copied, setCopied] = useState(false)
-  const copyTimer = useRef(null)
-
-  // 点击复制邮箱，短暂提示“已复制”。
+  // 点击复制邮箱。
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL)
@@ -23,9 +19,6 @@ export default function TopBarControls({ audioOn, onToggleAudio, audioClassName 
       document.execCommand('copy')
       document.body.removeChild(ta)
     }
-    setCopied(true)
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopied(false), 2000)
   }
 
   return (
@@ -62,7 +55,6 @@ export default function TopBarControls({ audioOn, onToggleAudio, audioClassName 
         onClick={copyEmail}
         title="点击复制邮箱"
       >
-        <span className={styles.copyHint}>{copied ? '已复制' : '点击复制'}</span>
         <span className={styles.emailText}>{EMAIL}</span>
       </button>
     </>

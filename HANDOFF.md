@@ -1,9 +1,9 @@
 # 作品集进度交接
 
-更新日期：2026-10-04（J: 盘，Node v24.15.0）
+更新日期：2026-10-05（E: 盘，Node v25.2.1）
 
 ## 当前目标
-作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**hero 去菜单/工牌单击触发**、**hero→主界面直接进入（去渐隐）**、**卡片入场去溶解**、**主标题字体修复（Roboto Flex）**、**主/详情页标签字号与位置微调**。视觉微调仍在进行中。
+作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**主标题居中修复**、**hero 换新视频 (8) + 遮罩调浅**、**邮箱去提示文字**。视觉微调仍在进行中。
 
 ## 当前代码状态
 - React 19 + Vite 8 + Three.js（另有 GSAP 等）；准确版本见 `package.json` / 锁文件。
@@ -14,7 +14,14 @@
 - 入场：卡片 `uEntry=0`（一加载完就完整可见，去溶解），保留螺旋旋转（`entrySpinDuration` 2400ms）。
 - 翻页音效：与背景音乐开关无关——主页滚轮、点击项目名连播、入场螺旋连播。
 
-## 本次会话新增（J: 盘，2026-10-04）
+## 本次会话新增（E: 盘，2026-10-05）
+- **主标题居中修复**：`TextPressure.jsx` 的 `.flex` 由 `justify-content: space-between` 改回 `center`。实测 space-between 下超宽标题「左对齐 + 向右溢出」，文字中心 1081.4（偏右 121px）；改回 center 后文字中心精确 960.0（Playwright 测 firstCharLeft/lastCharRight 验证）。对应交接文档待办「space-between 是否居中」——**已解决**。
+- **hero 换新视频**：`BackgroundVideo.jsx` src → `10月3日(8)-smooth.mp4`（全 I 帧 `-g 1`、去音轨，36.3MB；raw 28.8MB 一并入库）。
+- **hero 黑色遮罩调浅**：`HeroPage.module.css` `.overlay` `rgba(0,0,0,0.6)` → `0.3`（60% → 30%）。
+- **邮箱去提示文字**：`TopBarControls.jsx` 移除邮箱前「点击复制 / 已复制」`copyHint`，保留复制功能（clipboard + execCommand 兜底）；清理随之失效的 `copied` 状态、`copyTimer` ref 及 `.copyHint`/`.email baseline` 样式。
+- 删除本会话已废弃的 `10月3日(7)` 视频（hero 已换 (8)，素材原件仍在旧草稿目录）。
+
+## 上一会话（J: 盘，2026-10-04，已提交 58fb31c）
 - **hero → 主界面直接进入（去渐隐）**：`App.jsx` 移除 `FADE_MS`、hero 的 `opacity` 渐隐过渡与主界面的 `showcaseFadeIn` 渐入动画；进入 `showcase` 后立即 `setHeroGone(true)` 卸载 hero 释放视频。
 - **卡片入场去溶解**：`gl/scene.js` `parkForEntry` 里 `uEntry` 由 1 改 0，卡片贴图加载完即完整可见，去掉「缺席→抖动溶解」造成的黑场；螺旋旋转与返回定位保留。
 - **hero 页去掉菜单导航板块**：`HeroPage.jsx` 移除 `NavMenu`（及 `onNavigate`/`onWork` props），`App.jsx` 删除不再使用的 `goShowcase`。hero 进入主界面仅靠滚轮滚到结尾。
@@ -25,7 +32,7 @@
 - **详情 Scroll/声明位置对齐主页**：详情 `Scroll` 与声明板块（`.disclaimer`）`bottom: 4.5%` → `calc(21% - 5.58cqw - 30px)`，与主页 Scroll 同位置公式。⚠️ 用户原话「下移」，但主页 Scroll 实际**更靠上**（约 8.3% vs 4.5%），所以本次是**上移**，方向待用户确认。
 - 尝试过 `ParticleText` 替换主标题，后按用户要求**已还原并删除**该组件；主标题仍为 `TextPressure`。
 
-## 上一会话（E: 盘，已提交 5c7b9b2）
+## 更早会话（E: 盘，已提交 5c7b9b2）
 - 全部项目详情长图 webp 化并全量接入（K1 34 段、V3 35 段、TG01 26、H26 25、V1 25、H22 26，含 `.thumb.webp` 缩略图）。
 - hero 换新视频 `10月3日(6)-smooth.mp4`、主标题精确居中、移除 About Me/三生 logo。
 - 新增 `CardSwap`（左上角四面转筒，悬浮切蓝、单击返回 hero）。
@@ -43,8 +50,7 @@
 
 ## 已知问题 / 待办
 - **另一台电脑（Node v25.2.1）`npm run build` 崩溃**（rolldown 渲染期，退出码 0xC0000409），已确认与代码无关；本机 Node 24 构建正常，构建验证请在本机做。
-- **详情 Scroll/声明「下移」实为上移**：本次按「与主页 Scroll 同位置」改成了 `calc(21% - 5.58cqw - 30px)`（约 8.3%），但用户说的是「下移」；如需更靠下改小 `bottom` 值。
-- `TextPressure` flex 为 `space-between`（按用户给的 React Bits 代码），若标题左右拉伸/未居中，可改回 `justify-content: center`。
+- **详情 Scroll/声明「下移」实为上移**：本次按「与主页 Scroll 同位置」改成了 `calc(21% - 5.58cqw - 30px)`（约 8.3%），但用户说的是「下移」；如需更靠下改小 `bottom` 值。**仍未获用户确认方向**。
 - 视频素材文件夹名 `viede` 是 "video" 笔误；`V3 video.mp4`、`V3 video cover.jpg`、`K1 video cover.jpg` 文件名含空格（URL 用 `%20`）。
 - 视频浮层：K1、V3 已接入；TG01/H26/V1/H22 无 `video` 字段。
 - 移动端/触屏进不了主界面（开场视频只响应滚轮）；用户已确认暂缓。
@@ -53,7 +59,7 @@
 - Figma 右下黑矩形（`Rectangle 16`）未实现，用途待确认。
 
 ## 下一步
-1. 视觉验收：确认详情 Role/Scroll/声明位置、Roboto Flex 标题效果、space-between 是否居中。
+1. 视觉验收：确认详情 Role/Scroll/声明位置、Roboto Flex 标题效果。
 2. 接入 MiSans 字体。
 3. 合并 `feature/project-showcase` 到 `main`。
 4. 接入 TG01/H26/V1/H22 的视频与文案（详情长图已接入）。
@@ -68,6 +74,6 @@
 - 另一台电脑（E: 盘）ACTIVE 仓库路径：`E:\vibe code\wangzhi\个人作品网站\personal-portfolio-website`（Node v25，构建崩溃、dev 正常）。旧草稿目录 `E:\vibe code\Personal portfolio website` 不要改。
 - GitHub 私有仓库：`https://github.com/sanshengxuezhang/personal-portfolio-website`。
 - `.mcp.json`（含 Figma 令牌）、插件登录、本机代理缓存、`.env` 不进入仓库（已 gitignore）；各电脑单独配置 Figma MCP 令牌。
-- 视频按普通 Git 保存：`首页背景视频-smooth.mp4`（约 73MB）、hero 用的 `10月3日(6)-smooth.mp4`（40.9MB）等；GitHub 超 50MB 提示但未阻止。
+- 视频按普通 Git 保存：`首页背景视频-smooth.mp4`（约 73MB）、hero 用的 `10月3日(8)-smooth.mp4`（36.3MB）等；GitHub 超 50MB 提示但未阻止。
 - `test-smooth.mjs`、`test-align.mjs` 是手动检查脚本，需本地 dev server + Playwright，不作为已通过的自动测试。
 - 识图：本机（J:）用 modlens；另一台电脑用 `node vision.cjs`（DASHSCOPE 欠费）。
