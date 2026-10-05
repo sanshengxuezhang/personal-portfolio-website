@@ -3,6 +3,7 @@ import HeroPage from './components/HeroPage/HeroPage'
 import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
 import ProjectDetail from './components/ProjectDetail/ProjectDetail'
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
+import AboutPage from './components/AboutPage/AboutPage'
 import useVideoScroll from './hooks/useVideoScroll'
 import { PROJECTS } from './data/projects'
 
@@ -159,9 +160,12 @@ function App() {
         </div>
       )}
 
-      {phase === 'section' && (
-        <SectionPlaceholder section={menuSection} onBack={closeSection} />
-      )}
+      {phase === 'section' &&
+        (menuSection === 'ABOUT' ? (
+          <AboutPage onBack={closeSection} />
+        ) : (
+          <SectionPlaceholder section={menuSection} onBack={closeSection} />
+        ))}
     </div>
   )
 }
