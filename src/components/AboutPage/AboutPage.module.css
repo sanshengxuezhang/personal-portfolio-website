@@ -1,4 +1,6 @@
-/* ABOUT 页面：全屏黑底 + 返回键 + 个人介绍长图（纵向滚动）。 */
+/* ABOUT 页面：按 Figma 设计稿（2560×1279）落地。
+   横向定位用 cqw（设计稿 25.6px = 1cqw），纵向定位用视口高度百分比（12.79px = 1%）。
+   正文统一 15px、60% 白；四个卡片为玻璃材质；标题与正文均左对齐。 */
 
 .container {
   position: absolute;
@@ -6,37 +8,321 @@
   width: 100%;
   height: 100%;
   background: #000;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
   container-type: inline-size;
   color: #fff;
-  -webkit-overflow-scrolling: touch;
+  font-family: 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-.header {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none; /* 让长图可滚动，返回键自身开启 pointer-events */
-}
-
-.back {
+/* 背景人物图：全屏铺满，不拦截鼠标、不可被选中 */
+.bg {
   position: absolute;
-  left: calc(13.7% - 80px);
-  top: calc(5.8% - 30px);
-  font-size: 0.865cqw;
-  pointer-events: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
 }
 
-.body {
+/* ===== 姓名 + 职位 ===== */
+.nameBlock {
+  position: absolute;
+  left: 35.98cqw; /* 921px */
+  top: 11.73%; /* 150px */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 96px 0;
+  align-items: flex-end;
+  gap: 0.294cqw; /* 7.531px */
+  z-index: 1;
 }
 
-.image {
-  display: block;
-  width: min(100%, 960px);
-  height: auto;
+.name,
+.role {
+  margin: 0;
+  font-size: 1.428cqw; /* 36.559px */
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
 }
+
+.name {
+  font-weight: 700;
+}
+
+.role {
+  font-weight: 400;
+}
+
+/* ===== 卡片通用（玻璃材质） ===== */
+.card {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.872cqw; /* 22.316px */
+  /* 玻璃质感：半透明白渐变 + 背景模糊 + 高光描边 + 内高光 + 外投影 */
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 45%, rgba(0, 0, 0, 0.14) 100%);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 悬浮时卡片放大并倾斜，需置于相邻卡片之上 */
+.card:hover {
+  z-index: 20;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.428cqw; /* 36.559px */
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f19500;
+  white-space: nowrap;
+}
+
+/* 工作经历：标题「工作经历」与正文（时间轴缩进 1.6cqw）左对齐 */
+.cardExp .cardTitle {
+  padding-left: 1.6cqw;
+}
+
+/* 技能图标旋转轨道：置于「能力与定位」卡片上方 */
+.orbit {
+  position: absolute;
+  left: calc(27.42cqw - 30px); /* 与能力与定位卡片同左，左移 30px */
+  top: calc(10% + 100px); /* 整体下移 100px */
+  width: 20cqw; /* 略宽于卡片（18.04cqw） */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== 个人信息 ===== */
+.cardPersonal {
+  left: 12.27cqw; /* 314px */
+  top: 25%; /* 个人信息仍顶部定位（不参与底部对齐）；上提以与底部对齐的「核心能力」保持间距 */
+  width: 9.17cqw; /* 234.732px */
+  /* 高度随文字自适应 */
+  padding: 1.5cqw 1.52cqw; /* 上/下 1.5cqw、左/右 1.52cqw */
+  gap: 0.54cqw; /* 13.808px */
+}
+
+.personalInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24cqw; /* 6px */
+}
+
+.personalLine {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 核心能力 ===== */
+.cardSkills {
+  left: 12.27cqw; /* 314px */
+  bottom: 7.19%; /* 与其他两卡底部对齐（原 top 697 + 高 490 = 1187，距底 92px） */
+  width: 9.06cqw; /* 232px */
+  /* 高度随文字自适应 */
+  padding: 1.5cqw 1.45cqw; /* 上/下 1.5cqw、左/右 1.45cqw */
+  gap: 0.6cqw;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 0.16cqw;
+}
+
+.skillItem {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 能力与定位 ===== */
+.cardAbout {
+  left: 27.42cqw; /* 702px */
+  bottom: 7.19%; /* 与其他两卡底部对齐（原 top 497 + 高 690.387 = 1187.4，距底 91.6px） */
+  width: 18.04cqw; /* 461.932px */
+  /* 高度随文字自适应 */
+  padding: 1.5cqw 1.45cqw;
+  gap: 0.6cqw;
+}
+
+.aboutParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55cqw; /* 14px */
+}
+
+.aboutParagraph {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 工作经历 ===== */
+.cardExp {
+  left: 74.02cqw; /* 1895px */
+  bottom: 7.19%; /* 与其他两卡底部对齐（原 top 237 + 高 949.596 = 1186.6，距底 92.4px） */
+  width: 19.42cqw; /* 497.079px */
+  /* 高度随文字自适应 */
+  padding: 1.5cqw 1.45cqw;
+  gap: 0.6cqw;
+}
+
+.expList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.expItem {
+  position: relative;
+  padding-left: 1.6cqw;
+  padding-bottom: 1.6cqw; /* 三段经历之间的纵向间距（大于职位与正文之间的间隙） */
+}
+
+/* 时间轴竖线 */
+.expItem::before {
+  content: '';
+  position: absolute;
+  left: 0.3cqw;
+  top: 0.95cqw;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.expItem:last-child {
+  padding-bottom: 0;
+}
+
+.expItem:last-child::before {
+  display: none;
+}
+
+.expDot {
+  position: absolute;
+  left: 0.3cqw;
+  top: 0.1cqw;
+  transform: translateX(-50%);
+  width: 0.62cqw;
+  height: 0.62cqw;
+  border-radius: 50%;
+  background: #05b8ff;
+}
+
+.expHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6cqw;
+}
+
+.expCompany {
+  font-size: 0.785cqw; /* 20.084px */
+  font-weight: 500;
+  font-family: 'MiSans Medium', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.expPeriod {
+  font-size: 0.883cqw; /* 22.594px */
+  font-weight: 500;
+  font-family: 'MiSans Medium', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.expRole {
+  margin: 0.22cqw 0 0;
+  font-size: 0.785cqw; /* 20.084px */
+  font-weight: 400;
+  line-height: 1.4;
+  color: #05b8ff;
+}
+
+/* 职位与正文之间留有较大间隙（但小于三段经历之间的间距）；段落间正常换行，不留额外间隙 */
+.expDesc {
+  margin: 0.9cqw 0 0;
+  font-size: 15px;
+  font-weight: 300;
+  font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: pre-wrap;
+}
+
+/* ===== 联系方式 ===== */
+.contact {
+  position: absolute;
+  left: 52.15cqw; /* 1335px */
+  top: 69.27%; /* 886px */
+  display: flex;
+  flex-direction: column;
+  gap: 0.72cqw; /* 整体缩小 20%（原 0.9cqw） */
+  z-index: 1;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 0.44cqw; /* 整体缩小 20%（原 0.55cqw） */
+}
+
+.contactIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.973cqw; /* 整体缩小 20%（原 1.216cqw） */
+  height: 0.973cqw;
+  border-radius: 0.162cqw; /* 整体缩小 20%（原 0.203cqw） */
+  background: #010101;
+  flex-shrink: 0;
+}
+
+.contactIcon svg {
+  width: 0.72cqw; /* 整体缩小 20%（原 0.9cqw） */
+  height: 0.72cqw;
+}
+
+.contactText {
+  font-size: 0.628cqw; /* 整体缩小 20%（原 0.785cqw） */
+  font-weight: 500;
+  font-family: 'MiSans Medium', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* ===== 开场渐显动画：各板块按顺序（名字职位 → 个人信息 → 核心能力 → 能力与定位 → 工作经历 → 联系方式 → 技能图标旋转轨道）依次出现 ===== */
+@keyframes aboutFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.nameBlock    { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
+.cardPersonal { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+.cardSkills   { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
+.cardAbout    { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both; }
+.cardExp      { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both; }
+.contact      { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.00s both; }
+.orbit        { animation: aboutFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.22s both; }

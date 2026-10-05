@@ -118,6 +118,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
             onToggleAudio={onToggleAudio}
             audioClassName={styles.audioToggle}
             emailClassName={styles.email}
+            showCopyHint={false}
           />
           <FooterInfo ref={footerRef} />
         </div>

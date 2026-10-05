@@ -16,6 +16,11 @@
   pointer-events: auto;
 }
 
+/* 邮箱按钮让“点击复制”与邮箱地址按文字基线对齐 */
+.email {
+  align-items: baseline;
+}
+
 .audioState {
   color: #fff;
 }
@@ -36,6 +41,10 @@
 .audioDash {
   color: #fff;
   line-height: 1;
+}
+
+.copyHint {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .emailText {

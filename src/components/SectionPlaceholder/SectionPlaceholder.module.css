@@ -1,4 +1,4 @@
-/* 占位新界面：全屏黑底 + 返回键（与主页同款）+ 居中提示。 */
+/* 占位新界面：全屏黑底 + 顶部栏（与主页一致，由 SectionTopBar 提供）+ 居中提示。 */
 
 .wrap {
   position: absolute;
@@ -12,14 +12,6 @@
 @keyframes sectionFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-/* 返回键：与主页返回键同位置、同大小 */
-.backButton {
-  position: absolute;
-  left: calc(13.7% - 80px);
-  top: calc(5.8% - 30px);
-  font-size: 0.865cqw;
 }
 
 .note {

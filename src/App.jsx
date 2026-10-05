@@ -162,9 +162,9 @@ function App() {
 
       {phase === 'section' &&
         (menuSection === 'ABOUT' ? (
-          <AboutPage onBack={closeSection} />
+          <AboutPage onBack={closeSection} onHome={goHome} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ) : (
-          <SectionPlaceholder section={menuSection} onBack={closeSection} />
+          <SectionPlaceholder section={menuSection} onBack={closeSection} onHome={goHome} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ))}
     </div>
   )

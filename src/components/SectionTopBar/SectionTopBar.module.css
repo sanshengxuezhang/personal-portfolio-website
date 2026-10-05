@@ -1,0 +1,82 @@
+/* 子页面顶部栏：覆盖全屏，为内部 absolute 子元素提供定位上下文。
+   位置与作品主界面顶部栏一致（返回键 / 音乐开关 / 邮箱 / 左上角卡片）。
+   覆盖层 pointer-events:none，控件自身通过组件样式开启交互。 */
+
+.header {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif; /* 与主界面覆盖层一致，保证 Audio/邮箱文字渲染一致 */
+}
+
+/* 返回键：左上，与主页面一致 */
+.back {
+  position: absolute;
+  left: calc(13.7% - 40px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白，左移使箭头与下方导航栏左对齐 */
+  top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高 */
+  transform: translateY(-50%);
+  font-size: 0.865cqw;
+}
+
+/* 音乐开关：左中，与主页面一致 */
+.audio {
+  position: absolute;
+  left: calc(32.6% - 190px);
+  top: calc(5.8% - 30px + 0.787cqw);
+  transform: translateY(-50%);
+  font-size: 0.665cqw;
+}
+
+/* 邮箱：右上，与主页面一致 */
+.email {
+  position: absolute;
+  right: calc(15.4% - 240px);
+  top: calc(5.8% - 30px + 0.787cqw);
+  transform: translateY(-50%);
+  font-size: 0.56cqw;
+}
+
+/* 左上角卡片：组件容器为 0×0 锚点，left 定位卡片左边缘、top 定位卡片顶边 */
+.card {
+  position: absolute;
+  left: 40px;
+  top: calc(5.8% - 30px + 6px);
+}
+
+/* 左侧标签：与主页面一致（Launch 垂直居中、Scroll 底部） */
+.launch {
+  position: absolute;
+  left: 40px; /* 与卡片左边缘对齐 */
+  top: 50%; /* 与中心卡片水平中线对齐 */
+  transform: translateY(-50%);
+  font-size: 0.532cqw;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.scroll {
+  position: absolute;
+  left: 40px;
+  bottom: calc(21% - 5.58cqw - 30px);
+  font-size: 0.532cqw;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+/* 窄屏字号调整（与主页面一致） */
+@media (max-width: 768px) {
+  .back {
+    font-size: 1.456cqw;
+  }
+
+  .audio,
+  .email {
+    font-size: 1.12cqw;
+  }
+
+  .launch,
+  .scroll {
+    font-size: 0.896cqw;
+  }
+}
