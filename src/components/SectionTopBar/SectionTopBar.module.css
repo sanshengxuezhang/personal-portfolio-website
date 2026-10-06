@@ -58,7 +58,7 @@
 .scroll {
   position: absolute;
   left: 40px;
-  bottom: calc(21% - 5.58cqw - 30px);
+  bottom: 30px; /* 与三卡底部对齐（About 页），距屏幕底 30px */
   font-size: 0.532cqw;
   color: rgba(255, 255, 255, 0.5);
   line-height: 1;

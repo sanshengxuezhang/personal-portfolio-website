@@ -1,4 +1,5 @@
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
+import NavMenu from '../NavMenu/NavMenu'
 import OrbitImages from '../OrbitImages/OrbitImages'
 import TiltCard from '../TiltCard/TiltCard'
 import styles from './AboutPage.module.css'
@@ -97,11 +98,11 @@ function ContactIcon({ type }) {
   )
 }
 
-export default function AboutPage({ onBack, onHome, audioOn, onToggleAudio }) {
+export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   return (
-    <section className={styles.container}>
-      {/* 背景人物图：全屏铺满，置于文字下层，不拦截鼠标 */}
-      <img className={styles.bg} src="/about/about-bg.png" alt="" aria-hidden="true" draggable={false} />
+    <section className={styles.page}>
+      {/* 背景人物图：全屏铺满（不受内容 max-width 限制），置于文字下层，不拦截鼠标 */}
+      <img className={styles.bg} src="/about-背景图.webp" alt="" aria-hidden="true" draggable={false} />
 
       <SectionTopBar
         onBack={onBack}
@@ -110,12 +111,14 @@ export default function AboutPage({ onBack, onHome, audioOn, onToggleAudio }) {
         onToggleAudio={onToggleAudio}
         leftLabel="Information"
       />
+      <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
 
-      {/* 姓名 + 职位 */}
-      <div className={styles.nameBlock}>
-        <p className={styles.name}>石驰</p>
-        <p className={styles.role}>视觉设计总监</p>
-      </div>
+      <div className={styles.container}>
+        {/* 姓名 + 职位 */}
+        <div className={styles.nameBlock}>
+          <p className={styles.name}>石驰</p>
+          <p className={styles.role}>视觉设计总监</p>
+        </div>
 
       {/* 个人信息 */}
       <TiltCard className={`${styles.card} ${styles.cardPersonal}`}>
@@ -137,21 +140,21 @@ export default function AboutPage({ onBack, onHome, audioOn, onToggleAudio }) {
         </div>
       </TiltCard>
 
-      {/* 技能图标旋转轨道：置于「能力与定位」卡片上方 */}
-      <div className={styles.orbit}>
-        <OrbitImages
-          images={ORBIT_ICONS}
-          shape="ellipse"
-          radiusX={520} radiusY={80} baseWidth={1280}
-          duration={22} itemSize={80}
-          responsive={true} width="100%" height="auto"
-          rotation={-10}
-          showPath={true} pathColor="rgba(150,150,150,0.4)" pathWidth={1}
-        />
-      </div>
+      {/* 能力与定位 + 上方技能图标旋转轨道（组合：轨道用 bottom 相对卡片定位，始终在卡片上方 30px，不会重叠） */}
+      <div className={styles.cardAboutGroup}>
+        <div className={styles.orbit}>
+          <OrbitImages
+            images={ORBIT_ICONS}
+            shape="ellipse"
+            radiusX={520} radiusY={80} baseWidth={1280}
+            duration={22} itemSize={80}
+            responsive={true} width="100%" height="auto"
+            rotation={-10}
+            showPath={true} pathColor="rgba(150,150,150,0.4)" pathWidth={1}
+          />
+        </div>
 
-      {/* 能力与定位 */}
-      <TiltCard className={`${styles.card} ${styles.cardAbout}`}>
+        <TiltCard className={`${styles.card} ${styles.cardAbout}`}>
         <h2 className={styles.cardTitle}>能力与定位</h2>
         <div className={styles.aboutParagraphs}>
           {ABOUT_PARAGRAPHS.map((p) => (
@@ -159,6 +162,7 @@ export default function AboutPage({ onBack, onHome, audioOn, onToggleAudio }) {
           ))}
         </div>
       </TiltCard>
+      </div>
 
       {/* 工作经历 */}
       <TiltCard className={`${styles.card} ${styles.cardExp}`}>
@@ -188,6 +192,7 @@ export default function AboutPage({ onBack, onHome, audioOn, onToggleAudio }) {
             <span className={styles.contactText}>{c.text}</span>
           </div>
         ))}
+        </div>
       </div>
     </section>
   )
