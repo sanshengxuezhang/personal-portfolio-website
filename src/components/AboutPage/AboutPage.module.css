@@ -93,7 +93,7 @@
 
 .cardTitle {
   margin: 0;
-  font-size: min(1.256cqw, 32.1px); /* 放大 10%（原 1.142cqw / 29.2px） */
+  font-size: min(1.444cqw, 36.9px); /* 放大 15%（原 min(1.256cqw, 32.1px)） */
   font-weight: 700;
   line-height: 1.2;
   color: #f19500;
@@ -109,7 +109,7 @@
 .orbit {
   position: absolute;
   left: -30px; /* 相对卡片左移 30px */
-  bottom: calc(100% + 30px); /* 始终在卡片上方 30px（相对 .cardAboutGroup，随卡片高度自适应） */
+  bottom: calc(100% + 50px); /* 始终在卡片上方 50px（相对 .cardAboutGroup，随卡片高度自适应） */
   width: 20cqw; /* 略宽于卡片（18.04cqw） */
   z-index: 1;
   pointer-events: none;
@@ -121,11 +121,24 @@
   aspect-ratio: 20 / 5 !important;
 }
 
+/* ===== 左侧列：个人信息（居中）+ 核心能力（底部） ===== */
+/* top 为菜单导航底部，bottom 与三卡底部对齐（距屏幕底 30px）；
+   两张卡都用 margin-top:auto 均分剩余空间 → 个人信息在「菜单导航底部～核心能力顶部」之间垂直居中，核心能力顶到底部 */
+.leftColumn {
+  position: absolute;
+  left: calc(13.7% - 40px); /* 与菜单导航左对齐 */
+  top: calc(13.75% - 65px + 6.63cqw); /* 菜单导航底部 */
+  bottom: 30px; /* 核心能力底部距屏幕底 30px */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 /* ===== 个人信息 ===== */
 .cardPersonal {
-  left: calc(13.7% - 40px); /* 与菜单导航左对齐 */
-  top: calc(13.75% - 35px + 6.63cqw); /* 菜单导航底(13.75%-65px+6.63cqw高) + 30px 间隙 */
+  position: relative; /* 覆盖 .card 的 absolute，改由 .leftColumn 的 flex 布局定位 */
   width: min(10.09cqw, 258px); /* 放大 10%（原 235px） */
+  margin-top: auto; /* 与 .cardSkills 的 margin-top:auto 共同均分剩余空间 → 个人信息居中 */
   /* 高度随文字自适应 */
   padding: 1.5cqw 1.52cqw; /* 上/下 1.5cqw、左/右 1.52cqw */
   gap: 0.54cqw; /* 13.808px */
@@ -139,7 +152,7 @@
 
 .personalLine {
   margin: 0;
-  font-size: 13.2px;
+  font-size: 15.18px;
   font-weight: 300;
   font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.6;
@@ -148,9 +161,9 @@
 
 /* ===== 核心能力 ===== */
 .cardSkills {
-  left: calc(13.7% - 40px); /* 与菜单导航左对齐 */
-  bottom: 30px; /* 距屏幕底 30px */
+  position: relative; /* 覆盖 .card 的 absolute，改由 .leftColumn 的 flex 布局定位 */
   width: min(10.09cqw, 258px); /* 与个人信息同宽，放大 10% */
+  margin-top: auto; /* 顶到 .leftColumn 底部（距屏幕底 30px），并让个人信息居中 */
   /* 高度随文字自适应 */
   padding: 1.5cqw 1.45cqw; /* 上/下 1.5cqw、左/右 1.45cqw */
   gap: 0.6cqw;
@@ -166,7 +179,7 @@
 
 .skillItem {
   margin: 0;
-  font-size: 13.2px;
+  font-size: 15.18px;
   font-weight: 300;
   font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.5;
@@ -177,9 +190,10 @@
 /* 组合容器：卡片 + 上方旋转轨道，整体底部对齐；轨道用 bottom 相对卡片定位，避免重叠 */
 .cardAboutGroup {
   position: absolute;
-  left: calc(32.6% - 190px); /* 左对齐音乐开关 */
+  /* 与核心能力卡片间距 ≥150px：正常位 32.6%-116px；窄屏不足时抬升到「核心能力右边缘 + 150px」 */
+  left: max(calc(32.6% - 116px), calc(13.7% - 40px + min(10.09cqw, 258px) + 150px));
   bottom: 30px; /* 距屏幕底 30px */
-  width: min(19.84cqw, 508px); /* 放大 10%（原 462px） */
+  width: min(19.84cqw, 400px); /* 封顶 400px（原 508px） */
 }
 
 .cardAbout {
@@ -198,7 +212,7 @@
 
 .aboutParagraph {
   margin: 0;
-  font-size: 13.2px;
+  font-size: 15.18px;
   font-weight: 300;
   font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.7;
@@ -209,7 +223,7 @@
 .cardExp {
   right: calc(15.4% - 240px); /* 右对齐邮箱（邮箱 right 同为 15.4% - 240px） */
   bottom: 30px; /* 距屏幕底 30px */
-  width: min(21.36cqw, 547px); /* 放大 10%（原 497px） */
+  width: min(21.36cqw, 500px); /* 封顶 500px（原 547px） */
   /* 高度随文字自适应 */
   padding: 1.5cqw 1.45cqw;
   gap: 0.6cqw;
@@ -265,7 +279,7 @@
 }
 
 .expCompany {
-  font-size: 0.628cqw; /* 缩小 20%（原 20.084px） */
+  font-size: 0.722cqw; /* 放大 15%（原 0.628cqw） */
   font-weight: 500;
   font-family: 'MiSans Medium', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.4;
@@ -274,7 +288,7 @@
 }
 
 .expPeriod {
-  font-size: 0.706cqw; /* 缩小 20%（原 22.594px） */
+  font-size: 0.812cqw; /* 放大 15%（原 0.706cqw） */
   font-weight: 500;
   font-family: 'MiSans Medium', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.2;
@@ -284,7 +298,7 @@
 
 .expRole {
   margin: 0.22cqw 0 0;
-  font-size: 0.628cqw; /* 缩小 20%（原 20.084px） */
+  font-size: 0.722cqw; /* 放大 15%（原 0.628cqw） */
   font-weight: 400;
   line-height: 1.4;
   color: #05b8ff;
@@ -293,7 +307,7 @@
 /* 职位与正文之间留有较大间隙（但小于三段经历之间的间距）；段落间正常换行，不留额外间隙 */
 .expDesc {
   margin: 0.9cqw 0 0;
-  font-size: 13.2px;
+  font-size: 15.18px;
   font-weight: 300;
   font-family: 'MiSans Light', 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   line-height: 1.7;

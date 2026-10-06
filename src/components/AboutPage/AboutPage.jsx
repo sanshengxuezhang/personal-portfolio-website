@@ -120,27 +120,30 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
           <p className={styles.role}>视觉设计总监</p>
         </div>
 
-      {/* 个人信息 */}
-      <TiltCard className={`${styles.card} ${styles.cardPersonal}`}>
-        <h2 className={styles.cardTitle}>个人信息</h2>
-        <div className={styles.personalInfo}>
-          {PERSONAL_INFO.map((line) => (
-            <p key={line} className={styles.personalLine}>{line}</p>
-          ))}
-        </div>
-      </TiltCard>
+      {/* 左侧列：个人信息（在菜单导航与核心能力之间垂直居中）+ 核心能力（底部） */}
+      <div className={styles.leftColumn}>
+        {/* 个人信息 */}
+        <TiltCard className={`${styles.card} ${styles.cardPersonal}`}>
+          <h2 className={styles.cardTitle}>个人信息</h2>
+          <div className={styles.personalInfo}>
+            {PERSONAL_INFO.map((line) => (
+              <p key={line} className={styles.personalLine}>{line}</p>
+            ))}
+          </div>
+        </TiltCard>
 
-      {/* 核心能力 */}
-      <TiltCard className={`${styles.card} ${styles.cardSkills}`}>
-        <h2 className={styles.cardTitle}>核心能力</h2>
-        <div className={styles.skills}>
-          {SKILLS.map((s) => (
-            <p key={s} className={styles.skillItem}>{s}</p>
-          ))}
-        </div>
-      </TiltCard>
+        {/* 核心能力 */}
+        <TiltCard className={`${styles.card} ${styles.cardSkills}`}>
+          <h2 className={styles.cardTitle}>核心能力</h2>
+          <div className={styles.skills}>
+            {SKILLS.map((s) => (
+              <p key={s} className={styles.skillItem}>{s}</p>
+            ))}
+          </div>
+        </TiltCard>
+      </div>
 
-      {/* 能力与定位 + 上方技能图标旋转轨道（组合：轨道用 bottom 相对卡片定位，始终在卡片上方 30px，不会重叠） */}
+      {/* 能力与定位 + 上方技能图标旋转轨道（组合：轨道用 bottom 相对卡片定位，始终在卡片上方 50px，不会重叠） */}
       <div className={styles.cardAboutGroup}>
         <div className={styles.orbit}>
           <OrbitImages
