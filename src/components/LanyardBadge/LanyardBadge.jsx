@@ -312,7 +312,7 @@ function BadgeRig({ isMobile, visible }) {
 
   return (
     <>
-      <group position={[0, 4, 0]}>
+      <group position={[0, 3.5, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
         <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
@@ -332,8 +332,8 @@ function BadgeRig({ isMobile, visible }) {
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
             ref={cardGroupRef}
-            scale={2.25}
-            position={[0, -1.2, -0.05]}
+            scale={2.3}
+            position={[0, -1.25, -0.05]}
             onPointerDown={(event) => {
               if (phase.current !== 'idle') return
               event.target.setPointerCapture(event.pointerId)

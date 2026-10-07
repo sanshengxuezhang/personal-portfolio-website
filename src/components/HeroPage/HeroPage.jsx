@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import BackgroundVideo from '../BackgroundVideo/BackgroundVideo'
-import LanyardBadge from '../LanyardBadge/LanyardBadge'
 import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import TopBarControls from '../TopBarControls/TopBarControls'
@@ -15,20 +14,12 @@ const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
 export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
-  const [badgeVisible, setBadgeVisible] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
   const canvasRef = useRef(null)
   const contentRef = useRef(null)
   const roleRef = useRef(null)
   const footerRef = useRef(null)
-
-  // 鼠标单击页面任意区域 → 工牌落下
-  useEffect(() => {
-    const handleClick = () => setBadgeVisible(true)
-    window.addEventListener('click', handleClick)
-    return () => window.removeEventListener('click', handleClick)
-  }, [])
 
   // GSAP entrance animations — staggered reveal on mount
   useGSAP(() => {
@@ -47,15 +38,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
       delay: 0.7,
     })
   }, { scope: contentRef })
-
-  // Wheel / scroll → retract badge
-  useEffect(() => {
-    const handleWheel = () => {
-      if (badgeVisible) setBadgeVisible(false)
-    }
-    window.addEventListener('wheel', handleWheel, { passive: true })
-    return () => window.removeEventListener('wheel', handleWheel)
-  }, [badgeVisible])
 
   // Video-driven: content fade + title scale + scroll tracking
   useEffect(() => {
@@ -111,7 +93,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
 
         {/* Hero content layer: fades out */}
         <div ref={contentRef} className={styles.content}>
-          <LanyardBadge className={styles.lanyardBadge} visible={badgeVisible} />
           <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
           <TopBarControls
             audioOn={audioOn}

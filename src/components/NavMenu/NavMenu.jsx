@@ -26,6 +26,7 @@ export default function NavMenu({ className = '', onNavigate, onWork }) {
           key={item}
           className={`${styles.link} ${i === activeNav ? styles.linkActive : ''} ${hovering && i !== activeNav ? styles.linkBlur : ''}`}
           href="#"
+          data-contact={item === 'CONTACT' ? '' : undefined}
           onMouseEnter={() => setActiveNav(i)}
           onClick={(e) => {
             e.preventDefault()

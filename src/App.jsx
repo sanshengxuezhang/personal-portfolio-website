@@ -4,8 +4,10 @@ import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
 import ProjectDetail from './components/ProjectDetail/ProjectDetail'
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 import AboutPage from './components/AboutPage/AboutPage'
+import LanyardBadge from './components/LanyardBadge/LanyardBadge'
 import useVideoScroll from './hooks/useVideoScroll'
 import { PROJECTS } from './data/projects'
+import styles from './App.module.css'
 
 function App() {
   const videoRef = useRef(null)
@@ -17,6 +19,7 @@ function App() {
   const [audioOn, setAudioOn] = useState(true)
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
+  const [badgeVisible, setBadgeVisible] = useState(false) // 3D 工牌是否下落（单击 CONTACT 切换）
   const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
   audioOnRef.current = audioOn
 
@@ -77,6 +80,7 @@ function App() {
     setSelectedProjectId(null)
     setLastCardIndex(null) // 回到开场页后，下次进入主界面重新入场
     setHeroGone(false)
+    setBadgeVisible(false) // 回到开场页，收起工牌
     setIntroKey((k) => k + 1)
     setPhase('intro')
   }
@@ -94,10 +98,27 @@ function App() {
   }
 
   // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
+  // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
+    if (item === 'CONTACT') {
+      setBadgeVisible((v) => !v)
+      return
+    }
     setMenuSection(item)
     setPhase('section')
   }
+
+  // 工牌下落可见时，点击工牌以外的区域（除 CONTACT 菜单外）收起工牌
+  useEffect(() => {
+    if (!badgeVisible) return
+    const handlePointerDown = (e) => {
+      if (e.target.closest?.('[data-badge]')) return // 工牌内部
+      if (e.target.closest?.('[data-contact]')) return // CONTACT 菜单
+      setBadgeVisible(false)
+    }
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => document.removeEventListener('pointerdown', handlePointerDown)
+  }, [badgeVisible])
 
   // 关闭占位新界面，返回作品主界面。
   const closeSection = () => {
@@ -166,6 +187,13 @@ function App() {
         ) : (
           <SectionPlaceholder section={menuSection} onBack={closeSection} onHome={goHome} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ))}
+
+      {/* 3D 工牌：展示在除 hero 外的所有页面（intro 阶段不渲染），单击 CONTACT 切换下落 */}
+      {phase !== 'intro' && (
+        <div data-badge className={`${styles.badge} ${badgeVisible ? styles.interactive : ''}`}>
+          <LanyardBadge visible={badgeVisible} />
+        </div>
+      )}
     </div>
   )
 }
