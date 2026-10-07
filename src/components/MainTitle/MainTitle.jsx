@@ -1,20 +1,15 @@
-﻿import TextPressure from '../TextPressure/TextPressure'
+import ASCIIText from '../ASCIIText/ASCIIText'
 import styles from './MainTitle.module.css'
 
 export default function MainTitle() {
   return (
     <div className={styles.title} data-title>
       <div className={styles.entrance}>
-        <TextPressure
+        <ASCIIText
           text="PORTFOLIO"
-          flex={true}
-          alpha={false}
-          stroke={false}
-          width={true}
-          weight={true}
-          italic={true}
-          textColor="#ffffff"
-          minFontSize={36}
+          enableWaves={true}
+          asciiFontSize={7}
+          planeBaseHeight={14}
         />
       </div>
     </div>

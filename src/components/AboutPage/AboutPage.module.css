@@ -18,6 +18,12 @@
   container-type: inline-size;
   color: #fff;
   font-family: 'MiSans', 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* 卡片 3/4 的几何（cqw 与容器内 % 等价：1cqw = 1% 容器宽），供 .pocketSlot 计算两卡间隙中心 */
+  --ab3-left: max(calc(32.6cqw - 116px), calc(13.7cqw - 40px + min(11.6cqw, 297px) + 150px));
+  --ab3-w: min(22.82cqw, 460px);
+  --ab4-right: calc(15.4cqw - 240px);
+  --ab4-w: min(24.56cqw, 575px);
 }
 
 /* 背景人物图：全屏铺满，不拦截鼠标、不可被选中 */
@@ -196,6 +202,19 @@
   width: min(22.82cqw, 460px); /* 封顶 400px（原 508px） */
 }
 
+/* ===== 口袋（爱好）：位于「能力与定位」与「工作经历」之间，与「能力与定位」卡片垂直居中 ===== */
+.pocketSlot {
+  position: absolute;
+  /* 垂直居中：top:50% 相对 .cardAboutGroup（其高度 = 能力与定位卡片高度），即卡片 3 垂直中心 */
+  top: 50%;
+  /* 水平居中于两卡间隙：left 相对 .cardAboutGroup 左边缘（= 卡片 3 左边缘）。
+     公式：卡片3右边缘 + 间隙/2 - 口袋宽/2 */
+  left: calc((var(--ab3-w) + 100cqw - var(--ab4-right) - var(--ab4-w) - var(--ab3-left)) / 2 - 48.5px);
+  transform: translateY(-50%);
+  z-index: 25; /* 高于普通卡片（1）与悬浮卡片（20），弹出图标始终置顶 */
+  pointer-events: auto;
+}
+
 .cardAbout {
   position: relative; /* 在组合容器内随文字自适应高度 */
   width: 100%; /* 填满组合容器 */
@@ -369,3 +388,4 @@
 .cardExp      { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both; }
 .contact      { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.00s both; }
 .orbit        { animation: aboutFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.22s both; }
+.pocketSlot   { animation: aboutFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.40s both; }

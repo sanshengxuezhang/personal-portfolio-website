@@ -1,0 +1,63 @@
+/* SlideUpCard —— 屏幕底部弹出卡片。
+   遮罩铺满整页（半透明压暗）；卡片由 .stage 定位（垂直居中、水平中心由 centerX 指定），
+   从屏幕底部缓慢滑入、点击关闭后滑回底部。 */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* 定位锚点：left 为卡片水平中心（默认 50%，可由 centerX prop 覆盖），top 垂直居中；
+   translate(-50%,-50%) 让卡片自身中心恰好落在该锚点上。 */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 50.4vh; /* 原 72vh，缩小 30% */
+  max-width: 60.2vw; /* 原 86vw，缩小 30% */
+  object-fit: contain;
+  user-select: none;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.close:hover {
+  background: rgba(0, 0, 0, 0.82);
+  transform: scale(1.08);
+}

@@ -1,0 +1,111 @@
+/* PocketFloat —— 口袋微交互。
+   两张透明 PNG（闭合 / 打开）底部对齐、交叉淡入淡出；
+   爱好图标从口袋口向上飞出、散布成一片「云」，悬停时放大并随机旋转。 */
+
+.wrap {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+}
+
+.wrap:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* 口袋两张图：绝对定位、水平居中、底部对齐（打开时向上「长高」，底部不动） */
+.pocket {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  transform: translateX(-50%);
+  pointer-events: none; /* 点击 / 悬停统一落到 wrap 上 */
+  user-select: none;
+}
+
+/* 提示圆点：口袋打开时闪烁的蓝色小点，提醒可点击口袋收回图标（不拦截鼠标） */
+.hintDot {
+  position: absolute;
+  left: calc(50% - 6px);
+  top: calc(50% - 6px); /* 原 50% + 24px，上移 30px */
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #05b8ff;
+  box-shadow: 0 0 10px 3px rgba(5, 184, 255, 0.55);
+  pointer-events: none;
+  animation: pocketDotBlink 1.1s ease-in-out infinite;
+}
+
+@keyframes pocketDotBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+}
+
+/* 条目（图标） */
+.item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* 漂浮层：轻微上下漂浮（幅度由 --float-amp 控制） */
+.float {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floatOn {
+  animation-name: pocketFloatBob;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: var(--bob-dur, 3.5s);
+  animation-delay: var(--bob-delay, 0s);
+}
+
+@keyframes pocketFloatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(-1 * var(--float-amp, 5px)));
+  }
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 悬停：图标放大 20% 并旋转 30°（方向由每个图标各自的 --hover-rot 决定） */
+.item:hover .icon {
+  transform: scale(1.2) rotate(var(--hover-rot, 30deg));
+}
+
+.itemText {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  padding: 6px;
+}

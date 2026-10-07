@@ -1,13 +1,26 @@
+import { useState } from 'react'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import OrbitImages from '../OrbitImages/OrbitImages'
 import TiltCard from '../TiltCard/TiltCard'
+import PocketFloat from '../PocketFloat/PocketFloat'
+import SlideUpCard from '../SlideUpCard/SlideUpCard'
 import styles from './AboutPage.module.css'
 
 // ABOUT 页面内容：按 Figma 设计稿（node 685:86）落地，所有文字均为真实 DOM 文本，可选中复制。
 
 // 技能图标（旋转轨道用）：13 个图标，椭圆轨道循环旋转
 const ORBIT_ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.png`)
+
+// 爱好图标（文件夹弹出用）：6 个，webp 格式
+const HOBBY_ICONS = [
+  { src: '/hobby-icons/drawing-tablet.webp', alt: '数位板', dy: 20 },
+  { src: '/hobby-icons/brush.webp', alt: '毛笔', rotate: -90 },
+  { src: '/爱好插图/猫.png', alt: '猫' },
+  { src: '/hobby-icons/laptop.webp', alt: '笔记本电脑' },
+  { src: '/hobby-icons/camera.webp', alt: '相机' },
+  { src: '/hobby-icons/bicycle.webp', alt: '自行车' },
+]
 
 const PERSONAL_INFO = [
   '姓名：石驰',
@@ -70,6 +83,8 @@ const EXPERIENCES = [
 ]
 
 export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+  const [catOpen, setCatOpen] = useState(false)
+
   return (
     <section className={styles.page}>
       {/* 背景人物图：全屏铺满（不受内容 max-width 限制），置于文字下层，不拦截鼠标 */}
@@ -136,6 +151,25 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
           ))}
         </div>
       </TiltCard>
+
+      {/* 口袋：位于「能力与定位」与「工作经历」之间，与「能力与定位」卡片垂直居中 */}
+      <div className={styles.pocketSlot}>
+        <PocketFloat
+          closedSrc="/爱好插图/口袋-1.png"
+          openSrc="/爱好插图/口袋-2.png"
+          items={HOBBY_ICONS}
+          width={97}
+          openHeight={133}
+          closedHeight={109}
+          spread={200}
+          lift={70}
+          itemSize={68}
+          stagger={45}
+          bounce={0.3}
+          drift={0.5}
+          onSelect={(value) => { if (value === '猫') setCatOpen(true) }}
+        />
+      </div>
       </div>
 
       {/* 工作经历 */}
@@ -158,6 +192,16 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
         </div>
       </TiltCard>
       </div>
+
+      {/* 爱好卡片弹窗：点击「猫」图标后从屏幕底部缓慢弹出，点击 × 收回 */}
+      <SlideUpCard
+        open={catOpen}
+        onClose={() => setCatOpen(false)}
+        image="/爱好插图/猫-1.png"
+        alt="猫"
+        closeLabel="Close"
+        centerX="max(calc(32.6% - 116px), calc(13.7% - 40px + min(11.6cqw, 297px) + 150px))"
+      />
     </section>
   )
 }
