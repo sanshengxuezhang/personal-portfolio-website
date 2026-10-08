@@ -1,0 +1,56 @@
+/* Masonry —— 瀑布流墙。容器相对定位、高度由 JS 计算；条目绝对定位到各自列内。 */
+
+.masonry {
+  position: relative;
+  width: 100%;
+}
+
+.item {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* 入场完成后才启用 hover 过渡，避免与 GSAP 入场的 transform 冲突 */
+.entered .item {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+/* 悬浮缩放（scaleOnHover） */
+.scaleOn .item:hover {
+  transform: scale(var(--hover-scale, 0.95));
+}
+
+/* 悬浮聚焦：非悬浮项加高斯模糊（blurToFocus） */
+.blurOn:hover .item:not(:hover) {
+  filter: blur(6px);
+}
+
+/* 悬浮放大：图片/视频在自身框架内放大（缩放 media，而非整个卡片） */
+.zoomOn .media {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zoomOn .item:hover .media {
+  transform: scale(var(--zoom-scale, 1.2));
+}
+
+/* 悬浮去灰：默认灰度，悬浮恢复彩色（colorShiftOnHover） */
+.colorOn .media {
+  filter: grayscale(1);
+}
+.colorOn .item:hover .media {
+  filter: grayscale(0);
+}

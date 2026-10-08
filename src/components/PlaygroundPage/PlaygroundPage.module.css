@@ -1,0 +1,84 @@
+/* PLAYGROUND 页面：全屏黑底 + 顶部栏（与主页面一致，由 SectionTopBar 提供）
+   + 左侧导航栏（与主页面一致）+ 图片/视频墙（可纵向无限滚动）。 */
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  container-type: inline-size;
+  pointer-events: auto;
+  animation: sectionFadeIn 400ms ease;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 左侧菜单导航：与主页面一致（返回键下方），不随墙滚动 */
+.nav {
+  position: absolute;
+  left: calc(13.7% - 40px);
+  top: calc(13.75% - 65px);
+  z-index: 2;
+  font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
+}
+
+/* 图片/视频墙滚动区：铺满整页，可纵向滚动；墙内容向下突破可视区底部、向上突破顶部 */
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1;
+}
+
+/* 图片/视频墙：左对齐音乐开关（32.6% - 190px），右距屏幕 = 图片间距（20px），
+   顶部 = 菜单导航底部（13.75% - 65px + 6.63cqw）+ 200px。
+   不设底部/高度上限，内容多高就多高（由 Masonry 内容决定）。 */
+.wall {
+  position: absolute;
+  left: calc(32.6% - 190px);
+  right: 20px; /* 与屏幕右边缘的距离 = Masonry 图片间距 GAP(20px) */
+  top: calc(13.75% - 65px + 6.63cqw + 200px);
+}
+
+/* 全屏预览：单击图片后完整显示（不裁切），点击背景 / 右上角 × 或 Esc 关闭 */
+.lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.lightboxMedia {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightboxClose:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

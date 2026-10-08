@@ -4,6 +4,7 @@ import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
 import ProjectDetail from './components/ProjectDetail/ProjectDetail'
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 import AboutPage from './components/AboutPage/AboutPage'
+import PlaygroundPage from './components/PlaygroundPage/PlaygroundPage'
 import LanyardBadge from './components/LanyardBadge/LanyardBadge'
 import useVideoScroll from './hooks/useVideoScroll'
 import { PROJECTS } from './data/projects'
@@ -184,6 +185,8 @@ function App() {
       {phase === 'section' &&
         (menuSection === 'ABOUT' ? (
           <AboutPage onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+        ) : menuSection === 'PLAYGROUND' ? (
+          <PlaygroundPage onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ) : (
           <SectionPlaceholder section={menuSection} onBack={closeSection} onHome={goHome} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ))}

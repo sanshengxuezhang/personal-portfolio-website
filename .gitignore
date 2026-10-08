@@ -36,3 +36,7 @@ build_out.txt
 dbg1.png
 dbg2.png
 zoom-open.png
+
+# Raw image uploads (converted to webp by scripts/convert-images.mjs; don't commit)
+source-images/*
+!source-images/README.md
