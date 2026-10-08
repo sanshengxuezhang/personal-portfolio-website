@@ -1,19 +1,38 @@
 # 作品集进度交接
 
-更新日期：2026-10-08（J: 盘，Node v24.15.0）
+更新日期：2026-10-09（E: 盘，Node v25.2.1）
 
 ## 当前目标
-作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**About 页口袋 6 个图标各自弹出对应卡片**、**口袋展开时点击外部收回**、**全站图片 WebP 化（29.3MB → 2.9MB）**。3D 工牌带子/卡扣对齐仍有细节未收尾。
+作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**Playground 图片墙页面**（Masonry 瀑布流 + 全屏预览缩放/拖拽 + 泛歌精选图 10 张）、**3D 工牌卡片全息闪光纹理**（HoloCard 8 效果，当前 Rainbow 柔和彩虹）。3D 工牌带子/卡扣对齐仍有细节未收尾。
 
 ## 当前代码状态
 - React 19 + Vite 8 + Three.js（另有 GSAP、motion、sharp）；准确版本见 `package.json` / 锁文件。
-- App.jsx 阶段机 4 阶段：`intro` → `showcase` → `detail` → `section`（About 页 / 占位）。
-- 共享组件：`BackButton`、`TopBarControls`、`NavMenu`、`CardSwap`、`SectionPlaceholder`、`SectionTopBar`、`AboutPage`、`OrbitImages`、`TiltCard`、`LanyardBadge`（3D 工牌）、`PocketFloat`（口袋爱好微交互）、`SlideUpCard`（底部弹出卡片）、`ASCIIText`（ASCII 波浪标题）。
+- App.jsx 阶段机 4 阶段：`intro` → `showcase` → `detail` → `section`（About 页 / Playground 图片墙 / 占位）。
+- 共享组件：`BackButton`、`TopBarControls`、`NavMenu`、`CardSwap`、`SectionPlaceholder`、`SectionTopBar`、`AboutPage`、`OrbitImages`、`TiltCard`、`LanyardBadge`（3D 工牌）、`PocketFloat`（口袋爱好微交互）、`SlideUpCard`（底部弹出卡片）、`ASCIIText`（ASCII 波浪标题）、`Masonry`（瀑布流图片墙）、`PlaygroundPage`（Playground 图片墙页）。
 - 3D 工牌（LanyardBadge）：R3F Canvas + rapier 物理 + meshline 带子，`phase !== 'intro'` 时渲染（除 hero 外所有页面）。
+- 3D 工牌卡片叠加全息闪光 ShaderMaterial（参考 HoloCard 8 种 foil 效果，当前 Rainbow 柔和彩虹）。
 - About 页结构：`.page`（背景图 + 顶部栏 + 菜单导航）+ `.container`（内容层）。口袋位于「能力与定位」与「工作经历」之间；爱好卡片弹窗（SlideUpCard）挂在 `.page` 层。
 - **图片已全部 WebP 化**：站内引用的 PNG/JPG 已转为 `.webp`（sharp quality 80），引用已全部更新，原 PNG/JPG 已删除。
 
-## 本次会话新增（J: 盘，2026-10-08）
+## 本次会话新增（E: 盘，2026-10-09）
+### Playground 图片墙页面
+- 新增 `PlaygroundPage` + `Masonry` 组件：`Masonry` 用「最短列优先」排瀑布流，列高按每条 `ratio`（高/宽）等比例计算，不裁切、不变形；GSAP 按 stagger 从底部入场。
+- `PlaygroundPage` 全屏预览（lightbox）：单击图片全屏显示，滚轮缩放（上限放大回原图尺寸）、左键拖拽平移（放大后才可拖）、Esc / 背景 / 右上角 × 关闭。
+- 墙布局：左对齐 `32.6% - 190px`、右距屏 `20px`（与图片间距 GAP 一致）、顶部距菜单导航 200px、可纵向无限滚动。
+- 内容：`public/泛歌精选图片/` 10 张 webp（`WALL_ITEMS` 硬编码 `ratio`）。
+- `App.jsx`：`phase === 'section' && menuSection === 'PLAYGROUND'` 渲染 `PlaygroundPage`。
+
+### 图片 WebP 转换工具链
+- 新增 `scripts/convert-images.mjs`（一次性 + `--watch` 监听）：把 `source-images/` 里的 PNG/JPG 转 `public/泛歌精选图片/*.webp`（sharp quality 80），自动去浏览器下载去重后缀、空格转连字符。
+- `package.json` 加 `convert:images` / `convert:images:watch` 脚本 + `sharp` 依赖；`.gitignore` 忽略 `source-images/*`（只保留 README.md）。
+
+### 3D 工牌卡片全息闪光纹理（LanyardBadge）
+- 卡片叠加自定义 `ShaderMaterial`（加法混合、`depthTest:false`、`depthWrite:false`、双面），把 React Bits `HoloCard` 的 8 种 foil 效果重写为 Three.js 着色器。
+- 本次遍历的效果：Shards → Bursts（星芒）→ Bursts（放射状光爆）→ Swirl → Glitter → Gold → **Rainbow（柔和彩虹，当前）**。
+- 旋钮（`holoUniforms`）：`uIntensity 0.2`（整体亮度/透明度）、`uScale 0.5`（图案密度/大小，越大越细）、`uAspect 1.85`（卡面 UV 修正，让放射圆/漩涡保持正圆）、`uEdge 0.65`（边缘闪光）、`uGlare 0.65`（扫光）。
+- 关键修正：`card.glb` 的 UV v 只占 0~0.757、u 占 0~1（非正方形），按 `(Δu·H)/(Δv·W) ≈ 1.85` 修正，否则放射状光爆的圆会被压扁。
+
+## 上一会话（J: 盘，2026-10-08，已提交 a93ba22）
 ### 口袋 6 图标各自弹出卡片
 - 原只有「猫」图标能弹卡片；现在 6 个图标（数位板/自行车/猫/笔记本电脑/相机/毛笔）点击各自弹出对应大图。
 - `AboutPage.jsx`：`HOBBY_ICONS` 每个条目加 `card` 字段指向 `public/爱好插图/卡片/<名称>-1.webp`；状态从 `catOpen` 布尔改为 `activeCard`（存 `{image, alt}`）；`SlideUpCard` 改为动态 `image`/`alt`。
@@ -44,7 +63,8 @@
 - 卡片宽度封顶、旋转轨道、About 页按 Figma 落地、hero 换视频、卡片返回定位、音频解锁、CardSwap 转筒、项目详情长图 webp 化等，详见 commit 历史。
 
 ## 验证结果
-- **本机（J: 盘，Node v24.15.0）`npm run build` 通过**（dev server HMR 无报错，中文名 webp 经 URL 编码请求返回 200）。
+- **本机（E: 盘，Node v25.2.1）dev server HMR 无报错**（Playground 图片墙、3D 工牌全息纹理加载正常）。
+- **E: 盘 `npm run build` 未验证**（历史上 E: 盘 build 崩溃，已确认与代码无关）；构建验证请在 J: 盘做。
 - 视觉验收以用户确认为准（模型无法看图）。
 - 未验证：移动端表现、1920×1080 等其它屏幕。
 
@@ -64,7 +84,7 @@
 
 ## 下一步
 1. 收尾 3D 工牌：带子末端与卡扣中心对齐、水平位置最终确认。
-2. 视觉验收：About 页口袋/卡片/蓝点、hero ASCII 标题、webp 透明图边缘。
+2. 视觉验收：About 页口袋/卡片/蓝点、hero ASCII 标题、webp 透明图边缘、3D 工牌全息纹理（当前 Rainbow，可继续换 HoloCard 其它 7 种效果）、Playground 图片墙/全屏预览。
 3. 合并 `feature/project-showcase` 到 `main`。
 4. 接入 TG01/H26/V1/H22 视频与文案。
 5. 移动端触屏进入主界面。
