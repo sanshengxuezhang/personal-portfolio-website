@@ -15,8 +15,8 @@ import * as THREE from 'three'
 extend({ MeshLineGeometry, MeshLineMaterial })
 
 const CARD_MODEL = '/card.glb'
-const STRAP_TEXTURE = '/lanyard-1.png'
-const CARD_TEXTURE = '/card-base-dark-4.png'
+const STRAP_TEXTURE = '/lanyard-1.webp'
+const CARD_TEXTURE = '/card-base-dark-4.webp'
 
 /**
  * Interactive 3D lanyard badge with physics-based drop/retract,

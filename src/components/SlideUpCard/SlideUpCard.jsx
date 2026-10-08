@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import styles from './SlideUpCard.module.css'
 
-// SlideUpCard —— 从屏幕底部缓慢弹出的卡片（用于点击爱好图标后展示大图，如「猫-1.png」）。
+// SlideUpCard —— 从屏幕底部缓慢弹出的卡片（用于点击爱好图标后展示大图，如「猫-1.webp」）。
 // 卡片右上角自带「×」关闭按钮；点击卡片外遮罩或「×」均可关闭，卡片缓慢收回屏幕底部。
 // 每次弹出时卡片随机向左右旋转 10°。卡片水平中心位置由 centerX 指定（默认 50% 居中）。
 export default function SlideUpCard({ open, onClose, image, alt = '', closeLabel = 'Close', centerX = '50%' }) {

@@ -109,9 +109,9 @@ const AboutSection = forwardRef(function AboutSection({ visible = false, scrollO
         {/* ===== ABOUT ME ===== */}
         <div data-section="about" className={styles.aboutBlock}>
           <h2 className={`sec-title ${styles.sectionTitle}`} style={{ fontSize: '54px' }}>ABOUT ME</h2>
-          <img className={styles.logo} src="/三生logo-1.png" alt="Logo" />
+          <img className={styles.logo} src="/三生logo-1.webp" alt="Logo" />
           <div className={styles.profileRow}>
-            <img className={`sec-avatar ${styles.avatar}`} src="/about-avatar.png" alt="三生" />
+            <img className={`sec-avatar ${styles.avatar}`} src="/about-avatar.webp" alt="三生" />
             <div className={styles.aboutRight}>
               <div className={`sec-name-row ${styles.nameRow}`}>
                 <span className={`sec-name ${styles.nameText}`}>三生</span>
@@ -129,7 +129,7 @@ const AboutSection = forwardRef(function AboutSection({ visible = false, scrollO
 
         {/* ===== HANDWRITING IMAGE ===== */}
         <div data-section="skills" className={styles.skillsBlock}>
-          <img src="/英文手写-1.png" alt="" className={styles.handwritingImg} />
+          <img src="/英文手写-1.webp" alt="" className={styles.handwritingImg} />
         </div>
 
       </div>

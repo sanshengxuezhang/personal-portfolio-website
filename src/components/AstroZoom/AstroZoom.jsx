@@ -73,10 +73,10 @@ export default function AstroZoom({ orbitEl, coreEl }) {
         transform: 'translateX(16.3px)',
       }}>
         {/* Base astronaut image */}
-        <img ref={baseRef} src="/宇航员-5.png" alt="" style={{ width: '100%', display: 'block' }} />
+        <img ref={baseRef} src="/宇航员-5.webp" alt="" style={{ width: '100%', display: 'block' }} />
 
         {/* Helmet overlay */}
-        <img ref={helmetRef} src="/宇航员-头盔.png" alt="" style={{
+        <img ref={helmetRef} src="/宇航员-头盔.webp" alt="" style={{
           position: 'absolute', top: 0, left: 0,
           width: '100%', display: 'block',
         }} />
@@ -89,7 +89,7 @@ export default function AstroZoom({ orbitEl, coreEl }) {
       </div>
 
       {/* Next image — hidden until phase 4 */}
-      <img ref={nextRef} src="/36-2-1.png" alt="" style={{
+      <img ref={nextRef} src="/36-2-1.webp" alt="" style={{
         position: 'absolute', top: 0, left: 0,
         width: '100%', height: '100%',
         objectFit: 'cover', opacity: 0,

@@ -1,6 +1,6 @@
 import styles from './IconTicker.module.css'
 
-const ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.png`)
+const ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.webp`)
 const DUPLICATED = [...ICONS, ...ICONS]
 
 export default function IconTicker() {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import styles from './PocketFloat.module.css'
 
@@ -31,6 +31,17 @@ export default function PocketFloat({
   onSelect,
 }) {
   const [open, setOpen] = useState(false)
+  const wrapRef = useRef(null)
+
+  // 展开状态：单击口袋以外的区域也收回图标（与单击口袋自身等效）
+  useEffect(() => {
+    if (!open) return
+    const handlePointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => document.removeEventListener('pointerdown', handlePointerDown)
+  }, [open])
 
   const n = Math.max(1, items.length)
 
@@ -39,10 +50,11 @@ export default function PocketFloat({
   const positions = items.map((item, i) => {
     const t = n === 1 ? 0.5 : i / (n - 1) // 0..1 从左到右
     const arc = Math.sin(t * Math.PI) // 0 → 1 → 0，中间最高
-    const x = (t - 0.5) * 2 * spread + (rand(i, 1) - 0.5) * spread * 0.12 // 铺开 + 轻微左右抖动
+    const x = (t - 0.5) * 2 * spread + (rand(i, 1) - 0.5) * spread * 0.12 + (item?.x ?? 0) // 铺开 + 轻微左右抖动 + 单项额外左/右移
     const y = -lift - arc * spread * 0.12 + (rand(i, 2) - 0.5) * spread * 0.12 + (item?.dy ?? 0) // 向上 + 更平弧 + 轻微上下抖动 + 单项额外下移
     const rot = (rand(i, 3) - 0.5) * 36 + (item?.rotate ?? 0) // ±18° 倾角 + 单项额外旋转
-    return { x, y, rot }
+    const scale = item?.scale ?? 1 // 单项额外放大
+    return { x, y, rot, scale }
   })
 
   // 每个图标悬停时的旋转方向（±30°），同样确定性随机
@@ -50,6 +62,7 @@ export default function PocketFloat({
 
   return (
     <div
+      ref={wrapRef}
       className={styles.wrap}
       style={{ width, height: openHeight }}
       onMouseEnter={() => setOpen(true)}
@@ -112,7 +125,7 @@ export default function PocketFloat({
             initial={false}
             animate={
               open
-                ? { x: p.x, y: p.y, rotate: p.rot, scale: 1, opacity: 1 }
+                ? { x: p.x, y: p.y, rotate: p.rot, scale: p.scale, opacity: 1 }
                 : { x: 0, y: 0, rotate: 0, scale: 0.4, opacity: 0 }
             }
             transition={{

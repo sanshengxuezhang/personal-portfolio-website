@@ -10,16 +10,16 @@ import styles from './AboutPage.module.css'
 // ABOUT 页面内容：按 Figma 设计稿（node 685:86）落地，所有文字均为真实 DOM 文本，可选中复制。
 
 // 技能图标（旋转轨道用）：13 个图标，椭圆轨道循环旋转
-const ORBIT_ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.png`)
+const ORBIT_ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.webp`)
 
-// 爱好图标（文件夹弹出用）：6 个，webp 格式
+// 爱好图标（文件夹弹出用）：6 个，webp 格式；card 为点击后弹出的卡片大图
 const HOBBY_ICONS = [
-  { src: '/hobby-icons/drawing-tablet.webp', alt: '数位板', dy: 20 },
-  { src: '/hobby-icons/brush.webp', alt: '毛笔', rotate: -90 },
-  { src: '/爱好插图/猫.png', alt: '猫' },
-  { src: '/hobby-icons/laptop.webp', alt: '笔记本电脑' },
-  { src: '/hobby-icons/camera.webp', alt: '相机' },
-  { src: '/hobby-icons/bicycle.webp', alt: '自行车' },
+  { src: '/hobby-icons/drawing-tablet.webp', alt: '数位板', dy: 40, x: -20, card: '/爱好插图/卡片/数位板-1.webp' },
+  { src: '/hobby-icons/bicycle.webp', alt: '自行车', dy: 20, x: -20, scale: 1.15, card: '/爱好插图/卡片/自行车-1.webp' },
+  { src: '/爱好插图/猫.webp', alt: '猫', card: '/爱好插图/卡片/猫-1.webp' },
+  { src: '/hobby-icons/laptop.webp', alt: '笔记本电脑', card: '/爱好插图/卡片/笔记本电脑-1.webp' },
+  { src: '/hobby-icons/camera.webp', alt: '相机', card: '/爱好插图/卡片/相机-1.webp' },
+  { src: '/hobby-icons/brush.webp', alt: '毛笔', rotate: 180, card: '/爱好插图/卡片/毛笔-1.webp' },
 ]
 
 const PERSONAL_INFO = [
@@ -83,7 +83,7 @@ const EXPERIENCES = [
 ]
 
 export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
-  const [catOpen, setCatOpen] = useState(false)
+  const [activeCard, setActiveCard] = useState(null) // 当前弹出的爱好卡片（{ image, alt }）
 
   return (
     <section className={styles.page}>
@@ -155,8 +155,8 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
       {/* 口袋：位于「能力与定位」与「工作经历」之间，与「能力与定位」卡片垂直居中 */}
       <div className={styles.pocketSlot}>
         <PocketFloat
-          closedSrc="/爱好插图/口袋-1.png"
-          openSrc="/爱好插图/口袋-2.png"
+          closedSrc="/爱好插图/口袋-1.webp"
+          openSrc="/爱好插图/口袋-2.webp"
           items={HOBBY_ICONS}
           width={97}
           openHeight={133}
@@ -167,7 +167,10 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
           stagger={45}
           bounce={0.3}
           drift={0.5}
-          onSelect={(value) => { if (value === '猫') setCatOpen(true) }}
+          onSelect={(value, i) => {
+            const item = HOBBY_ICONS[i]
+            if (item?.card) setActiveCard({ image: item.card, alt: item.alt })
+          }}
         />
       </div>
       </div>
@@ -193,12 +196,12 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
       </TiltCard>
       </div>
 
-      {/* 爱好卡片弹窗：点击「猫」图标后从屏幕底部缓慢弹出，点击 × 收回 */}
+      {/* 爱好卡片弹窗：点击任一爱好图标后从屏幕底部缓慢弹出对应大图，点击 × 收回 */}
       <SlideUpCard
-        open={catOpen}
-        onClose={() => setCatOpen(false)}
-        image="/爱好插图/猫-1.png"
-        alt="猫"
+        open={!!activeCard}
+        onClose={() => setActiveCard(null)}
+        image={activeCard?.image}
+        alt={activeCard?.alt || ''}
         closeLabel="Close"
         centerX="max(calc(32.6% - 116px), calc(13.7% - 40px + min(11.6cqw, 297px) + 150px))"
       />
