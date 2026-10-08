@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, extend, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer, useGLTF, useTexture } from '@react-three/drei'
 import {
@@ -17,6 +17,76 @@ extend({ MeshLineGeometry, MeshLineMaterial })
 const CARD_MODEL = '/card.glb'
 const STRAP_TEXTURE = '/lanyard-1.webp'
 const CARD_TEXTURE = '/card-base-dark-4.webp'
+
+// 全息闪光纹理着色器：参考 HoloCard 的 holo/foil 效果——
+// "Rainbow" 柔和彩虹（平滑彩虹光泽 + 细腻颗粒箔）+ 边缘闪光 + 扫光。
+const HOLO_VERT = /* glsl */ `
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying vec2 vUv;
+
+  void main() {
+    vUv = uv;
+    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+    vWorldPos = worldPos.xyz;
+    vWorldNormal = normalize(mat3(modelMatrix) * normal);
+    gl_Position = projectionMatrix * viewMatrix * worldPos;
+  }
+`
+
+const HOLO_FRAG = /* glsl */ `
+  uniform float uTime;
+  uniform float uIntensity;
+  uniform float uEdge;
+  uniform float uGlare;
+  uniform float uAspect;
+  uniform float uScale;
+
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying vec2 vUv;
+
+  const float TAU = 6.28318530718;
+
+  vec3 rainbow(float t) {
+    return 0.5 + 0.5 * cos(6.2831853 * (t + vec3(0.0, 0.3333, 0.6667)));
+  }
+
+  float hash(vec2 p) {
+    p = fract(p * vec2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+  }
+
+  vec2 hash2(vec2 p) {
+    return vec2(hash(p), hash(p + 17.31));
+  }
+
+  void main() {
+    vec3 N = normalize(vWorldNormal);
+    vec3 V = normalize(cameraPosition - vWorldPos);
+    float facing = abs(dot(N, V));
+
+    // 1) 柔和彩虹（Rainbow）：细腻颗粒箔 + 平滑彩虹光泽，参考 HoloCard 的 Foil rainbow
+    vec2 p = vec2(vUv.x, vUv.y * uAspect);
+    float rainbowMask = 0.86 + 0.14 * hash(floor(p * 700.0 * uScale));
+
+    // 2) 柔和彩虹色：随视角 + 卡面位置 + 时间缓慢流动
+    vec3 irid = rainbow(facing * 2.0 + vUv.x * 0.6 + vUv.y * 0.4 + uTime * 0.04);
+
+    // 3) 边缘闪光：掠射角增强
+    float edge = pow(1.0 - facing, 3.0);
+
+    // 4) 扫光 glare：一条随时间斜向扫过的高光带
+    float sweepPos = fract(vUv.x * 0.8 + vUv.y * 0.6 - uTime * 0.25);
+    float sweep = exp(-pow((sweepPos - 0.5) * 5.0, 2.0));
+
+    vec3 col = irid * (0.10 + rainbowMask * 0.3 + sweep * uGlare * 0.5) + irid * edge * uEdge * 0.5;
+    float alpha = clamp(0.06 + rainbowMask * 0.3 + sweep * uGlare * 0.5 + edge * uEdge * 0.5, 0.0, 1.0);
+
+    gl_FragColor = vec4(col * uIntensity, alpha);
+  }
+`
 
 /**
  * Interactive 3D lanyard badge with physics-based drop/retract,
@@ -128,6 +198,35 @@ function BadgeRig({ isMobile, visible }) {
   const [isFlipped, setIsFlipped] = useState(false)
   const flipTarget = useRef(0)
 
+  // 全息闪光材质（叠加在卡片之上，加法混合）
+  const holoUniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uIntensity: { value: 0.2 },
+      uEdge: { value: 0.65 },
+      uGlare: { value: 0.65 },
+      // 卡面 UV 非正方形：card.glb 的 v 只占 0~0.757、u 占 0~1，
+      // 高宽比 H/W≈1.396 再按 Δu/Δv 修正后 ≈ 1.85，让放射圆保持正圆。
+      uAspect: { value: 1.85 },
+      uScale: { value: 0.5 },
+    }),
+    [],
+  )
+  const holoMaterial = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: holoUniforms,
+        vertexShader: HOLO_VERT,
+        fragmentShader: HOLO_FRAG,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+      }),
+    [holoUniforms],
+  )
+
   // Position bodies in a chain extending upward from fixed anchor (y=4).
   // Each rope/segment at exactly its limit distance �� zero initial stretch �� no snap.
   // Chain: fixed(4) �� j1(5) �� j2(6) �� j3(7) �� card(8.45)
@@ -198,6 +297,8 @@ function BadgeRig({ isMobile, visible }) {
   useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]])
 
   useFrame((state, delta) => {
+    holoUniforms.uTime.value += delta
+
     /* ------------------------------------------------------------------ */
     /*  PHASE: HIDDEN  �C  freeze bodies above viewport, hide strap       */
     /* ------------------------------------------------------------------ */
@@ -356,6 +457,7 @@ function BadgeRig({ isMobile, visible }) {
                 side={THREE.DoubleSide}
               />
             </mesh>
+            <mesh geometry={nodes.card.geometry} material={holoMaterial} renderOrder={1} />
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
           </group>
