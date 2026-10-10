@@ -3,8 +3,8 @@ import { motion } from 'motion/react'
 import styles from './PocketFloat.module.css'
 
 // PocketFloat —— 口袋微交互（替代原文件夹）。
-// 初始显示闭合口袋（closedSrc）；鼠标悬浮时切换为打开口袋（openSrc），
-// 6 个爱好图标从口袋口向上飞出、散落成一片「云」；单击口袋则图标收回、切回闭合口袋。
+// 初始显示闭合口袋（closedSrc）；悬浮或单击打开口袋（openSrc），
+// 6 个爱好图标从口袋口向上飞出、散落成一片「云」；再次单击口袋（或单击外部）则图标收回、切回闭合口袋。
 
 // 条目既可以是字符串（文字药丸），也可以是 { src, alt, value }（图标图片）。
 const isImageItem = (item) => item != null && typeof item === 'object' && item.src
@@ -66,7 +66,7 @@ export default function PocketFloat({
       className={styles.wrap}
       style={{ width, height: openHeight }}
       onMouseEnter={() => setOpen(true)}
-      onClick={() => setOpen(false)}
+      onClick={() => setOpen((v) => !v)}
       role="button"
       tabIndex={0}
       aria-expanded={open}

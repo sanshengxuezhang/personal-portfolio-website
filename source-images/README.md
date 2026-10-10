@@ -9,7 +9,7 @@ npm run convert:images:watch    # 持续监听：之后放进来的新图会自�
 
 转换结果输出到 `public/泛歌精选图片/`。转换时会自动：
 
-- 转成 `.webp`（sharp quality 80）
+- 转成 `.webp`（无损 lossless，100% 质量，不做有损压缩）
 - 去掉浏览器下载去重的 ` 1` / ` 2` 后缀（如 `TG01-1 1.png` → `TG01-1.webp`）
 - 把文件名里的空格转成连字符
 

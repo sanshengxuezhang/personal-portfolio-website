@@ -7,9 +7,9 @@ import styles from './PlaygroundPage.module.css'
 // 图片墙条目：真实图片（已转 webp，原始文件在 source-images/ 不提交）。
 // ratio = 图片高/宽 比例，列高按「列宽 × ratio」等比例计算，不裁切、不变形。
 const WALL_ITEMS = [
-  { id: '1', img: '/泛歌精选图片/TG01-1.webp', ratio: 1.69 },
+  { id: '1', img: '/泛歌精选图片/TG01-1.thumb.webp', full: '/泛歌精选图片/TG01-1.webp', ratio: 1.27 },
   { id: '2', img: '/泛歌精选图片/TG01-2.webp', ratio: 1.4 },
-  { id: '3', img: '/泛歌精选图片/TG01-5.webp', ratio: 1.65 },
+  { id: '3', img: '/泛歌精选图片/TG01-5.thumb.webp', full: '/泛歌精选图片/TG01-5.webp', ratio: 1.65 },
   { id: '4', img: '/泛歌精选图片/TG01-6.webp', ratio: 1.8 },
   { id: '5', img: '/泛歌精选图片/TG01-8.webp', ratio: 1.79 },
   { id: '6', img: '/泛歌精选图片/TG01-9.webp', ratio: 0.75 },
@@ -134,7 +134,7 @@ export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, on
             <img
               ref={mediaRef}
               className={styles.lightboxMedia}
-              src={activeItem.img}
+              src={activeItem.full || activeItem.img}
               alt={activeItem.alt || ''}
               draggable={false}
               style={{

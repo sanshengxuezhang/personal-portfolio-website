@@ -1,104 +1,79 @@
 # 作品集进度交接
 
-更新日期：2026-10-09（E: 盘，Node v25.2.1）
+更新日期：2026-10-10（J: 盘，Node v24.15.0 / npm 11.12.1）
 
-## 当前目标
-作品展示主界面（WebGL 3D 轮播）+ 项目详情页已成型。本阶段完成：**Playground 图片墙页面**（Masonry 瀑布流 + 全屏预览缩放/拖拽 + 泛歌精选图 10 张）、**3D 工牌卡片全息闪光纹理**（HoloCard 8 效果，当前 Rainbow 柔和彩虹）。3D 工牌带子/卡扣对齐仍有细节未收尾。
+## 当前目标与状态
+- 作品展示 WebGL 3D 轮播、项目详情、About 和 Playground 图片墙已接入。
+- 本阶段完成工牌「三生 logo 内全息镭射」效果；当前最终设置为编织背景、logo 内细颗粒光谱随鼠标变化，整面渐变高光关闭。
+- 用户在 2026-10-09 已确认之前的 3D 工牌结构和页面视觉验收。此后新全息效果按最新指令调整；最新整体效果未另行获得完整验收确认。
+- 当前工作分支：`feature/project-showcase`，尚未合并到 `main`。
 
-## 当前代码状态
-- React 19 + Vite 8 + Three.js（另有 GSAP、motion、sharp）；准确版本见 `package.json` / 锁文件。
-- App.jsx 阶段机 4 阶段：`intro` → `showcase` → `detail` → `section`（About 页 / Playground 图片墙 / 占位）。
-- 共享组件：`BackButton`、`TopBarControls`、`NavMenu`、`CardSwap`、`SectionPlaceholder`、`SectionTopBar`、`AboutPage`、`OrbitImages`、`TiltCard`、`LanyardBadge`（3D 工牌）、`PocketFloat`（口袋爱好微交互）、`SlideUpCard`（底部弹出卡片）、`ASCIIText`（ASCII 波浪标题）、`Masonry`（瀑布流图片墙）、`PlaygroundPage`（Playground 图片墙页）。
-- 3D 工牌（LanyardBadge）：R3F Canvas + rapier 物理 + meshline 带子，`phase !== 'intro'` 时渲染（除 hero 外所有页面）。
-- 3D 工牌卡片叠加全息闪光 ShaderMaterial（参考 HoloCard 8 种 foil 效果，当前 Rainbow 柔和彩虹）。
-- About 页结构：`.page`（背景图 + 顶部栏 + 菜单导航）+ `.container`（内容层）。口袋位于「能力与定位」与「工作经历」之间；爱好卡片弹窗（SlideUpCard）挂在 `.page` 层。
-- **图片已全部 WebP 化**：站内引用的 PNG/JPG 已转为 `.webp`（sharp quality 80），引用已全部更新，原 PNG/JPG 已删除。
+## 技术与运行
+- React 19 + Vite + Three.js；R3F、drei、Rapier、meshline、GSAP、motion、sharp。准确版本以 `package.json` 和 `package-lock.json` 为准。
+- 安装：`npm ci`；开发：`npm run dev`；构建：`npm run build`。
+- App 阶段：`intro` → `showcase` → `detail` → `section`（About / Playground / 占位页）。
+- 开发服务、对话、插件登录和环境变量不通过 Git 同步；另一台电脑需重新启动服务。
 
-## 本次会话新增（E: 盘，2026-10-09）
-### Playground 图片墙页面
-- 新增 `PlaygroundPage` + `Masonry` 组件：`Masonry` 用「最短列优先」排瀑布流，列高按每条 `ratio`（高/宽）等比例计算，不裁切、不变形；GSAP 按 stagger 从底部入场。
-- `PlaygroundPage` 全屏预览（lightbox）：单击图片全屏显示，滚轮缩放（上限放大回原图尺寸）、左键拖拽平移（放大后才可拖）、Esc / 背景 / 右上角 × 关闭。
-- 墙布局：左对齐 `32.6% - 190px`、右距屏 `20px`（与图片间距 GAP 一致）、顶部距菜单导航 200px、可纵向无限滚动。
-- 内容：`public/泛歌精选图片/` 10 张 webp（`WALL_ITEMS` 硬编码 `ratio`）。
-- `App.jsx`：`phase === 'section' && menuSection === 'PLAYGROUND'` 渲染 `PlaygroundPage`。
+## 本次完成（2026-10-10）
+### 工牌全息效果
+- 新增 React Bits `ProfileCard` JS-CSS 原始组件，无新增依赖。来源：
+  - https://reactbits.dev/components/profile-card
+  - https://reactbits.dev/r/ProfileCard-JS-CSS.json
+- 官方 CSS 的变量从 `:root` 改为 `.pc-card-wrapper`，防止影响全站；工牌专属覆盖位于 `src/components/ProfileCard/BadgeProfileCard.css`。
+- 删除旧 Rainbow ShaderMaterial 叠加层，使用 ProfileCard CSS 光谱/颗粒效果，通过 `Html` 叠加到原有 3D 工牌正面。
+- 正面四角投影为 CSS 单应矩阵，使卡面随 Rapier 刚体移动；翻到背面和收起后隐藏正面层。DOM 不截获指针，拖拽和双击翻面仍交给 WebGL。
+- 不显示 ProfileCard 示例姓名、头像和按钮；保留原工牌照片、文字、二维码背面、卡扣、带子及原交互。
+- 鼠标 UV 映射到 CSS 指针变量并平滑更新；全息只出现在固定的三生 logo 蒙版内。
+- 当前最终参数（继续开发时以代码为准）：
+  - logo SVG 缩放 `0.1277535`；最后一次放大 30% 已按「回撤一步」撤销。
+  - 错行重复蒙版尺寸 `274.457 × 228.055px`；logo 间边缘间距保留缩小 30% 的设置。
+  - 颗粒平铺 `72 × 72px`；静止 shine opacity `0.18`，悬浮/拖拽 `0.85`。
+  - `.pc-glare` 和 `.pc-shine::after` 隐藏、shine 底层背景为空、`innerGradient="none"`，整面渐变高光关闭。
+  - 使用 `profile-card-front.webp`，编织纹理已恢复。
+- 新素材：`profile-card-front.webp`（原贴图正面裁切，无损）、`profile-card-grain.webp`（细颗粒，无损）、`profile-card-logo-pattern.svg`（现有三生 logo 路径组成的蒙版）。
+- `profile-card-front-black.webp` 为尝试纯黑背景时的备用素材，目前未引用；当前使用编织版。
 
-### 图片 WebP 转换工具链
-- 新增 `scripts/convert-images.mjs`（一次性 + `--watch` 监听）：把 `source-images/` 里的 PNG/JPG 转 `public/泛歌精选图片/*.webp`（sharp quality 80），自动去浏览器下载去重后缀、空格转连字符。
-- `package.json` 加 `convert:images` / `convert:images:watch` 脚本 + `sharp` 依赖；`.gitignore` 忽略 `source-images/*`（只保留 README.md）。
+### 挂绳稳定性修复
+- 浏览器实际出现 MeshLineGeometry 坐标 NaN，挂绳消失。旧平滑系数 `delta * clampedDistance * 50` 在长帧时会超过 1，引起超调和坐标发散。
+- 改为 `1 - exp(-min(delta, 0.1) * clampedDistance * 50)`，并重建非有限的缓存坐标；在实际浏览器中确认挂绳恢复。
+- 挂绳宽度仍为 `1`，纹理 `/lanyard-1.webp`，没有以缩窄挂绳解决对齐问题。
+- 原工牌结构参数保持：camera `[0,0,20]` / fov `20`；根位置 `[0,3.5,0]`；三段 rope 长度各 `1`；球铰链卡片锚点 `[0,1.45,0]`；卡面 scale `2.3`、position `[0,-1.25,-0.05]`。
+- 容器 `right:250px`、width `39%`、height `100%`；R3F 内层容器高度修复保留。
 
-### 3D 工牌卡片全息闪光纹理（LanyardBadge）
-- 卡片叠加自定义 `ShaderMaterial`（加法混合、`depthTest:false`、`depthWrite:false`、双面），把 React Bits `HoloCard` 的 8 种 foil 效果重写为 Three.js 着色器。
-- 本次遍历的效果：Shards → Bursts（星芒）→ Bursts（放射状光爆）→ Swirl → Glitter → Gold → **Rainbow（柔和彩虹，当前）**。
-- 旋钮（`holoUniforms`）：`uIntensity 0.2`（整体亮度/透明度）、`uScale 0.5`（图案密度/大小，越大越细）、`uAspect 1.85`（卡面 UV 修正，让放射圆/漩涡保持正圆）、`uEdge 0.65`（边缘闪光）、`uGlare 0.65`（扫光）。
-- 关键修正：`card.glb` 的 UV v 只占 0~0.757、u 占 0~1（非正方形），按 `(Δu·H)/(Δv·W) ≈ 1.85` 修正，否则放射状光爆的圆会被压扁。
+### About 口袋与 Playground 图片
+- 关闭口袋支持单击打开，仍支持悬浮打开；展开后单击口袋/外部收回，6 个图标各自打开对应卡片。
+- 更新 `TG01-1.webp`、`TG01-5.webp` 为用户提供的新版原图；墙面使用各自 `.thumb.webp`，全屏预览使用 `full || img`，避免打开预览时仍加载缩略图。
+- `TG01-1` ratio 调整为 `1.27`，`TG01-5` 为 `1.65`。
+- 用户此前确认全屏原图摩尔纹消失，但缩略图仍有；本次同步未重新确认所有缩略图的视觉问题已解决。
 
-## 上一会话（J: 盘，2026-10-08，已提交 a93ba22）
-### 口袋 6 图标各自弹出卡片
-- 原只有「猫」图标能弹卡片；现在 6 个图标（数位板/自行车/猫/笔记本电脑/相机/毛笔）点击各自弹出对应大图。
-- `AboutPage.jsx`：`HOBBY_ICONS` 每个条目加 `card` 字段指向 `public/爱好插图/卡片/<名称>-1.webp`；状态从 `catOpen` 布尔改为 `activeCard`（存 `{image, alt}`）；`SlideUpCard` 改为动态 `image`/`alt`。
-
-### 口袋展开时点击外部收回
-- `PocketFloat.jsx`：加 `wrapRef` + `useEffect`，展开（`open`）时监听 `document` 的 `pointerdown`，点击目标不在口袋容器内则 `setOpen(false)` 收回图标（与单击口袋自身等效）。
-
-### 图标位置/尺寸微调
-- 毛笔与自行车在 `HOBBY_ICONS` 数组中的顺序交换（展开后从左到右：数位板→自行车→猫→笔记本电脑→相机→毛笔）。
-- 毛笔 `rotate: 180`（最终值，历史试过 90/-90/-180，180 与 -180 视觉等价）。
-- 自行车 `scale: 1.15`（放大 15%）、`x: -20`（左移 20px）、`dy: 20`（下移 20px）。
-- 数位板 `x: -20`、`dy: 40`（原 20 基础上再下移 20）。
-- `PocketFloat.jsx` 为图标新增 `x`（左右偏移）和 `scale`（缩放）两个单项覆盖字段（原先只有 `dy`/`rotate`）。
-
-### 全站图片 WebP 化（重点）
-- 用 sharp（quality 80）把站内引用的 **42 张** PNG/JPG 转为 WebP，**29.3MB → 2.9MB（约 10%）**。
-- 涵盖：轨道/轮播图标 `icon/1-13`、爱好卡片 `爱好插图/卡片/*`、口袋 `口袋-1/2`+猫图标、左上角卡片 `卡片/*`、logo/头像/手写、宇航员 `宇航员-5/头盔`+`36-2-1`、3D 工牌贴图 `lanyard-1`+`card-base-dark-4`、项目封面 `projects/*.jpg`（6）+视频封面（2）。
-- 更新引用共 11 个文件（`.png`/`.jpg` → `.webp`）；原 PNG/JPG 已删除。
-- 之后用户又更新了「自行车-1」卡片：`自行车-1.png`（1075KB）→ `自行车-1.webp`（109KB）。
-
-## 上一会话（E: 盘，2026-10-08，已提交 45afc4d）
-- 口袋爱好微交互（PocketFloat 替代 FolderFloat：悬浮打开、6 图标飞出散落、蓝点提示）、猫卡片底部弹出（SlideUpCard）、hero 主标题改 ASCII 波浪（ASCIIText）。
-
-## 上一会话（J: 盘，2026-10-07，已提交 98397a0）
-- 3D 工牌移到除 hero 外所有页面（单击 CONTACT 触发）+ About 页卡片整体放大 15% + 去掉联系方式板块。
-
-## 更早会话（已提交 7170240、9f4fd19、983d3b2、d87a15e、e97df41 等）
-- 卡片宽度封顶、旋转轨道、About 页按 Figma 落地、hero 换视频、卡片返回定位、音频解锁、CardSwap 转筒、项目详情长图 webp 化等，详见 commit 历史。
+### 图片规范与素材保存
+- `AGENTS.md`、`source-images/README.md` 和转换脚本已统一：后续新增非 WebP 图片转为无损 WebP，不做有损压缩。
+- `scripts/convert-images.mjs` 使用 `sharp(...).webp({lossless:true})`；源图保留在忽略的 `source-images/`。
+- 既有历史素材曾以 quality 80 转换，本次没有把全站旧图全部重新转换。
+- 保存 `public/projects/F1/恒先科技耳机产品_x264.mp4`（约 26.7 MB）为项目设计素材，尚未接入页面，不将其描述为已完成功能。
+- 两份历史本地 PNG 源图 `public/about-背景图.png`、`public/个人介绍.png` 保留本机，不提交；运行使用的 WebP 已在仓库。换电脑不依赖这两份 PNG。
 
 ## 验证结果
-- **本机（E: 盘，Node v25.2.1）dev server HMR 无报错**（Playground 图片墙、3D 工牌全息纹理加载正常）。
-- **E: 盘 `npm run build` 未验证**（历史上 E: 盘 build 崩溃，已确认与代码无关）；构建验证请在 J: 盘做。
-- 视觉验收以用户确认为准（模型无法看图）。
-- 未验证：移动端表现、1920×1080 等其它屏幕。
+- 2026-10-10 本机 `npm run build` 成功（18.18s）。仍有产物 chunk 超过 500 kB 的体积警告。
+- 本次同步 `git diff --check` 通过。
+- 本次转换脚本单次运行验证：生成测试 PNG，转换后解码 RGB 与源像素逐字节一致。
+- 本会话已检查全息随指针变化、正面贴合、拖拽、双击翻到二维码背面和点击外部收回；实际内置浏览器截图确认挂绳恢复和编织背景恢复。
+- 最后的 logo 回撤为 SVG 参数修改，未单独重新截图验收；构建包含此最终状态。
+- 未测试：移动端、1920×1080 等其它尺寸、转换监听模式、本次新增 F1 视频的播放/页面接入。
 
-## 已知问题 / 待办
-- **3D 工牌带子末端与卡扣中心对齐仍不对齐**（根因待查，需截图精确测距）。
-- **工牌水平位置为临时值**：容器 `right: 250px`，需视觉最终确认。
-- **WebP 化后，带透明底的图标/卡片可能出现边缘白边**（lossy q80 的典型现象），需用户视觉确认；若出现，可对透明图单独用无损 webp 重转。
-- **口袋尺寸/图标散落/蓝点位置/猫卡片尺寸与对齐**仍为按描述微调的临时值，需视觉最终确认。
-- E: 盘（Node v25.2.1）`npm run build` 崩溃，已确认与代码无关；构建验证请在 J: 盘做。
-- `public/about-背景图.png`（4.77MB）和 `public/个人介绍.png`（6.35MB）未提交 git（本地保留无损源；提交的是 WebP）。
-- `public/Hobby/`（Rectangle 31-38.png）素材尚未接入代码，也未 webp 化。
-- About 页面适配主要针对 3440×1440 超宽屏；其它屏幕（1920×1080、移动端）待验。
-- 视频素材 `viede` 笔误、文件名含空格（URL 用 %20）。
-- 视频浮层：K1、V3 已接入；TG01/H26/V1/H22 无 video 字段。
-- 移动端/触屏进不了主界面（开场视频只响应滚轮）；用户已确认暂缓。
-- MiSans 字体已通过 webfont 加载。
+## 已知问题与下一步
+1. 继续验收当前 logo 镭射效果与 Playground 缩略图背景；以用户实际屏幕反馈为准。
+2. About 主要按 3440×1440 调整，其它屏幕和移动端待验。移动端开场只响应滚轮，触屏进入主界面暂缓。
+3. 如需继续图片工具链，检查 `--watch` 参数解析：当前脚本直接取 `process.argv[2]` 为源目录，默认 `npm run convert:images:watch` 可能将 `--watch` 当成目录；监听模式本次未测试/修改。
+4. `public/Hobby/Rectangle 31-38.png` 是历史未接入素材，尚未 WebP 化；新增接入时按无损规范处理。
+5. K1、V3 已有视频浮层；TG01/H26/V1/H22 视频与文案待接入；F1 新素材是否接入待决定。
+6. 视频目录 `viede` 为历史拼写，文件名含空格，URL 需编码。
+7. 分支合并到 `main` 尚未执行，需单独安排。
 
-## 下一步
-1. 收尾 3D 工牌：带子末端与卡扣中心对齐、水平位置最终确认。
-2. 视觉验收：About 页口袋/卡片/蓝点、hero ASCII 标题、webp 透明图边缘、3D 工牌全息纹理（当前 Rainbow，可继续换 HoloCard 其它 7 种效果）、Playground 图片墙/全屏预览。
-3. 合并 `feature/project-showcase` 到 `main`。
-4. 接入 TG01/H26/V1/H22 视频与文案。
-5. 移动端触屏进入主界面。
-
-## 分支与同步状态
-- 当前工作分支：`feature/project-showcase`（**尚未合并到 main**）。
-- 换电脑继续：`git fetch origin` → `git checkout feature/project-showcase` → `git pull --ff-only`。
-
-## 本机环境说明
-- 本机（J: 盘）ACTIVE 仓库路径：`J:\AI学习\vibecode项目\Personal portfolio website`（Node v24.15.0 / npm 11.12.1，构建正常）。
-- 另一台电脑（E: 盘）ACTIVE 仓库路径：`E:\vibe code\wangzhi\个人作品网站\personal-portfolio-website`（Node v25，构建崩溃、dev 正常）。旧草稿目录 `E:\vibe code\Personal portfolio website` 不要改。
-- GitHub 私有仓库：`https://github.com/sanshengxuezhang/personal-portfolio-website`。
-- `.mcp.json`（含 Figma 令牌）、插件登录、本机代理缓存、`.env` 不进入仓库（已 gitignore）；各电脑单独配置 Figma MCP 令牌。
-- 视频/图片按普通 Git 保存；GitHub 超 50MB 提示但未阻止。
-- 图片转换：`node_modules/sharp` 已安装（v0.35.5），转换用 `sharp(file).webp({quality:80}).toFile(out)`。
-- `test-smooth.mjs`、`test-align.mjs` 是手动检查脚本，需本地 dev server + Playwright，不作为已通过的自动测试。
-- 识图：本机（J:）用 modlens；另一台电脑（E:）用 `node vision.cjs`（DASHSCOPE 欠费）。
+## 同步与换电脑
+- 本次同步提交包含代码、运行素材、备用工牌贴图、F1 视频素材、图片规范与本交接文档。
+- 换电脑先检查工作区，干净时 `git fetch origin` → `git checkout feature/project-showcase` → `git pull --ff-only`，然后重新读取本文件。
+- 工作区有改动时保留内容；不要 `reset --hard` 或强制推送。
+- GitHub 仓库：https://github.com/sanshengxuezhang/personal-portfolio-website 。
+- 本机 Node v24.15.0 / npm 11.12.1 构建正常。旧交接记载另一台 Node v25 构建崩溃、dev 正常；本次未在另一台复验，原因未知。
+- `.mcp.json`、`.env`、代理缓存、插件凭据、`node_modules`、`dist` 不提交；各电脑分别配置。

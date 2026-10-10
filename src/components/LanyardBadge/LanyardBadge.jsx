@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, extend, useFrame } from '@react-three/fiber'
-import { Environment, Lightformer, useGLTF, useTexture } from '@react-three/drei'
+import { Environment, Html, Lightformer, useGLTF, useTexture } from '@react-three/drei'
 import {
   BallCollider,
   CuboidCollider,
@@ -11,82 +11,16 @@ import {
 } from '@react-three/rapier'
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline'
 import * as THREE from 'three'
+import ProfileCard from '../ProfileCard/ProfileCard'
+import '../ProfileCard/BadgeProfileCard.css'
 
 extend({ MeshLineGeometry, MeshLineMaterial })
 
 const CARD_MODEL = '/card.glb'
 const STRAP_TEXTURE = '/lanyard-1.webp'
 const CARD_TEXTURE = '/card-base-dark-4.webp'
-
-// 全息闪光纹理着色器：参考 HoloCard 的 holo/foil 效果——
-// "Rainbow" 柔和彩虹（平滑彩虹光泽 + 细腻颗粒箔）+ 边缘闪光 + 扫光。
-const HOLO_VERT = /* glsl */ `
-  varying vec3 vWorldPos;
-  varying vec3 vWorldNormal;
-  varying vec2 vUv;
-
-  void main() {
-    vUv = uv;
-    vec4 worldPos = modelMatrix * vec4(position, 1.0);
-    vWorldPos = worldPos.xyz;
-    vWorldNormal = normalize(mat3(modelMatrix) * normal);
-    gl_Position = projectionMatrix * viewMatrix * worldPos;
-  }
-`
-
-const HOLO_FRAG = /* glsl */ `
-  uniform float uTime;
-  uniform float uIntensity;
-  uniform float uEdge;
-  uniform float uGlare;
-  uniform float uAspect;
-  uniform float uScale;
-
-  varying vec3 vWorldPos;
-  varying vec3 vWorldNormal;
-  varying vec2 vUv;
-
-  const float TAU = 6.28318530718;
-
-  vec3 rainbow(float t) {
-    return 0.5 + 0.5 * cos(6.2831853 * (t + vec3(0.0, 0.3333, 0.6667)));
-  }
-
-  float hash(vec2 p) {
-    p = fract(p * vec2(234.34, 435.345));
-    p += dot(p, p + 34.23);
-    return fract(p.x * p.y);
-  }
-
-  vec2 hash2(vec2 p) {
-    return vec2(hash(p), hash(p + 17.31));
-  }
-
-  void main() {
-    vec3 N = normalize(vWorldNormal);
-    vec3 V = normalize(cameraPosition - vWorldPos);
-    float facing = abs(dot(N, V));
-
-    // 1) 柔和彩虹（Rainbow）：细腻颗粒箔 + 平滑彩虹光泽，参考 HoloCard 的 Foil rainbow
-    vec2 p = vec2(vUv.x, vUv.y * uAspect);
-    float rainbowMask = 0.86 + 0.14 * hash(floor(p * 700.0 * uScale));
-
-    // 2) 柔和彩虹色：随视角 + 卡面位置 + 时间缓慢流动
-    vec3 irid = rainbow(facing * 2.0 + vUv.x * 0.6 + vUv.y * 0.4 + uTime * 0.04);
-
-    // 3) 边缘闪光：掠射角增强
-    float edge = pow(1.0 - facing, 3.0);
-
-    // 4) 扫光 glare：一条随时间斜向扫过的高光带
-    float sweepPos = fract(vUv.x * 0.8 + vUv.y * 0.6 - uTime * 0.25);
-    float sweep = exp(-pow((sweepPos - 0.5) * 5.0, 2.0));
-
-    vec3 col = irid * (0.10 + rainbowMask * 0.3 + sweep * uGlare * 0.5) + irid * edge * uEdge * 0.5;
-    float alpha = clamp(0.06 + rainbowMask * 0.3 + sweep * uGlare * 0.5 + edge * uEdge * 0.5, 0.0, 1.0);
-
-    gl_FragColor = vec4(col * uIntensity, alpha);
-  }
-`
+// 三生 logo 重复蒙版：ProfileCard 的光谱与颗粒仅在 logo 内显示。
+const PROFILE_PATTERN = '/profile-card-logo-pattern.svg'
 
 /**
  * Interactive 3D lanyard badge with physics-based drop/retract,
@@ -168,6 +102,12 @@ function BadgeRig({ isMobile, visible }) {
   const j3 = useRef(null)
   const card = useRef(null)
   const cardGroupRef = useRef(null)
+  const profileRef = useRef(null)
+  const shinePointer = useRef({ x: 50, y: 50, sx: 50, sy: 50, hovered: false })
+  const faceNormal = useMemo(() => new THREE.Vector3(), [])
+  const projectionPoint = useMemo(() => new THREE.Vector3(), [])
+  const facePosition = useMemo(() => new THREE.Vector3(), [])
+  const viewDirection = useMemo(() => new THREE.Vector3(), [])
 
   const vec = new THREE.Vector3()
   const ang = new THREE.Vector3()
@@ -197,35 +137,6 @@ function BadgeRig({ isMobile, visible }) {
   // === Flip state ===
   const [isFlipped, setIsFlipped] = useState(false)
   const flipTarget = useRef(0)
-
-  // 全息闪光材质（叠加在卡片之上，加法混合）
-  const holoUniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uIntensity: { value: 0.2 },
-      uEdge: { value: 0.65 },
-      uGlare: { value: 0.65 },
-      // 卡面 UV 非正方形：card.glb 的 v 只占 0~0.757、u 占 0~1，
-      // 高宽比 H/W≈1.396 再按 Δu/Δv 修正后 ≈ 1.85，让放射圆保持正圆。
-      uAspect: { value: 1.85 },
-      uScale: { value: 0.5 },
-    }),
-    [],
-  )
-  const holoMaterial = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms: holoUniforms,
-        vertexShader: HOLO_VERT,
-        fragmentShader: HOLO_FRAG,
-        transparent: true,
-        depthWrite: false,
-        depthTest: false,
-        side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending,
-      }),
-    [holoUniforms],
-  )
 
   // Position bodies in a chain extending upward from fixed anchor (y=4).
   // Each rope/segment at exactly its limit distance �� zero initial stretch �� no snap.
@@ -297,7 +208,46 @@ function BadgeRig({ isMobile, visible }) {
   useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]])
 
   useFrame((state, delta) => {
-    holoUniforms.uTime.value += delta
+    // DOM 光效跟随同一个刚体；翻到背面或收起时隐藏，避免穿透背面。
+    if (profileRef.current && cardGroupRef.current) {
+      cardGroupRef.current.updateWorldMatrix(true, false)
+      faceNormal.set(0, 0, 1).transformDirection(cardGroupRef.current.matrixWorld)
+      cardGroupRef.current.getWorldPosition(facePosition)
+      viewDirection.copy(state.camera.position).sub(facePosition).normalize()
+      profileRef.current.style.visibility = phase.current !== 'hidden' && faceNormal.dot(viewDirection) > 0 ? 'visible' : 'hidden'
+      // 将卡面四角投影成 CSS 单应矩阵，避免嵌套 CSS 透视造成贴面错位。
+      const points = [[-0.358209,1.022905], [0.358209,1.022905], [0.358209,0.022905], [-0.358209,0.022905]].map(([x, y]) => {
+        projectionPoint.set(x, y, 0.006).applyMatrix4(cardGroupRef.current.matrixWorld).project(state.camera)
+        return [(projectionPoint.x + 1) * state.size.width / 2, (1 - projectionPoint.y) * state.size.height / 2]
+      })
+      const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = points
+      const dx1=x1-x2, dx2=x3-x2, dx3=x0-x1+x2-x3
+      const dy1=y1-y2, dy2=y3-y2, dy3=y0-y1+y2-y3
+      const den=dx1*dy2-dx2*dy1
+      if (Math.abs(den) > 0.001) {
+        const g=(dx3*dy2-dx2*dy3)/den, h=(dx1*dy3-dx3*dy1)/den
+        const w=286.567, height=400
+        profileRef.current.style.transform = 'matrix3d(' + [(x1-x0+g*x1)/w,(y1-y0+g*y1)/w,0,g/w,(x3-x0+h*x3)/height,(y3-y0+h*y3)/height,0,h/height,0,0,1,0,x0,y0,0,1].join(',') + ')'
+      }
+      const wrapper = profileRef.current.querySelector('.pc-card-wrapper')
+      if (wrapper) {
+        const x = shinePointer.current.hovered ? shinePointer.current.x : THREE.MathUtils.clamp(50 + faceNormal.x * 40, 0, 100)
+        const y = shinePointer.current.hovered ? shinePointer.current.y : THREE.MathUtils.clamp(50 - faceNormal.y * 40, 0, 100)
+        const sx = THREE.MathUtils.damp(shinePointer.current.sx, x, 12, delta)
+        const sy = THREE.MathUtils.damp(shinePointer.current.sy, y, 12, delta)
+        shinePointer.current.sx = sx
+        shinePointer.current.sy = sy
+        wrapper.style.setProperty('--pointer-x', sx + '%')
+        wrapper.style.setProperty('--pointer-y', sy + '%')
+        wrapper.style.setProperty('--background-x', (35 + sx * 0.3) + '%')
+        wrapper.style.setProperty('--background-y', (35 + sy * 0.3) + '%')
+        wrapper.style.setProperty('--pointer-from-left', sx / 100)
+        wrapper.style.setProperty('--pointer-from-top', sy / 100)
+        wrapper.style.setProperty('--pointer-from-center', Math.min(1, Math.hypot(sx - 50, sy - 50) / 50))
+        wrapper.style.setProperty('--card-opacity', shinePointer.current.hovered || dragged ? '1' : '0.3')
+        wrapper.querySelector('.pc-card').classList.toggle('active', shinePointer.current.hovered || Boolean(dragged))
+      }
+    }
 
     /* ------------------------------------------------------------------ */
     /*  PHASE: HIDDEN  �C  freeze bodies above viewport, hide strap       */
@@ -375,12 +325,14 @@ function BadgeRig({ isMobile, visible }) {
     /*  ROPE LERP & CURVE UPDATE                                          */
     /* ------------------------------------------------------------------ */
     ;[j1, j2].forEach((ref) => {
-      if (!ref.current.lerped) {
+      if (!ref.current.lerped || ![ref.current.lerped.x, ref.current.lerped.y, ref.current.lerped.z].every(Number.isFinite)) {
         ref.current.lerped = new THREE.Vector3().copy(ref.current.translation())
       }
       const distance = ref.current.lerped.distanceTo(ref.current.translation())
       const clampedDistance = Math.max(0.1, Math.min(1, distance))
-      ref.current.lerped.lerp(ref.current.translation(), delta * clampedDistance * 50)
+      // 后台恢复或低帧率时也不超调；线性 delta * 50 可能超过 1，使挂绳坐标发散成 NaN。
+      const alpha = 1 - Math.exp(-Math.min(delta, 0.1) * clampedDistance * 50)
+      ref.current.lerped.lerp(ref.current.translation(), alpha)
     })
 
     curve.points[0].copy(j3.current.translation())
@@ -446,7 +398,15 @@ function BadgeRig({ isMobile, visible }) {
             }}
             onDoubleClick={handleDoubleClick}
           >
-            <mesh geometry={nodes.card.geometry}>
+            <mesh geometry={nodes.card.geometry}
+              onPointerMove={(event) => {
+                if (!event.uv) return
+                shinePointer.current.x = THREE.MathUtils.clamp((event.uv.x - 0.000919095) / 0.49791182 * 100, 0, 100)
+                shinePointer.current.y = THREE.MathUtils.clamp((event.uv.y - 0.00432384) / 0.75043625 * 100, 0, 100)
+                shinePointer.current.hovered = true
+              }}
+              onPointerOut={() => { shinePointer.current.hovered = false }}
+            >
               <meshPhysicalMaterial
                 map={cardTexture}
                 map-anisotropy={16}
@@ -457,7 +417,22 @@ function BadgeRig({ isMobile, visible }) {
                 side={THREE.DoubleSide}
               />
             </mesh>
-            <mesh geometry={nodes.card.geometry} material={holoMaterial} renderOrder={1} />
+            <Html calculatePosition={() => [0, 0]} pointerEvents="none" zIndexRange={[42, 41]}>
+              <div ref={profileRef} className="badge-profile-surface" style={{ visibility: 'hidden' }}>
+                <ProfileCard
+                  name="三生"
+                  title="视觉设计师"
+                  avatarUrl="/profile-card-front.webp"
+                  iconUrl={PROFILE_PATTERN}
+                  grainUrl="/profile-card-grain.webp"
+                  showUserInfo={false}
+                  enableTilt={false}
+                  enableMobileTilt={false}
+                  behindGlowEnabled={false}
+                  innerGradient="none"
+                />
+              </div>
+            </Html>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
           </group>

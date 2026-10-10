@@ -12,6 +12,11 @@
 - 同步依赖清单变化后重新运行 `npm ci`。不要提交 `node_modules` 和 `dist`。
 - 保留 `public` 中的运行素材和项目设计资料，不因本次同步任务改动页面行为。
 
+## 图片素材规范
+- 后续新增的图片素材，如果不是 `.webp` 格式，一律转换为 `.webp`。
+- 转换必须用**无损（lossless）100% 质量**，不做有损压缩（避免暗部色带/摩尔纹等有损伪影）。
+- 批量转换用 `npm run convert:images`（`scripts/convert-images.mjs`：`source-images/` → `public/泛歌精选图片/`，默认 lossless）。源图保留在 `source-images/`，不提交 git。
+
 ## 换电脑交接
 用户说“收工同步”“准备换电脑”或“保存并同步进度”时：
 1. 查看当前改动，确认没有混入密码、令牌、`.env`、本机路径配置和临时产物。
