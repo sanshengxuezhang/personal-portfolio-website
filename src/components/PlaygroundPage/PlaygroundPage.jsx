@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import Masonry from '../Masonry/Masonry'
+import CategoryCapsule from '../CategoryCapsule/CategoryCapsule'
 import styles from './PlaygroundPage.module.css'
 
 // 图片墙条目：真实图片（已转 webp，原始文件在 source-images/ 不提交）。
@@ -19,6 +20,8 @@ const WALL_ITEMS = [
   { id: '10', img: '/泛歌精选图片/cce03c99-6daf-48c2-8ad0-0254c8685a04.webp', ratio: 1.49 },
 ]
 
+const CATEGORIES = ['渲染/拍摄', 'TVC/AI/短视频', '海报/主KV', '插画/摄影']
+
 export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   const [activeItem, setActiveItem] = useState(null)
   const [zoom, setZoom] = useState(1)
@@ -26,6 +29,24 @@ export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, on
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const mediaRef = useRef(null)
   const dragRef = useRef(null)
+  const pageRef = useRef(null)
+  const wallRef = useRef(null)
+
+  // Keep the category row aligned with the actual menu bottom at each viewport size.
+  useLayoutEffect(() => {
+    const page = pageRef.current
+    const wall = wallRef.current
+    const menu = page?.querySelector('nav')
+    if (!page || !wall || !menu) return
+    const align = () => {
+      const top = menu.getBoundingClientRect().bottom - page.getBoundingClientRect().top
+      wall.style.setProperty('--wall-top', `${top}px`)
+    }
+    align()
+    const observer = new ResizeObserver(align)
+    ;[page, menu].forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
 
   // 打开新图时重置缩放与平移
   useEffect(() => { setZoom(1); setMaxZoom(1); setPan({ x: 0, y: 0 }) }, [activeItem])
@@ -81,7 +102,7 @@ export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, on
   const handlePointerUp = () => { dragRef.current = null }
 
   return (
-    <section className={styles.page}>
+    <section ref={pageRef} className={styles.page}>
       <SectionTopBar
         onBack={onBack}
         onHome={onHome}
@@ -94,8 +115,11 @@ export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, on
 
       {/* 图片/视频墙滚动区：铺满整页，可纵向滚动，墙内容向下无限延伸 */}
       <div className={styles.scroll}>
-        {/* 图片/视频墙：左对齐音乐开关、右对齐邮箱、顶部距菜单导航 200px */}
-        <div className={styles.wall}>
+        {/* 分类与照片墙共用左边界，顶部对齐菜单底部。 */}
+        <div ref={wallRef} className={styles.wall}>
+          <div className={styles.categories} aria-label="作品分类">
+            {CATEGORIES.map((label) => <CategoryCapsule key={label} label={label} />)}
+          </div>
           <Masonry
             items={WALL_ITEMS}
             columns={5}

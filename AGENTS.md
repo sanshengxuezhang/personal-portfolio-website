@@ -12,10 +12,13 @@
 - 同步依赖清单变化后重新运行 `npm ci`。不要提交 `node_modules` 和 `dist`。
 - 保留 `public` 中的运行素材和项目设计资料，不因本次同步任务改动页面行为。
 
-## 图片素材规范
-- 后续新增的图片素材，如果不是 `.webp` 格式，一律转换为 `.webp`。
-- 转换必须用**无损（lossless）100% 质量**，不做有损压缩（避免暗部色带/摩尔纹等有损伪影）。
-- 批量转换用 `npm run convert:images`（`scripts/convert-images.mjs`：`source-images/` → `public/泛歌精选图片/`，默认 lossless）。源图保留在 `source-images/`，不提交 git。
+## 图片上传规则
+- 后续上传或导入本项目的任何图片，除已经是 `.webp` 格式的图片外，一律先转换为无损 WebP，再接入网站。
+- 转换必须使用真正的无损编码：Sharp 设置 `{ lossless: true, quality: 100, alphaQuality: 100 }`；仅设置 `quality: 100` 不等于无损。
+- 保留原始分辨率、透明通道；动图保留动画，不自动缩小、裁切或扁平化。已经是 WebP 的图片直接使用，不重复转码。
+- 网站引用转换后的 `.webp` 文件；原始素材按现有素材目录约定保留。
+
+- 批量转换用 `npm run convert:images`（`source-images/` → `public/泛歌精选图片/`），源图保留在忽略的 `source-images/`，不提交 git。
 
 ## 换电脑交接
 用户说“收工同步”“准备换电脑”或“保存并同步进度”时：

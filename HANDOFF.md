@@ -1,6 +1,23 @@
 # 作品集进度交接
 
-更新日期：2026-10-10（J: 盘，Node v24.15.0 / npm 11.12.1）
+更新日期：2026-10-12（E: 盘；本次构建使用内置 Node v24.19.0）
+
+## 收工交接（2026-10-12）
+- 本次提交范围：Playground 胶囊分类组件、最终文字和间距调整、胶囊运行素材、此前文件夹 WebP 备用素材、无损图片规则及转换脚本、交接文档。
+- 最终分类文字为 Regular 400，字号按 Figma 40px 等比缩放；分类行到照片墙间距为 90px（比上版增加 50px），分类行顶部对齐左侧菜单底部。
+- 2026-10-12 内置 Node v24.19.0 执行 `node node_modules/vite/bin/vite.js build` 成功（2.01s）；仍有 chunk 超过 500 kB 的体积警告。`git diff --check` 通过，转换脚本通过 `node --check` 语法检查。
+- 浏览器已在前一轮验证四个标签加载、字重 400、照片墙间距 90px；本次收工未重新进行移动端或全站交互验收。
+- 下一步：如需分类筛选/点击跳转，由用户提供各分类内容及行为；当前只做分类展示。移动端及其它尺寸仍待验，转换脚本 `--watch` 参数问题仍待处理。
+- 原始 PNG/SVG 位于忽略的 `source-images/`，不会随 Git 到另一台电脑；网站使用的 WebP 随本次提交同步，运行不依赖原始文件。开发服务和本地 stash 不随 Git 同步。
+
+## 本次完成（2026-10-11，E: 盘）
+- Playground 分类样式已按用户最新要求由文件夹替换为 Figma `1030:9` 的橙色发光胶囊；当前顺序：渲染/拍摄、TVC/AI/短视频、海报/主KV、插画/摄影。
+- 新组件 `CategoryCapsule` 使用设计稿原始背景图及裁切比例；文字按更新后的稿件使用 Arial Regular 400、40/406.518 的相对字号（9.8397cqw）。照片墙与分类行间距从 40px 加至 90px，即下移 50px。旧文件夹与悬浮飞图不再接入页面。分类目前只展示，未增加筛选或跳转。
+- 四列等间距，与照片墙共用左边界；顶部通过 ResizeObserver 对齐菜单底部，小于 1100px 时改为两列。照片墙点击预览保持原有实现。
+- 胶囊源图位于忽略的 `source-images/playground-categories/capsule.png`；运行素材为 `public/playground-categories/capsule.webp`，按 `lossless: true, quality: 100, alphaQuality: 100` 转换，保留 1024×1024 分辨率。
+- 先前文件夹素材仍作为备份保留在 `source-images/playground-folders/` 和 `public/playground-folders/`，当前页面不引用。
+- 验证：浏览器确认四个胶囊素材加载、宽高比及分类顺序正确，三处间距相等、左边界及菜单底部对齐；内置 Node v24.19.0 执行 Vite 构建成功。系统 Node v25.2.1 的历史构建问题未重新验证。
+- 本地图片规则/脚本合并了两台电脑的改动，保留 `lossless: true, quality: 100, alphaQuality: 100`、动画读取和更多非 WebP 格式支持；同步前的备份仍在名为 `codex-sync-2026-10-11-preserve-local` 的 Git stash 中。
 
 ## 当前目标与状态
 - 作品展示 WebGL 3D 轮播、项目详情、About 和 Playground 图片墙已接入。
@@ -71,9 +88,9 @@
 7. 分支合并到 `main` 尚未执行，需单独安排。
 
 ## 同步与换电脑
-- 本次同步提交包含代码、运行素材、备用工牌贴图、F1 视频素材、图片规范与本交接文档。
+- 最新同步范围见顶部“收工交接（2026-10-12）”；此前工牌贴图、F1 视频及口袋交互已包含在远程历史提交中。
 - 换电脑先检查工作区，干净时 `git fetch origin` → `git checkout feature/project-showcase` → `git pull --ff-only`，然后重新读取本文件。
 - 工作区有改动时保留内容；不要 `reset --hard` 或强制推送。
 - GitHub 仓库：https://github.com/sanshengxuezhang/personal-portfolio-website 。
-- 本机 Node v24.15.0 / npm 11.12.1 构建正常。旧交接记载另一台 Node v25 构建崩溃、dev 正常；本次未在另一台复验，原因未知。
+- E: 盘本次使用内置 Node v24.19.0 构建正常；系统 Node v25.2.1 曾在 transforming 后退出 1，dev 正常，原因未知。另一台电脑曾使用 Node v24.15.0 / npm 11.12.1 构建正常。
 - `.mcp.json`、`.env`、代理缓存、插件凭据、`node_modules`、`dist` 不提交；各电脑分别配置。

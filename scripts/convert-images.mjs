@@ -5,7 +5,7 @@
 //   默认：源 = source-images，目标 = public/泛歌精选图片
 //
 // 说明：
-//   - 把源目录里的 png / jpg / jpeg 转成 webp（无损 lossless，100% 质量）。
+//   - 把源目录里的常见非 WebP 图片转成无损 WebP（quality 100），保留透明度和动画。
 //   - 文件名会去掉浏览器下载去重的 " 1"/" 2" 后缀、空格转连字符，避免 URL 里出现空格。
 //   - 源目录的原始图片不删除、不提交（source-images/ 已 gitignore）。
 import fs from 'node:fs'
@@ -15,8 +15,9 @@ import sharp from 'sharp'
 const WATCH = process.argv.includes('--watch')
 const SOURCE = process.argv[2] || 'source-images'
 const TARGET = process.argv[3] || 'public/泛歌精选图片'
+const WEBP_OPTIONS = { lossless: true, quality: 100, alphaQuality: 100 }
 
-const EXT_RE = /\.(png|jpe?g)$/i
+const EXT_RE = /\.(png|jpe?g|gif|tiff?|avif|svg)$/i
 
 // "TG01-1 1.png" -> "TG01-1.webp"；"photo name.png" -> "photo-name.webp"
 function toWebpName(file) {
@@ -28,8 +29,7 @@ function toWebpName(file) {
 async function convert(file) {
   const out = path.join(TARGET, toWebpName(file))
   try {
-    // 无损转换（lossless），不做有损压缩，保证 100% 画质
-    await sharp(file).webp({ lossless: true }).toFile(out)
+    await sharp(file, { animated: true }).webp(WEBP_OPTIONS).toFile(out)
     console.log(`✔ ${path.basename(file)} → ${path.basename(out)}`)
   } catch (err) {
     console.error(`✘ ${path.basename(file)}: ${err.message}`)
@@ -50,7 +50,7 @@ async function convertAll() {
 if (WATCH) {
   fs.mkdirSync(SOURCE, { recursive: true })
   fs.mkdirSync(TARGET, { recursive: true })
-  console.log(`监听 ${SOURCE} → ${TARGET}（png/jpg 自动转 webp，lossless 无损）`)
+  console.log(`监听 ${SOURCE} → ${TARGET}（非 WebP 图片自动转无损 WebP，质量 100）`)
   let timer = null
   fs.watch(SOURCE, { persistent: true }, () => {
     clearTimeout(timer)
