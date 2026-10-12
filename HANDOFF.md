@@ -1,8 +1,15 @@
 # 作品集进度交接
 
-更新日期：2026-10-12（E: 盘；本次构建使用内置 Node v24.19.0）
+更新日期：2026-10-12（J: 盘；本次构建使用 Node v24.15.0 / npm 11.12.1）
 
-## 收工交接（2026-10-12）
+## 最新收工交接（2026-10-12，J: 盘）
+- 已快进同步另一台电脑的提交 `ddbfa9b`，重新读取交接文档；Playground 胶囊分类保持当前展示实现。
+- 主页面 V3 详情视频更新为 `public/projects/v3/viede/V3 video_x264.mp4`（32,243,442 字节）；`src/data/projects.js` 引用 `/projects/v3/viede/V3%20video_x264.mp4`。新视频与代码一并提交，旧视频保留为历史素材；封面不变。
+- 验证：新视频地址 HTTP HEAD 返回 200，Content-Type 为 `video/mp4`，Content-Length 与本地文件一致；`npm run build` 成功（21.78s），`git diff --check` 通过。仍有 chunk 超过 500 kB 的体积警告。
+- 本次未实际播放验收新视频，也未进行移动端或全站交互复验；下一步可在 V3 详情中验收播放和内容，分类筛选等需求仍按下方待办。
+- 两份历史本地 PNG 源图继续保留本机、不提交；开发服务需在另一台电脑重新启动。
+
+## 上次收工交接（2026-10-12，E: 盘）
 - 本次提交范围：Playground 胶囊分类组件、最终文字和间距调整、胶囊运行素材、此前文件夹 WebP 备用素材、无损图片规则及转换脚本、交接文档。
 - 最终分类文字为 Regular 400，字号按 Figma 40px 等比缩放；分类行到照片墙间距为 90px（比上版增加 50px），分类行顶部对齐左侧菜单底部。
 - 2026-10-12 内置 Node v24.19.0 执行 `node node_modules/vite/bin/vite.js build` 成功（2.01s）；仍有 chunk 超过 500 kB 的体积警告。`git diff --check` 通过，转换脚本通过 `node --check` 语法检查。
@@ -88,7 +95,7 @@
 7. 分支合并到 `main` 尚未执行，需单独安排。
 
 ## 同步与换电脑
-- 最新同步范围见顶部“收工交接（2026-10-12）”；此前工牌贴图、F1 视频及口袋交互已包含在远程历史提交中。
+- 最新同步范围见顶部“最新收工交接（2026-10-12，J: 盘）”；此前 Playground 分类、工牌贴图、F1 视频及口袋交互已包含在远程历史提交中。
 - 换电脑先检查工作区，干净时 `git fetch origin` → `git checkout feature/project-showcase` → `git pull --ff-only`，然后重新读取本文件。
 - 工作区有改动时保留内容；不要 `reset --hard` 或强制推送。
 - GitHub 仓库：https://github.com/sanshengxuezhang/personal-portfolio-website 。

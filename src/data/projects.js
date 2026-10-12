@@ -130,7 +130,7 @@ export const PROJECTS = [
     description:
       '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
     image: '/projects/v3.webp',
-    video: '/projects/v3/viede/V3%20video.mp4',
+    video: '/projects/v3/viede/V3%20video_x264.mp4',
     videoCover: '/projects/v3/viede/V3%20video%20cover.webp',
     detailImages: [
       '/projects/v3/detail/01.webp',
