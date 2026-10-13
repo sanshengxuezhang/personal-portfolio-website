@@ -1,0 +1,41 @@
+.root { position: absolute; inset: 0; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 1; }
+.wall { position: absolute; left: calc(32.6% - 190px); right: 20px; top: var(--wall-top, 280px); padding-bottom: 40px; }
+@media (max-width: 520px) { .wall { left: 20px; } }
+.lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.lightboxMedia {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightboxClose:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

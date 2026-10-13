@@ -1,0 +1,52 @@
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { attachRobotLogo } from './robotLogo'
+import styles from './SplineScene.module.css'
+
+const Spline = lazy(() => import('@splinetool/react-spline'))
+
+class SceneBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed
+      ? <div className={styles.status} role="status">机器人暂时无法加载</div>
+      : this.props.children
+  }
+}
+
+export default function SplineScene({ scene, className, zoom = 1 }) {
+  const appRef = useRef(null)
+  const [app, setApp] = useState(null)
+  useEffect(() => { appRef.current?.setZoom(zoom) }, [zoom])
+  useEffect(() => {
+    if (!app) return
+    let active = true
+    let dispose
+    attachRobotLogo(app).then((cleanup) => {
+      if (active) dispose = cleanup
+      else cleanup()
+    }).catch((error) => {
+      if (active && !app.disposed) console.error('Robot logo failed', error)
+    })
+    return () => { active = false; dispose?.() }
+  }, [app])
+
+  return (
+    <div className={`${styles.scene} ${className || ''}`}>
+      <SceneBoundary>
+        <Suspense fallback={<div className={styles.status} role="status">正在加载机器人…</div>}>
+          <Spline
+            scene={scene}
+            onLoad={(app) => {
+              appRef.current = app
+              app.setZoom(zoom)
+              app.setGlobalEvents(true)
+              if (app.controls?.orbitControls) app.controls.orbitControls.enableZoom = false
+              if (!app.disposed) setApp(app)
+            }}
+          />
+        </Suspense>
+      </SceneBoundary>
+    </div>
+  )
+}

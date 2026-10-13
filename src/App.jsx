@@ -42,7 +42,7 @@ function App() {
     const audio = new Audio('/bgm.mp3')
     audioRef.current = audio
     audio.loop = true
-    audio.volume = 0.6
+    audio.volume = 0 // 开发期间暂时静音；项目结束恢复为 0.6。
     audio.muted = true // 静音状态下先自动播放，绕过浏览器自动播放限制
 
     audio.play().catch(() => {})

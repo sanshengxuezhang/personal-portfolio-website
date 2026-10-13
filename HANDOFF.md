@@ -1,8 +1,44 @@
 # 作品集进度交接
 
-更新日期：2026-10-12（J: 盘；本次构建使用 Node v24.15.0 / npm 11.12.1）
+更新日期：2026-10-13（J: 盘；Node v24.15.0 / npm 11.12.1）
 
-## 最新收工交接（2026-10-12，J: 盘）
+## 最新收工交接（2026-10-13，J: 盘）
+### Playground 入口画廊与分类页
+- 去掉入口页面的胶囊分类和照片墙，改为 React Bits JS-CSS `AccordionGallery`。源码来源：`https://reactbits.dev/r/AccordionGallery-JS-CSS.json`；使用项目现有 GSAP，回调 ref 已适配 React 19。
+- 最终五张卡片从左到右：渲染/拍摄、品牌/包装、TVC/短视频、AI视频、插画/摄影。引用 `public/Playground/` 下同名无斜杠的 WebP（例如 `渲染拍摄.webp`）。
+- 图片按 `{ lossless: true, quality: 100, alphaQuality: 100 }` 转换，保留原尺寸及透明通道；PNG 备份已复制到忽略的 `source-images/Playground/`，原 `public/Playground/*.png` 本机也保留、不提交。运行只依赖同步的 WebP。
+- 画廊默认展开第一张（`defaultIndex=0`），悬浮切换，展开比例 `0.52`；卡片高度 `540px`，底边距屏幕 `80px`。为保持视觉间距，外框倾斜 `tilt=0`，四处间距固定 `10px`，图片内部视差仍保留。
+- 所有分类文字始终可见、水平垂直居中；字体随卡片宽度变化。最新整体放大 30% 后为 `clamp(15.6px, 13cqw, 62.4px)`。本机实测窄卡片约 `26.97px`、展开卡片 `62.4px`。
+- 单击每张卡片进入对应分类页（现有 SPA 内部状态切换，没有新增 URL 路由）。共用 `SectionTopBar` 和 `NavMenu`，保留左上角卡片、返回、音乐开关、邮箱、菜单与全局 CONTACT 工牌。
+- 分类页返回键回入口画廊；入口返回键回作品主界面。点击 PLAYGROUND 菜单回入口；CONTACT 切换工牌，不清空当前分类。
+- 「渲染/拍摄」接入独立 `PhotoWall`，恢复原 10 张图片的五列 Masonry、滚动、全屏原图、滚轮缩放及放大后拖拽；TG01-1/TG01-5 缩略图与 `full` 原图分开。图片墙左边界沿用原位置，顶部位于菜单底部下方 90px。
+- 其余四个分类页已建立公共框架和分类标题，尚未接入作品内容。
+- 历史 `CategoryCapsule`、文件夹素材及图片墙运行素材保留。最初使用的五张 Picsum 无损 WebP 也保留在 `public/accordion-gallery/`，当前页面已改用用户素材。
+
+### 鼠标交互机器人及胸口 logo
+- 新增懒加载 `SplineScene`、`@splinetool/react-spline` / `@splinetool/runtime`，依赖和锁文件一并同步；换电脑先 `npm ci`。
+- 使用用户提供的场景 `https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode`。场景来自外部网络，不是仓库内模型文件；首次加载需要网络。加载失败显示局部状态提示，画廊仍可使用。
+- 仅在 Playground 入口显示机器人，分类页不显示。当前 `zoom=1.65`；机器人层上移 50px，并延伸容器底边 50px，消除腿部与屏幕底部的空隙。场景底边实测与视口底边一致。
+- `setGlobalEvents(true)` 支持光标经过前方卡片时仍驱动机器人；关闭场景 OrbitControls 的滚轮缩放，避免页面滚轮意外改变机器人大小。
+- 白色三生 logo 是胸部 `Body` 网格上的真实贴花，使用 Three.js `DecalGeometry` 投射，再挂到身体节点，随机器人转动；没有固定 DOM 图覆盖胸口。
+- 贴图为 `public/robot/sansheng-logo.webp`，从原 `public/三生logo.svg` 无损生成。最新参数：透明度 `0.8`，原贴花宽高整体缩小 30%，宽度为胸部包围盒宽的 `0.38 * 0.7`；纵向定位为胸部顶部向下 `23%`。
+- WebGPU 下通过 Spline 自带 three 创建节点材质和 `CustomMesh`，避免跨 three 版本的矩阵错误；WebGL 分支保留普通 Mesh 贴花。
+- 贴花需要访问 `app._scene` 取得原胸部网格，相关访问集中在 `robotLogo.js`。当前锁定安装版本为 runtime `2.0.76`（package 清单为兼容范围）；升级 Spline 时必须复验此内部接口与贴图。当前浏览器验证的是 WebGPU，WebGL 分支尚未实测。
+- 开发热更新曾留下旧实例并出现渲染错误；已修复网格兼容并重载验证，调试日志已清理。不要把调试阶段错误描述为当前仍存在的已知故障。
+
+### 暂时静音
+- 按用户要求 `src/App.jsx` 背景音乐音量暂设为 `0`；**项目结束时恢复原值 `0.6`**。音乐开关与翻页音效逻辑保留。
+
+### 本次验证与待办
+- 2026-10-13 收工 `npm run build` 成功（21.29s），`git diff --check` 通过；仍有大型 chunk 的体积提示。
+- 浏览器已验证五张图加载、名称居中、字体随宽度变化、默认第一张、10px 卡片间距、540px 高度、底边 80px；机器人与胸口 logo 实际显示、跟随交互及场景底边位置已检查。
+- 浏览器已验证五个分类入口和返回、各页公共导航；渲染/拍摄图片墙恢复 10 张素材，预览加载 TG01-1 原图而非缩略图，关闭和返回正常。本次未重新实测图片墙的滚轮缩放和拖拽（保留旧实现）。
+- 五张 PNG→WebP 分辨率、alpha 和可见 RGB 像素比对一致。严格逐字节 RGBA 比对中，AI视频有 914 个完全透明像素的不可见 RGB 值不同；这些像素 alpha 均为 0，所有可见像素一致，其余四张完整 RGBA 一致。
+- 未测试：移动端及其它尺寸完整验收、离线/慢网加载、WebGL 贴花分支。当前其它四个分类仅标题；下一步由用户提供内容继续接入。
+- 优先继续：四个分类作品内容、画廊与机器人在其它屏幕的适配、分类图片的展示裁切验收。最终交付时恢复背景音乐 0.6；历史移动端入口和视频接入待办仍见下方。
+- 本次提交代码、依赖、所有新增运行 WebP 和交接文档；七份本机 PNG 源图（两个历史源图加五张新分类源图）不提交。网站运行不依赖这些 PNG，开发服务需换电脑后重新启动。
+
+## 上次收工交接（2026-10-12，J: 盘）
 - 已快进同步另一台电脑的提交 `ddbfa9b`，重新读取交接文档；Playground 胶囊分类保持当前展示实现。
 - 主页面 V3 详情视频更新为 `public/projects/v3/viede/V3 video_x264.mp4`（32,243,442 字节）；`src/data/projects.js` 引用 `/projects/v3/viede/V3%20video_x264.mp4`。新视频与代码一并提交，旧视频保留为历史素材；封面不变。
 - 验证：新视频地址 HTTP HEAD 返回 200，Content-Type 为 `video/mp4`，Content-Length 与本地文件一致；`npm run build` 成功（21.78s），`git diff --check` 通过。仍有 chunk 超过 500 kB 的体积警告。
@@ -27,7 +63,7 @@
 - 本地图片规则/脚本合并了两台电脑的改动，保留 `lossless: true, quality: 100, alphaQuality: 100`、动画读取和更多非 WebP 格式支持；同步前的备份仍在名为 `codex-sync-2026-10-11-preserve-local` 的 Git stash 中。
 
 ## 当前目标与状态
-- 作品展示 WebGL 3D 轮播、项目详情、About 和 Playground 图片墙已接入。
+- 作品展示 WebGL 3D 轮播、项目详情、About、Playground 分类画廊与渲染/拍摄图片墙已接入；最新 Playground 状态见顶部 2026-10-13 交接。
 - 本阶段完成工牌「三生 logo 内全息镭射」效果；当前最终设置为编织背景、logo 内细颗粒光谱随鼠标变化，整面渐变高光关闭。
 - 用户在 2026-10-09 已确认之前的 3D 工牌结构和页面视觉验收。此后新全息效果按最新指令调整；最新整体效果未另行获得完整验收确认。
 - 当前工作分支：`feature/project-showcase`，尚未合并到 `main`。
@@ -95,7 +131,7 @@
 7. 分支合并到 `main` 尚未执行，需单独安排。
 
 ## 同步与换电脑
-- 最新同步范围见顶部“最新收工交接（2026-10-12，J: 盘）”；此前 Playground 分类、工牌贴图、F1 视频及口袋交互已包含在远程历史提交中。
+- 最新同步范围见顶部“最新收工交接（2026-10-13，J: 盘）”；此前 V3 视频、Playground 旧分类、工牌贴图、F1 视频及口袋交互已包含在远程历史提交中。
 - 换电脑先检查工作区，干净时 `git fetch origin` → `git checkout feature/project-showcase` → `git pull --ff-only`，然后重新读取本文件。
 - 工作区有改动时保留内容；不要 `reset --hard` 或强制推送。
 - GitHub 仓库：https://github.com/sanshengxuezhang/personal-portfolio-website 。
