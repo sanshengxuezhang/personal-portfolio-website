@@ -33,7 +33,7 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
       <h1 className={styles.casesTitle}>Cases</h1>
 
       {/* 左侧日期行：Launch 标签（卡片左边缘）+ 日期（左边缘与菜单导航对齐） */}
-      <span className={styles.dateLaunch}>Launch</span>
+      <span className={styles.dateLaunch}>WORK</span>
       <span className={styles.date}>2025-10-5</span>
 
       {/* 左下大序号 */}

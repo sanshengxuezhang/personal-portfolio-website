@@ -31,7 +31,7 @@ export default function PlaygroundPage({ onBack, onHome, onNavigate, audioOn, on
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
-        leftLabel={category ? '' : 'Playground'}
+        leftLabel={category ? '' : 'PLAYGROUND'}
       />
       <NavMenu className={styles.nav} onNavigate={handleNavigate} onWork={onBack} />
       {category === '工作图片' ? <PhotoWall /> : category ? (

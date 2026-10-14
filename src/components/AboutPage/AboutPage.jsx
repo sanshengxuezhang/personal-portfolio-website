@@ -95,7 +95,7 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
-        leftLabel="Information"
+        leftLabel="ABOUT"
       />
       <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
 

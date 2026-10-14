@@ -6,7 +6,7 @@ import styles from './SectionTopBar.module.css'
 // 子页面（左侧菜单板块：ABOUT / PLAYGROUND / CONTACT）公共覆盖层：
 // 顶部栏（左上角卡片 + 返回键 + 音乐开关 + 邮箱）+ 左侧标签（Launch / Scroll），
 // 位置与作品主界面保持一致。
-export default function SectionTopBar({ onBack, onHome, audioOn, onToggleAudio, leftLabel = 'Launch' }) {
+export default function SectionTopBar({ onBack, onHome, audioOn, onToggleAudio, leftLabel = 'WORK' }) {
   return (
     <header className={styles.header}>
       {/* 左上角卡片：滚轮驱动两卡 3D 循环换位；悬浮切蓝色、单击返回 hero */}

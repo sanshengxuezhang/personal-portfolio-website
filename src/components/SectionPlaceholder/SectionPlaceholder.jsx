@@ -5,7 +5,7 @@ import styles from './SectionPlaceholder.module.css'
 export default function SectionPlaceholder({ section, onBack, onHome, audioOn, onToggleAudio }) {
   return (
     <div className={styles.wrap}>
-      <SectionTopBar onBack={onBack} onHome={onHome} audioOn={audioOn} onToggleAudio={onToggleAudio} />
+      <SectionTopBar onBack={onBack} onHome={onHome} audioOn={audioOn} onToggleAudio={onToggleAudio} leftLabel={section} />
       <div className={styles.note}>{`新界面「${section}」——待开发`}</div>
     </div>
   )
