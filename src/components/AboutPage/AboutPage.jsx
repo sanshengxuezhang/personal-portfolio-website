@@ -155,6 +155,7 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
       {/* 口袋：位于「能力与定位」与「工作经历」之间，与「能力与定位」卡片垂直居中 */}
       <div className={styles.pocketSlot}>
         <PocketFloat
+          keepOpen={!!activeCard}
           closedSrc="/爱好插图/口袋-1.webp"
           openSrc="/爱好插图/口袋-2.webp"
           items={HOBBY_ICONS}

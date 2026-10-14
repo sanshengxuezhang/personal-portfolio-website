@@ -30,7 +30,7 @@ export async function attachRobotLogo(app) {
       runtimeTexture.colorSpace = three.SRGBColorSpace
       runtimeTexture.needsUpdate = true
       return new three.MeshBasicNodeMaterial({
-        map: runtimeTexture, transparent: true, opacity: 0.8, depthWrite: false,
+        map: runtimeTexture, transparent: true, opacity: 0.4, depthWrite: false,
         polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false,
       })
     })
@@ -49,7 +49,7 @@ export async function attachRobotLogo(app) {
     remove = () => { if (!app.disposed) app.removeObject(decal) }
   } else {
     material = new MeshBasicMaterial({
-      map: texture, transparent: true, opacity: 0.8, depthWrite: false,
+      map: texture, transparent: true, opacity: 0.4, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false,
     })
     const decal = new Mesh(geometry, material)

@@ -14,6 +14,7 @@ export default function SlideUpCard({ open, onClose, image, alt = '', closeLabel
   }, [open])
 
   return (
+    <div style={{ display: 'contents', pointerEvents: open ? 'auto' : 'none' }}>
     <AnimatePresence>
       {open && (
         <motion.div
@@ -42,5 +43,6 @@ export default function SlideUpCard({ open, onClose, image, alt = '', closeLabel
         </motion.div>
       )}
     </AnimatePresence>
+    </div>
   )
 }

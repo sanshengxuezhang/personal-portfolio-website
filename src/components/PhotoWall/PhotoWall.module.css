@@ -1,7 +1,46 @@
 .root { position: absolute; inset: 0; }
 .scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 1; }
 .wall { position: absolute; left: calc(32.6% - 190px); right: 20px; top: var(--wall-top, 280px); padding-bottom: 40px; }
-@media (max-width: 520px) { .wall { left: 20px; } }
+.intro {
+  position: absolute;
+  left: var(--intro-left-edge, 140px);
+  top: var(--intro-center-y, 50%);
+  transform: translateY(-50%);
+  width: min(420px, 16cqw);
+  z-index: 2;
+  color: #fff;
+  pointer-events: auto;
+}
+.intro h1 {
+  margin: 0 0 24px;
+  font-size: clamp(18px, 0.86cqw, 26px);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.intro p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: clamp(13px, 0.64cqw, 18px);
+  line-height: 1.4;
+}
+.intro .skills {
+  margin: 0 0 24px;
+  font-size: clamp(13px, 0.64cqw, 18px);
+  color: rgba(255, 255, 255, 0.3);
+}
+@media (min-width: 521px) and (max-width: 1440px) {
+  .intro { width: 220px; }
+  .intro h1 { white-space: normal; }
+  .wall { left: calc(13.7% - 40px + 260px); }
+}
+@media (max-width: 520px) {
+  .root { overflow-y: auto; }
+  .intro { position: relative; left: auto; top: auto; transform: none; width: auto; margin: 280px 20px 40px; }
+  .intro h1 { white-space: normal; }
+  .scroll { position: relative; inset: auto; overflow: visible; margin: 0 20px; }
+  .wall { position: relative; left: auto; right: auto; top: auto; }
+}
 .lightbox {
   position: absolute;
   inset: 0;

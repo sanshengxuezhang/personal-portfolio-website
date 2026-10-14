@@ -31,6 +31,7 @@ const PROFILE_PATTERN = '/profile-card-logo-pattern.svg'
  */
 export default function LanyardBadge({ className = '', visible = false }) {
   const [isMobile, setIsMobile] = useState(false)
+  const surfaceRef = useRef(null)
 
   useEffect(() => {
     const updateViewport = () => setIsMobile(window.innerWidth < 768)
@@ -40,7 +41,7 @@ export default function LanyardBadge({ className = '', visible = false }) {
   }, [])
 
   return (
-    <div className={className} aria-label="Interactive portfolio badge">
+    <div ref={surfaceRef} style={{ opacity: 0 }} className={className} aria-label="Interactive portfolio badge">
       <Canvas
         camera={{ position: [0, 0, 20], fov: 20 }}
         dpr={[1, isMobile ? 1.35 : 2]}
@@ -52,7 +53,7 @@ export default function LanyardBadge({ className = '', visible = false }) {
         <ambientLight intensity={Math.PI} />
         <Suspense fallback={null}>
           <Physics gravity={[0, -40, 0]} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-            <BadgeRig isMobile={isMobile} visible={visible} />
+            <BadgeRig isMobile={isMobile} visible={visible} surfaceRef={surfaceRef} />
           </Physics>
           <Environment blur={0.75}>
             <Lightformer
@@ -94,7 +95,7 @@ export default function LanyardBadge({ className = '', visible = false }) {
  * Internal rig: manages the phase state machine for
  * drop / retract / idle / hidden, flip animation, and rendering.
  */
-function BadgeRig({ isMobile, visible }) {
+function BadgeRig({ isMobile, visible, surfaceRef }) {
   const band = useRef(null)
   const fixed = useRef(null)
   const j1 = useRef(null)
@@ -208,6 +209,11 @@ function BadgeRig({ isMobile, visible }) {
   useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]])
 
   useFrame((state, delta) => {
+    // 整层初始透明；隐藏阶段同时遮住 Canvas 和 Html，避免首帧或重绘闪现。
+    const opacity = phase.current === 'hidden' ? '0' : '1'
+    if (surfaceRef.current && surfaceRef.current.style.opacity !== opacity) {
+      surfaceRef.current.style.opacity = opacity
+    }
     // DOM 光效跟随同一个刚体；翻到背面或收起时隐藏，避免穿透背面。
     if (profileRef.current && cardGroupRef.current) {
       cardGroupRef.current.updateWorldMatrix(true, false)
@@ -220,6 +226,13 @@ function BadgeRig({ isMobile, visible }) {
         projectionPoint.set(x, y, 0.006).applyMatrix4(cardGroupRef.current.matrixWorld).project(state.camera)
         return [(projectionPoint.x + 1) * state.size.width / 2, (1 - projectionPoint.y) * state.size.height / 2]
       })
+      // 绳约束会把靠近固定端的刚体拉回，不能用“所有刚体到达 hideY”判定收回完成。
+      // 卡面完全退出视口即结束动画，并真正隐藏整层，防止后续负载变化时闪现。
+      if (phase.current === 'retracting' && points.every(([, y]) => y < 0)) {
+        phase.current = 'hidden'
+        if (surfaceRef.current) surfaceRef.current.style.opacity = '0'
+        profileRef.current.style.visibility = 'hidden'
+      }
       const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = points
       const dx1=x1-x2, dx2=x3-x2, dx3=x0-x1+x2-x3
       const dy1=y1-y2, dy2=y3-y2, dy3=y0-y1+y2-y3

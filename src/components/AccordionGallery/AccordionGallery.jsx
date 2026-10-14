@@ -215,6 +215,9 @@ const AccordionGallery = ({
                 <span className="ag-panel__text">
                   {item.label}
                 </span>
+                {item.description && isActive && (
+                  <span className="ag-panel__description">{item.description}</span>
+                )}
               </span>
             )}
           </Tag>

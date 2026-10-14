@@ -2,20 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Masonry from '../Masonry/Masonry'
 import styles from './PhotoWall.module.css'
 
-// 图片墙条目：真实图片（已转 webp，原始文件在 source-images/ 不提交）。
-// ratio = 图片高/宽 比例，列高按「列宽 × ratio」等比例计算，不裁切、不变形。
-const WALL_ITEMS = [
-  { id: '1', img: '/泛歌精选图片/TG01-1.thumb.webp', full: '/泛歌精选图片/TG01-1.webp', ratio: 1.27 },
-  { id: '2', img: '/泛歌精选图片/TG01-2.webp', ratio: 1.4 },
-  { id: '3', img: '/泛歌精选图片/TG01-5.thumb.webp', full: '/泛歌精选图片/TG01-5.webp', ratio: 1.65 },
-  { id: '4', img: '/泛歌精选图片/TG01-6.webp', ratio: 1.8 },
-  { id: '5', img: '/泛歌精选图片/TG01-8.webp', ratio: 1.79 },
-  { id: '6', img: '/泛歌精选图片/TG01-9.webp', ratio: 0.75 },
-  { id: '7', img: '/泛歌精选图片/TG01-10.webp', ratio: 1.53 },
-  { id: '8', img: '/泛歌精选图片/Girl_with_Bluetooth_headset_2K_202607140913.webp', ratio: 1.58 },
-  { id: '9', img: '/泛歌精选图片/9f2c7605-47ad-4470-a3a3-91468f255820.webp', ratio: 1.45 },
-  { id: '10', img: '/泛歌精选图片/cce03c99-6daf-48c2-8ad0-0254c8685a04.webp', ratio: 1.49 },
-]
+import WALL_ITEMS from './images.json'
 
 
 export default function PhotoWall() {
@@ -33,14 +20,27 @@ export default function PhotoWall() {
     const page = pageRef.current
     const wall = wallRef.current
     const menu = page?.parentElement.querySelector('nav')
+    const identityCards = [...(page?.parentElement.querySelectorAll('header img[src^="/卡片/"]') || [])]
+    const header = page?.parentElement.querySelector('header')
+    const scrollLabel = header?.querySelector(':scope > span:last-child')
     if (!page || !wall || !menu) return
     const align = () => {
-      const top = menu.getBoundingClientRect().bottom - page.getBoundingClientRect().top + 90
+      const menuBounds = menu.getBoundingClientRect()
+      const pageBounds = page.getBoundingClientRect()
+      const top = menuBounds.bottom - pageBounds.top + 90
       wall.style.setProperty('--wall-top', `${top}px`)
+      page.style.setProperty('--intro-right-edge', `${menuBounds.right - pageBounds.left}px`)
+      if (identityCards.length) page.style.setProperty('--intro-left-edge', `${Math.max(...identityCards.map((card) => card.getBoundingClientRect().right)) - pageBounds.left}px`)
+      if (identityCards.length && scrollLabel) {
+        const cardBottom = Math.max(...identityCards.map((card) => card.getBoundingClientRect().bottom))
+        page.style.setProperty('--intro-center-y', `${(cardBottom + scrollLabel.getBoundingClientRect().top) / 2 - pageBounds.top}px`)
+      }
     }
     align()
     const observer = new ResizeObserver(align)
     ;[page, menu].forEach((element) => observer.observe(element))
+    identityCards.forEach((card) => observer.observe(card))
+    if (scrollLabel) observer.observe(scrollLabel)
     return () => observer.disconnect()
   }, [])
 
@@ -99,6 +99,11 @@ export default function PhotoWall() {
 
   return (
     <div ref={pageRef} className={styles.root}>
+      <aside className={styles.intro} aria-label="工作图片简介">
+        <h1>让产品质感可见，让品牌价值被理解。</h1>
+        <p className={styles.skills}>C4D / Octane · 摄影 / 精修 · AIGC</p>
+        <p>基于十年的设计经验，我从产品特点与品牌定位出发，通过光影、材质、构图和场景，把产品卖点转化为直观、有吸引力的视觉表达。这里收录了我的 C4D + Octane 渲染、摄影精修与 AI 创作，涵盖产品质感、结构细节及使用场景的呈现，为新品发布、电商展示与品牌传播提供视觉支持。</p>
+      </aside>
       <div className={styles.scroll}>
         {/* 沿用原图片墙的左边界。 */}
         <div ref={wallRef} className={styles.wall}>
@@ -107,7 +112,7 @@ export default function PhotoWall() {
             columns={5}
             ease="power3.out"
             duration={0.6}
-            stagger={0.05}
+            stagger={0.02}
             animateFrom="bottom"
             zoomOnHover
             zoomScale={1.2}

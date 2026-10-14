@@ -16,6 +16,7 @@ class SceneBoundary extends Component {
 
 export default function SplineScene({ scene, className, zoom = 1 }) {
   const appRef = useRef(null)
+  const startedAt = useRef(performance.now())
   const [app, setApp] = useState(null)
   useEffect(() => { appRef.current?.setZoom(zoom) }, [zoom])
   useEffect(() => {
@@ -38,6 +39,7 @@ export default function SplineScene({ scene, className, zoom = 1 }) {
           <Spline
             scene={scene}
             onLoad={(app) => {
+              app.canvas.dataset.sceneLoadMs = String(Math.round(performance.now() - startedAt.current))
               appRef.current = app
               app.setZoom(zoom)
               app.setGlobalEvents(true)

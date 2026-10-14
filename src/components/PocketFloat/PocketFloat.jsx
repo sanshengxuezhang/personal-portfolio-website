@@ -29,19 +29,20 @@ export default function PocketFloat({
   bounce = 0.3,
   drift = 0.5,
   onSelect,
+  keepOpen = false,
 }) {
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
 
   // 展开状态：单击口袋以外的区域也收回图标（与单击口袋自身等效）
   useEffect(() => {
-    if (!open) return
+    if (!open || keepOpen) return
     const handlePointerDown = (e) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
     }
     document.addEventListener('pointerdown', handlePointerDown)
     return () => document.removeEventListener('pointerdown', handlePointerDown)
-  }, [open])
+  }, [open, keepOpen])
 
   const n = Math.max(1, items.length)
 
