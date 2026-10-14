@@ -12,6 +12,7 @@ export default function PhotoWall() {
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const mediaRef = useRef(null)
   const dragRef = useRef(null)
+  const previousViewRef = useRef(null)
   const pageRef = useRef(null)
   const wallRef = useRef(null)
 
@@ -45,7 +46,13 @@ export default function PhotoWall() {
   }, [])
 
   // 打开新图时重置缩放与平移
-  useEffect(() => { setZoom(1); setMaxZoom(1); setPan({ x: 0, y: 0 }) }, [activeItem])
+  useEffect(() => {
+    setZoom(1)
+    setMaxZoom(1)
+    setPan({ x: 0, y: 0 })
+    previousViewRef.current = null
+    dragRef.current = null
+  }, [activeItem])
 
   // Esc 关闭全屏预览
   useEffect(() => {
@@ -68,6 +75,24 @@ export default function PhotoWall() {
   const handleWheel = (e) => {
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12
     setZoom((z) => Math.min(Math.max(z * factor, 1), maxZoom))
+  }
+
+  // 双击在原始像素尺寸和双击前的视图之间切换。
+  const handleDoubleClick = (e) => {
+    e.stopPropagation()
+    const img = mediaRef.current
+    if (!img?.naturalWidth || !img.offsetWidth) return
+    dragRef.current = null
+    const previousView = previousViewRef.current
+    if (previousView) {
+      setZoom(previousView.zoom)
+      setPan(previousView.pan)
+      previousViewRef.current = null
+    } else {
+      previousViewRef.current = { zoom, pan: { ...pan } }
+      setZoom(Math.max(1, img.naturalWidth / img.offsetWidth))
+      setPan({ x: 0, y: 0 })
+    }
   }
 
   // 缩回原大小时清掉平移
@@ -159,6 +184,7 @@ export default function PhotoWall() {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onClick={(e) => e.stopPropagation()}
+              onDoubleClick={handleDoubleClick}
             />
           )}
         </div>
