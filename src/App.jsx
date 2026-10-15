@@ -21,6 +21,16 @@ function App() {
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
   const [badgeVisible, setBadgeVisible] = useState(false) // 3D 工牌是否下落（单击 CONTACT 切换）
+  const [robotWarm, setRobotWarm] = useState(false)
+  const playgroundActive = phase === 'section' && menuSection === 'PLAYGROUND'
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setRobotWarm(true), { timeout: 2500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(() => setRobotWarm(true), 1500)
+    return () => window.clearTimeout(id)
+  }, [])
   const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
   audioOnRef.current = audioOn
 
@@ -186,10 +196,16 @@ function App() {
         (menuSection === 'ABOUT' ? (
           <AboutPage onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ) : menuSection === 'PLAYGROUND' ? (
-          <PlaygroundPage onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          null
         ) : (
           <SectionPlaceholder section={menuSection} onBack={closeSection} onHome={goHome} audioOn={audioOn} onToggleAudio={toggleAudio} />
         ))}
+
+      {(robotWarm || playgroundActive) && (
+        <div inert={!playgroundActive} aria-hidden={!playgroundActive} style={{ position: 'absolute', inset: 0, visibility: playgroundActive ? 'visible' : 'hidden' }}>
+          <PlaygroundPage active={playgroundActive} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+        </div>
+      )}
 
       {/* 3D 工牌：展示在除 hero 外的所有页面（intro 阶段不渲染），单击 CONTACT 切换下落 */}
       {phase !== 'intro' && (

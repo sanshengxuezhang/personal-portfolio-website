@@ -214,9 +214,9 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
         </div>
         {/* 左侧底部声明 */}
         <p className={styles.disclaimer}>
-          此处作品仅用展示交流分享，
+          此处作品仅用于展示交流分享，
           <br />
-          所有视觉呈现以线上版本为准！
+          所有视觉呈现一线上版本为准！
         </p>
         {/* 左侧滚动标签：底部对齐声明板块、右边缘对齐卡片右边 */}
         <span className={styles.scrollLabel}>Scroll</span>

@@ -209,9 +209,9 @@
   position: absolute;
   left: calc(13.7% - 40px); /* 与左侧菜单栏/分工模块左对齐 */
   bottom: calc(21% - 5.58cqw - 30px); /* 与 Scroll 底部对齐（同主页位置） */
-  font-size: 0.49cqw; /* 原 0.7cqw 缩小 30% */
+  font-size: 0.3185cqw; /* 当前字号缩小 35% */
   color: rgba(255, 255, 255, 0.35);
-  line-height: 1.7;
+  line-height: 1.3;
   pointer-events: none;
   user-select: none;
 }
@@ -226,7 +226,7 @@
 /* 视频封面（详情页顶部，横屏，点击展开视频浮层） */
 .videoCoverWrap {
   position: relative;
-  width: min(100%, 960px);
+  width: min(100%, 1080px);
   cursor: pointer;
   overflow: hidden;
   margin-bottom: 30px; /* 与下方详情图之间的间距 */
@@ -326,7 +326,7 @@
 
 .image {
   display: block;
-  width: min(100%, 960px);
+  width: min(100%, 1080px);
   height: auto;
   margin-bottom: 0;
   cursor: zoom-in; /* 鼠标悬浮显示放大镜（带 +），单击放大 */

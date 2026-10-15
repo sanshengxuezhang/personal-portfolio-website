@@ -2,8 +2,11 @@
 
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 import './AccordionGallery.css';
+
+gsap.registerPlugin(useGSAP);
 
 const DEFAULT_ITEMS = [
   { image: 'https://picsum.photos/id/1015/900/1200', label: 'Canyon', link: '#' },
@@ -31,6 +34,7 @@ const AccordionGallery = ({
   trigger = 'hover',
   showLabels = true,
   grayscale = true,
+  entranceActive = true,
   onItemClick,
   className = ''
 }) => {
@@ -43,12 +47,28 @@ const AccordionGallery = ({
 
   const vertical = orientation === 'vertical';
   const count = items.length;
-  const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+  const [active, setActive] = useState(-1);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false;
+
+  useGSAP(() => {
+    const gallery = rootRef.current;
+    if (!gallery) return;
+    setActive(-1);
+    const offset = Math.max(0, window.innerWidth - gallery.getBoundingClientRect().left);
+    if (!entranceActive) {
+      gsap.set(gallery, { x: offset });
+      return;
+    }
+    gsap.fromTo(gallery,
+      { x: prefersReduced ? 0 : offset },
+      { x: 0, duration: prefersReduced ? 0 : 1.5, ease: 'power3.out',
+        onComplete: () => setActive(Math.min(Math.max(defaultIndex, 0), count - 1)) }
+    );
+  }, { scope: rootRef, dependencies: [entranceActive, count, defaultIndex, prefersReduced], revertOnUpdate: true });
 
   const applyLayout = useCallback(
     animate => {
@@ -144,10 +164,11 @@ const AccordionGallery = ({
   );
 
   const handleEnter = i => {
-    if (trigger === 'hover') setActive(i);
+    if (active >= 0 && trigger === 'hover') setActive(i);
   };
 
   const handleClick = (i, e) => {
+    if (active < 0) { e.preventDefault(); return; }
     if (onItemClick) {
       e.preventDefault();
       setActive(i);
@@ -161,6 +182,7 @@ const AccordionGallery = ({
   };
 
   const handleKeyDown = (i, e) => {
+    if (active < 0) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((i + 1) % count);
@@ -197,7 +219,7 @@ const AccordionGallery = ({
             href={item.link || undefined}
             onClick={e => handleClick(i, e)}
             onMouseEnter={() => handleEnter(i)}
-            onFocus={() => setActive(i)}
+            onFocus={() => { if (active >= 0) setActive(i); }}
             onKeyDown={e => handleKeyDown(i, e)}
             role="listitem"
             tabIndex={0}

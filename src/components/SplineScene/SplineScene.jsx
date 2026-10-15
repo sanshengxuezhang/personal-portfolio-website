@@ -14,10 +14,17 @@ class SceneBoundary extends Component {
   }
 }
 
-export default function SplineScene({ scene, className, zoom = 1 }) {
+export default function SplineScene({ scene, className, zoom = 1, active = true }) {
   const appRef = useRef(null)
   const startedAt = useRef(performance.now())
   const [app, setApp] = useState(null)
+  useEffect(() => {
+    if (!app || app.disposed) return
+    app.setGlobalEvents(active)
+    if (active) app.play()
+    else app.stop()
+    app.canvas.dataset.sceneActive = String(active)
+  }, [app, active])
   useEffect(() => { appRef.current?.setZoom(zoom) }, [zoom])
   useEffect(() => {
     if (!app) return
@@ -42,7 +49,7 @@ export default function SplineScene({ scene, className, zoom = 1 }) {
               app.canvas.dataset.sceneLoadMs = String(Math.round(performance.now() - startedAt.current))
               appRef.current = app
               app.setZoom(zoom)
-              app.setGlobalEvents(true)
+              app.setGlobalEvents(active)
               if (app.controls?.orbitControls) app.controls.orbitControls.enableZoom = false
               if (!app.disposed) setApp(app)
             }}

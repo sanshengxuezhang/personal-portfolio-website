@@ -69,3 +69,16 @@
   font-size: clamp(24px, 2vw, 48px);
   font-weight: 400;
 }
+
+.categoryEnter {
+  animation: categoryFadeIn 900ms ease-in-out;
+}
+
+@keyframes categoryFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryEnter { animation: none; }
+}

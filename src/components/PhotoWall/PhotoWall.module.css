@@ -39,6 +39,7 @@
   .intro { position: relative; left: auto; top: auto; transform: none; width: auto; margin: 280px 20px 40px; }
   .intro h1 { white-space: normal; }
   .scroll { position: relative; inset: auto; overflow: visible; margin: 0 20px; }
+  .noIntro .scroll { padding-top: 280px; }
   .wall { position: relative; left: auto; right: auto; top: auto; }
 }
 .lightbox {

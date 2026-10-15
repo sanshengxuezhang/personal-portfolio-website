@@ -5,7 +5,7 @@ import styles from './PhotoWall.module.css'
 import WALL_ITEMS from './images.json'
 
 
-export default function PhotoWall() {
+export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntro = true }) {
   const [activeItem, setActiveItem] = useState(null)
   const [zoom, setZoom] = useState(1)
   const [maxZoom, setMaxZoom] = useState(1)
@@ -123,17 +123,17 @@ export default function PhotoWall() {
   const handlePointerUp = () => { dragRef.current = null }
 
   return (
-    <div ref={pageRef} className={styles.root}>
-      <aside className={styles.intro} aria-label="工作图片简介">
+    <div ref={pageRef} className={`${styles.root} ${showIntro ? '' : styles.noIntro} ${className}`}>
+      {showIntro && <aside className={styles.intro} aria-label="工作图片简介">
         <h1>让产品质感可见，让品牌价值被理解。</h1>
         <p className={styles.skills}>C4D / Octane · 摄影 / 精修 · AIGC</p>
         <p>基于十年的设计经验，我从产品特点与品牌定位出发，通过光影、材质、构图和场景，把产品卖点转化为直观、有吸引力的视觉表达。这里收录了我的 C4D + Octane 渲染、摄影精修与 AI 创作，涵盖产品质感、结构细节及使用场景的呈现，为新品发布、电商展示与品牌传播提供视觉支持。</p>
-      </aside>
+      </aside>}
       <div className={styles.scroll}>
         {/* 沿用原图片墙的左边界。 */}
         <div ref={wallRef} className={styles.wall}>
           <Masonry
-            items={WALL_ITEMS}
+            items={items}
             columns={5}
             ease="power3.out"
             duration={0.6}
