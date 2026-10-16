@@ -6,6 +6,7 @@ import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import TopBarControls from '../TopBarControls/TopBarControls'
 import styles from './HeroPage.module.css'
+import useIntroVideo from '../../hooks/useIntroVideo'
 
 gsap.registerPlugin(useGSAP)
 
@@ -13,7 +14,8 @@ const FADE_DURATION = 1          // seconds of video to fade hero content
 const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
-export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
+export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, onEnter }) {
+  const { progress, ready, failed } = useIntroVideo(videoRef)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
   const canvasRef = useRef(null)
@@ -21,8 +23,13 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
   const roleRef = useRef(null)
   const footerRef = useRef(null)
 
+  useEffect(() => {
+    onReady(ready && !failed)
+  }, [ready, failed, onReady])
+
   // GSAP entrance animations — staggered reveal on mount
   useGSAP(() => {
+    if (!ready) return
     gsap.from(roleRef.current, {
       x: -30,
       opacity: 0,
@@ -37,12 +44,12 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
       ease: 'power3.out',
       delay: 0.7,
     })
-  }, { scope: contentRef })
+  }, { scope: contentRef, dependencies: [ready], revertOnUpdate: true })
 
   // Video-driven: content fade + title scale + scroll tracking
   useEffect(() => {
     const video = videoRef?.current
-    if (!video) return
+    if (!video || !ready || failed) return
 
     const contentEl = contentRef.current
     const titleEl = document.querySelector('[data-title]')
@@ -83,7 +90,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
     rafId = requestAnimationFrame(tick)
 
     return () => cancelAnimationFrame(rafId)
-  }, [videoRef, titleScaleDone])
+  }, [videoRef, titleScaleDone, ready, failed])
 
   return (
     <main className={styles.hero}>
@@ -92,7 +99,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
         <div className={styles.overlay} aria-hidden="true" />
 
         {/* Hero content layer: fades out */}
-        <div ref={contentRef} className={styles.content}>
+        <div ref={contentRef} className={styles.content} style={{ visibility: ready ? 'visible' : 'hidden' }}>
           <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
           <TopBarControls
             audioOn={audioOn}
@@ -114,8 +121,19 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio }) {
             pointerEvents: 'none',
           }}
         >
-          <MainTitle />
+          {ready && <MainTitle />}
         </div>
+        {!ready && (
+          <div className={`${styles.loading} ${progress === 100 ? styles.loadingComplete : ''}`}>
+            <div className={styles.loadingProgress} role="progressbar" aria-label="首页视频加载进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress ?? undefined}>
+              <div className={`${styles.loadingTrack} ${progress === null ? styles.indeterminate : ''}`}>
+                <span style={progress === null ? undefined : { transform: `scaleX(${progress / 100})` }} />
+              </div>
+              <span className={styles.loadingLabel}>{progress === null ? '加载中' : `${progress}%`}</span>
+            </div>
+          </div>
+        )}
+        {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
       </div>
     </main>
   )

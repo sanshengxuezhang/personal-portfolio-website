@@ -347,6 +347,7 @@ class CanvAscii {
   }
 
   animate() {
+    cancelAnimationFrame(this.animationFrameId)
     const animateFrame = () => {
       this.animationFrameId = requestAnimationFrame(animateFrame)
       this.render()
@@ -426,6 +427,13 @@ export default function ASCIIText({
     let cancelled = false
     let observer = null
     let ro = null
+    const updateVisibility = () => {
+      const instance = asciiRef.current
+      if (!instance) return
+      if (document.hidden) cancelAnimationFrame(instance.animationFrameId)
+      else instance.animate()
+    }
+    document.addEventListener('visibilitychange', updateVisibility)
 
     const createAndInit = async (container, w, h) => {
       const instance = new CanvAscii(
@@ -458,6 +466,7 @@ export default function ASCIIText({
                 }
                 asciiRef.current = instance
                 asciiRef.current.load()
+                updateVisibility()
               }
             }
           },
@@ -474,6 +483,7 @@ export default function ASCIIText({
       }
       asciiRef.current = instance
       asciiRef.current.load()
+      updateVisibility()
 
       ro = new ResizeObserver((entries) => {
         if (!entries[0] || !asciiRef.current) return
@@ -489,6 +499,7 @@ export default function ASCIIText({
 
     return () => {
       cancelled = true
+      document.removeEventListener('visibilitychange', updateVisibility)
       if (observer) observer.disconnect()
       if (ro) ro.disconnect()
       if (asciiRef.current) {
@@ -505,8 +516,6 @@ export default function ASCIIText({
       style={{ position: 'absolute', width: '100%', height: '100%' }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap');
-
         .ascii-text-container canvas {
           position: absolute;
           left: 0;

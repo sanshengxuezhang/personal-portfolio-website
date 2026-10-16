@@ -26,6 +26,7 @@
 
 /* 入场完成后才启用 hover 过渡，避免与 GSAP 入场的 transform 冲突 */
 .entered .item {
+  will-change: auto;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 

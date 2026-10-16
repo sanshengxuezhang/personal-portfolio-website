@@ -48,6 +48,7 @@ const AccordionGallery = ({
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(-1);
+  const [imageBox, setImageBox] = useState(null);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -142,6 +143,13 @@ const AccordionGallery = ({
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
       mediaSizeRef.current = size;
       el.style.setProperty('--ag-media-size', `${size}px`);
+      // The image spans the expanded media area even inside a narrow panel.
+      // Size for that area and object-fit: cover, so expansion never swaps a blurry crop.
+      const stacked = vertical || window.innerWidth <= 520;
+      const width = Math.ceil(stacked ? rect.width : size);
+      const imageHeight = Math.ceil(stacked ? size : rect.height);
+      setImageBox(previous => previous?.width === width && previous?.height === imageHeight
+        ? previous : { width, height: imageHeight });
       applyLayout(!firstRunRef.current);
     };
 
@@ -228,7 +236,14 @@ const AccordionGallery = ({
           >
             <span className="ag-panel__frame">
               <span className="ag-panel__media" ref={el => { mediaRefs.current[i] = el }}>
-                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                {(!item.srcSet || imageBox) && <img
+                  src={item.image}
+                  srcSet={item.srcSet}
+                  sizes={item.srcSet && imageBox ? `${Math.ceil(Math.max(imageBox.width, imageBox.height / (item.ratio || 1)))}px` : undefined}
+                  alt={item.alt || item.label || ''}
+                  decoding="async"
+                  draggable="false"
+                />}
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

@@ -5,17 +5,12 @@ import AccordionGallery from '../AccordionGallery/AccordionGallery'
 import SplineScene from '../SplineScene/SplineScene'
 import PhotoWall from '../PhotoWall/PhotoWall'
 import categoryImages from '../PhotoWall/categoryImages.json'
+import galleryCovers from './covers.json'
 import styles from './PlaygroundPage.module.css'
 
-const ITEMS = [
-  { image: '/Playground/渲染拍摄/H26 (11).webp', label: '工作图片', description: '渲染/拍摄/AIGC', link: '#' },
-  { image: '/Playground/TVC短视频.webp', label: 'TVC/短视频', link: '#' },
-  { image: '/Playground/AI视频.webp', label: 'AI视频', link: '#' },
-  { image: '/Playground/插画/Frame 141.webp', label: '插画', link: '#' },
-  { image: '/Playground/摄影.webp', label: '摄影', link: '#' },
-]
+const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
 
-export default function PlaygroundPage({ active = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+export default function PlaygroundPage({ active = true, sceneActive = active, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   const [category, setCategory] = useState(null)
   useEffect(() => { if (!active) setCategory(null) }, [active])
   const handleNavigate = (item) => {
@@ -26,7 +21,7 @@ export default function PlaygroundPage({ active = true, onBack, onHome, onNaviga
   return (
     <section className={styles.page}>
       <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
-        <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={active && !category} />
+        <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
       </div>
       <SectionTopBar
         onBack={category ? () => setCategory(null) : onBack}

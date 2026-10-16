@@ -58,6 +58,82 @@
   pointer-events: auto;
 }
 
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.loadingProgress {
+  width: clamp(160px, 15cqw, 300px);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.loadingComplete {
+  animation: loadingOut 350ms ease both;
+}
+
+@keyframes loadingOut {
+  0%, 30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.loadingTrack {
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.loadingTrack span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transition: transform 180ms linear;
+}
+
+.loadingLabel {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.indeterminate span {
+  width: 35%;
+  animation: loadingSweep 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loadingSweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(185%); }
+}
+
+.enterFallback {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  border: 1px solid #555;
+  padding: 12px 24px;
+  color: #fff;
+  background: #111;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingTrack span { transition: none; }
+  .loadingComplete { animation: none; }
+  .indeterminate span { animation: none; }
+}
+
 /*
  * 30% black overlay — sits between video and text layers.
  * Uniform darkness for text readability.

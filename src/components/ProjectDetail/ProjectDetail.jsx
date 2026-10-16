@@ -273,6 +273,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
               ref={videoRef}
               className={styles.videoOverlayVideo}
               src={project.video}
+              preload="metadata"
               controls
               playsInline
             />

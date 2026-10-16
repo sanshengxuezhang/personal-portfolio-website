@@ -1,0 +1,49 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { PROJECTS } from '../src/data/projects.js'
+
+execFileSync(process.execPath, ['scripts/prepare-release-assets.mjs'], { stdio: 'pipe' })
+const report = JSON.parse(fs.readFileSync('docs/runtime-assets-report.json', 'utf8'))
+const included = new Set(report.included.map(item => item.url))
+const read = file => JSON.parse(fs.readFileSync(file, 'utf8'))
+
+test('all project details, derived thumbnails and active videos are publishable', () => {
+  for (const project of PROJECTS) {
+    for (const url of [project.image, project.video, project.videoCover, ...(project.detailImages || [])].filter(Boolean)) {
+      assert.ok(included.has(decodeURI(url)), url)
+    }
+    for (const url of project.detailImages || []) assert.ok(included.has(url.replace(/\.webp$/, '.thumb.webp')), url)
+  }
+})
+
+test('every photo original, responsive preview and gallery cover is retained', () => {
+  const photos = [
+    ...read('src/components/PhotoWall/images.json'),
+    ...Object.values(read('src/components/PhotoWall/categoryImages.json')).flat(),
+    ...read('src/components/PlaygroundPage/covers.json'),
+  ]
+  for (const item of photos) {
+    const urls = [item.img, item.full, item.thumbnail,
+      ...(item.srcSet || '').split(', ').filter(Boolean).map(value => value.replace(/ \d+w$/, ''))].filter(Boolean)
+    for (const url of urls) assert.ok(included.has(decodeURI(url)), url)
+  }
+})
+
+test('3D scenes, textures, shader masks, About icons and font licenses remain', () => {
+  const urls = ['/card.glb', '/lanyard-1.webp', '/card-base-dark-4.webp', '/profile-card-front.webp',
+    '/profile-card-logo-pattern.svg', '/profile-card-grain.webp', '/robot/scene.splinecode', '/robot/sansheng-logo.webp',
+    '/hero-first-frame.webp', '/10月3日(8)-scrub-gop4.mp4', '/about-背景图.webp', '/bgm.mp3',
+    '/fonts/fonts.css', '/fonts/README.md', '/fonts/MiSans-license.md', '/fonts/IBM-Plex-OFL.txt',
+    ...Object.values(read('src/components/AboutPage/iconPreviews.json'))]
+  for (const url of urls) assert.ok(included.has(url), url)
+})
+
+test('excluded source videos still exist; included files meet the 25 MiB single-file budget', () => {
+  for (const url of ['/10月3日(8)-smooth.mp4', '/projects/k1/video/K1-7.12(2).mp4', '/projects/v3/viede/V3 video_x264.mp4']) {
+    assert.ok(!included.has(url), url)
+    assert.ok(fs.existsSync('public' + url), 'Original must stay: ' + url)
+  }
+  assert.deepEqual(report.over25MiB, [])
+})

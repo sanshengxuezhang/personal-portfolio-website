@@ -29,9 +29,13 @@ const PROFILE_PATTERN = '/profile-card-logo-pattern.svg'
  * @param {string} className - CSS class for the wrapper div
  * @param {boolean} visible - Whether the badge should be visible (triggers drop)
  */
-export default function LanyardBadge({ className = '', visible = false }) {
+export default function LanyardBadge({ className = '', visible = false, active = true }) {
   const [isMobile, setIsMobile] = useState(false)
+  const [running, setRunning] = useState(visible)
+  const stop = useCallback(() => setRunning(false), [])
   const surfaceRef = useRef(null)
+
+  useEffect(() => { if (visible) setRunning(true) }, [visible])
 
   useEffect(() => {
     const updateViewport = () => setIsMobile(window.innerWidth < 768)
@@ -41,8 +45,9 @@ export default function LanyardBadge({ className = '', visible = false }) {
   }, [])
 
   return (
-    <div ref={surfaceRef} style={{ opacity: 0 }} className={className} aria-label="Interactive portfolio badge">
+    <div ref={surfaceRef} style={{ opacity: 0 }} data-badge-running={running && active} className={className} aria-label="Interactive portfolio badge">
       <Canvas
+        frameloop={running && active ? 'always' : 'never'}
         camera={{ position: [0, 0, 20], fov: 20 }}
         dpr={[1, isMobile ? 1.35 : 2]}
         gl={{ alpha: true, antialias: true }}
@@ -52,8 +57,8 @@ export default function LanyardBadge({ className = '', visible = false }) {
       >
         <ambientLight intensity={Math.PI} />
         <Suspense fallback={null}>
-          <Physics gravity={[0, -40, 0]} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-            <BadgeRig isMobile={isMobile} visible={visible} surfaceRef={surfaceRef} />
+          <Physics paused={!running || !active} gravity={[0, -40, 0]} timeStep={isMobile ? 1 / 30 : 1 / 60}>
+            <BadgeRig isMobile={isMobile} visible={visible} surfaceRef={surfaceRef} onHidden={stop} />
           </Physics>
           <Environment blur={0.75}>
             <Lightformer
@@ -95,7 +100,7 @@ export default function LanyardBadge({ className = '', visible = false }) {
  * Internal rig: manages the phase state machine for
  * drop / retract / idle / hidden, flip animation, and rendering.
  */
-function BadgeRig({ isMobile, visible, surfaceRef }) {
+function BadgeRig({ isMobile, visible, surfaceRef, onHidden }) {
   const band = useRef(null)
   const fixed = useRef(null)
   const j1 = useRef(null)
@@ -155,6 +160,8 @@ function BadgeRig({ isMobile, visible, surfaceRef }) {
       ref.current.setTranslation(chain[i])
       ref.current.setLinvel({ x: 0, y: 0, z: 0 })
       ref.current.setAngvel({ x: 0, y: 0, z: 0 })
+      // 展开阶段减轻重力，让工牌缓缓落下；落稳后恢复拖拽时的原始重量。
+      ref.current.setGravityScale(0.45, true)
       ref.current.wakeUp()
     })
   }
@@ -209,6 +216,10 @@ function BadgeRig({ isMobile, visible, surfaceRef }) {
   useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]])
 
   useFrame((state, delta) => {
+    if (state.clock.elapsedTime - Number(state.gl.domElement.dataset.sampleAt || 0) > 0.5) {
+      state.gl.domElement.dataset.badgeFrames = String(state.gl.info.render.frame)
+      state.gl.domElement.dataset.sampleAt = String(state.clock.elapsedTime)
+    }
     // 整层初始透明；隐藏阶段同时遮住 Canvas 和 Html，避免首帧或重绘闪现。
     const opacity = phase.current === 'hidden' ? '0' : '1'
     if (surfaceRef.current && surfaceRef.current.style.opacity !== opacity) {
@@ -276,6 +287,7 @@ function BadgeRig({ isMobile, visible, surfaceRef }) {
           ref.current.setTranslation({ x: t.x, y: hideY.current, z: t.z })
         }
       })
+      if (!visible) onHidden()
       return
     }
 
@@ -290,6 +302,7 @@ function BadgeRig({ isMobile, visible, surfaceRef }) {
       const pos = card.current?.translation()
       if (vel && pos && Math.abs(vel.y) < 0.4 && pos.y < 6) {
         phase.current = 'idle'
+        ;[j1, j2, j3, card].forEach((ref) => ref.current?.setGravityScale(1, true))
       }
     }
 
@@ -311,6 +324,8 @@ function BadgeRig({ isMobile, visible, surfaceRef }) {
       })
       if (allAbove) {
         phase.current = 'hidden'
+        if (surfaceRef.current) surfaceRef.current.style.opacity = '0'
+        onHidden()
         return
       }
     }

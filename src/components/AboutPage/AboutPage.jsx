@@ -6,11 +6,14 @@ import TiltCard from '../TiltCard/TiltCard'
 import PocketFloat from '../PocketFloat/PocketFloat'
 import SlideUpCard from '../SlideUpCard/SlideUpCard'
 import styles from './AboutPage.module.css'
+import iconPreviews from './iconPreviews.json'
+
+const displayIcon = src => iconPreviews[src] || src
 
 // ABOUT 页面内容：按 Figma 设计稿（node 685:86）落地，所有文字均为真实 DOM 文本，可选中复制。
 
 // 技能图标（旋转轨道用）：13 个图标，椭圆轨道循环旋转
-const ORBIT_ICONS = Array.from({ length: 13 }, (_, i) => `/icon/${i + 1}.webp`)
+const ORBIT_ICONS = Array.from({ length: 13 }, (_, i) => displayIcon(`/icon/${i + 1}.webp`))
 
 // 爱好图标（文件夹弹出用）：6 个，webp 格式；card 为点击后弹出的卡片大图
 const HOBBY_ICONS = [
@@ -20,7 +23,7 @@ const HOBBY_ICONS = [
   { src: '/hobby-icons/laptop.webp', alt: '笔记本电脑', card: '/爱好插图/卡片/笔记本电脑-1.webp' },
   { src: '/hobby-icons/camera.webp', alt: '相机', card: '/爱好插图/卡片/相机-1.webp' },
   { src: '/hobby-icons/brush.webp', alt: '毛笔', rotate: 180, card: '/爱好插图/卡片/毛笔-1.webp' },
-]
+].map(item => ({ ...item, src: displayIcon(item.src) }))
 
 const PERSONAL_INFO = [
   '姓名：石驰',

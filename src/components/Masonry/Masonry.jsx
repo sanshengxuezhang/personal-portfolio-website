@@ -126,9 +126,13 @@ export default function Masonry({
             ) : (
               <img
                 className={styles.media}
-                src={item.img}
+                src={item.thumbnail || item.img}
+                srcSet={item.srcSet}
+                sizes={item.srcSet ? `${Math.ceil(p.w)}px` : undefined}
                 alt={item.alt || ''}
-                loading="lazy"
+                loading={item.thumbnail && i < 5 ? 'eager' : 'lazy'}
+                fetchPriority={item.thumbnail && i < 5 ? 'high' : undefined}
+                decoding="async"
                 draggable={false}
               />
             )}

@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
 import ProjectDetail from './components/ProjectDetail/ProjectDetail'
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 import AboutPage from './components/AboutPage/AboutPage'
 import PlaygroundPage from './components/PlaygroundPage/PlaygroundPage'
-import LanyardBadge from './components/LanyardBadge/LanyardBadge'
 import useVideoScroll from './hooks/useVideoScroll'
+import usePageVisible from './hooks/usePageVisible'
 import { PROJECTS } from './data/projects'
 import styles from './App.module.css'
+
+const LanyardBadge = lazy(() => import('./components/LanyardBadge/LanyardBadge'))
 
 function App() {
   const videoRef = useRef(null)
@@ -21,22 +23,26 @@ function App() {
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
   const [badgeVisible, setBadgeVisible] = useState(false) // 3D 工牌是否下落（单击 CONTACT 切换）
+  const [badgeMounted, setBadgeMounted] = useState(false)
+  const pageVisible = usePageVisible()
   const [robotWarm, setRobotWarm] = useState(false)
+  const [introReady, setIntroReady] = useState(false)
   const playgroundActive = phase === 'section' && menuSection === 'PLAYGROUND'
   useEffect(() => {
+    if (!introReady) return
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(() => setRobotWarm(true), { timeout: 2500 })
       return () => window.cancelIdleCallback(id)
     }
     const id = window.setTimeout(() => setRobotWarm(true), 1500)
     return () => window.clearTimeout(id)
-  }, [])
+  }, [introReady])
   const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
   audioOnRef.current = audioOn
 
   useVideoScroll(
     videoRef,
-    { onEnd: () => setPhase('showcase'), disabled: phase !== 'intro' },
+    { onEnd: () => setPhase('showcase'), disabled: phase !== 'intro' || !introReady },
     introKey,
   )
 
@@ -92,7 +98,9 @@ function App() {
     setLastCardIndex(null) // 回到开场页后，下次进入主界面重新入场
     setHeroGone(false)
     setBadgeVisible(false) // 回到开场页，收起工牌
+    setBadgeMounted(false)
     setIntroKey((k) => k + 1)
+    setIntroReady(false)
     setPhase('intro')
   }
 
@@ -112,6 +120,7 @@ function App() {
   // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
     if (item === 'CONTACT') {
+      setBadgeMounted(true)
       setBadgeVisible((v) => !v)
       return
     }
@@ -156,7 +165,7 @@ function App() {
             pointerEvents: phase === 'showcase' ? 'none' : 'auto',
           }}
         >
-          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} onReady={setIntroReady} onEnter={() => setPhase('showcase')} />
         </div>
       )}
 
@@ -203,14 +212,16 @@ function App() {
 
       {(robotWarm || playgroundActive) && (
         <div inert={!playgroundActive} aria-hidden={!playgroundActive} style={{ position: 'absolute', inset: 0, visibility: playgroundActive ? 'visible' : 'hidden' }}>
-          <PlaygroundPage active={playgroundActive} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <PlaygroundPage active={playgroundActive} sceneActive={playgroundActive && pageVisible} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 
       {/* 3D 工牌：展示在除 hero 外的所有页面（intro 阶段不渲染），单击 CONTACT 切换下落 */}
-      {phase !== 'intro' && (
+      {phase !== 'intro' && badgeMounted && (
         <div data-badge className={`${styles.badge} ${badgeVisible ? styles.interactive : ''}`}>
-          <LanyardBadge visible={badgeVisible} />
+          <Suspense fallback={null}>
+            <LanyardBadge visible={badgeVisible} active={pageVisible} />
+          </Suspense>
         </div>
       )}
     </div>

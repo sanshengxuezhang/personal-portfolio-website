@@ -1,0 +1,43 @@
+[
+  {
+    "img": "/Playground/渲染拍摄/H26 (11).webp",
+    "label": "工作图片",
+    "description": "渲染/拍摄/AIGC",
+    "link": "#",
+    "thumbnail": "/Playground/covers/previews/H26 (11).1f42f42ad9d2-640.webp",
+    "srcSet": "/Playground/covers/previews/H26%20(11).1f42f42ad9d2-640.webp 640w, /Playground/covers/previews/H26%20(11).1f42f42ad9d2-1280.webp 1280w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/H26%20(11).webp 1800w",
+    "ratio": 1.2261111111111112
+  },
+  {
+    "img": "/Playground/TVC短视频.webp",
+    "label": "TVC/短视频",
+    "link": "#",
+    "thumbnail": "/Playground/TVC短视频.webp",
+    "srcSet": "/Playground/TVC%E7%9F%AD%E8%A7%86%E9%A2%91.webp 542w",
+    "ratio": 1.4760147601476015
+  },
+  {
+    "img": "/Playground/AI视频.webp",
+    "label": "AI视频",
+    "link": "#",
+    "thumbnail": "/Playground/covers/previews/AI视频.a2c355003c5b-640.webp",
+    "srcSet": "/Playground/covers/previews/AI%E8%A7%86%E9%A2%91.a2c355003c5b-640.webp 640w, /Playground/AI%E8%A7%86%E9%A2%91.webp 914w",
+    "ratio": 0.8960612691466083
+  },
+  {
+    "img": "/Playground/插画/Frame 141.webp",
+    "label": "插画",
+    "link": "#",
+    "thumbnail": "/Playground/covers/previews/Frame 141.2199742ecb95-640.webp",
+    "srcSet": "/Playground/covers/previews/Frame%20141.2199742ecb95-640.webp 640w, /Playground/covers/previews/Frame%20141.2199742ecb95-1280.webp 1280w, /Playground/%E6%8F%92%E7%94%BB/Frame%20141.webp 1792w",
+    "ratio": 1.3392857142857142
+  },
+  {
+    "img": "/Playground/摄影.webp",
+    "label": "摄影",
+    "link": "#",
+    "thumbnail": "/Playground/covers/previews/摄影.d550ad31dc62-640.webp",
+    "srcSet": "/Playground/covers/previews/%E6%91%84%E5%BD%B1.d550ad31dc62-640.webp 640w, /Playground/%E6%91%84%E5%BD%B1.webp 960w",
+    "ratio": 1.3291666666666666
+  }
+]

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prepare-release-assets.mjs --prune",
+    "audit:assets": "node scripts/prepare-release-assets.mjs",
     "preview": "vite preview",
     "convert:images": "node scripts/convert-images.mjs",
     "convert:images:watch": "node scripts/convert-images.mjs --watch"

@@ -22,7 +22,7 @@ export default function BackgroundVideo({ videoRef }) {
         loop
         playsInline
         preload="auto"
-        src="/10月3日(8)-smooth.mp4"
+        poster="/hero-first-frame.webp"
       />
     </div>
   )

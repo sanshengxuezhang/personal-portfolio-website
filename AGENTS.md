@@ -19,6 +19,7 @@
 - 网站引用转换后的 `.webp` 文件；原始素材按现有素材目录约定保留。
 
 - 批量转换用 `npm run convert:images`（`source-images/` → `public/泛歌精选图片/`），源图保留在忽略的 `source-images/`，不提交 git。
+- 工作图片照片墙使用独立的 640/1280px 无损 WebP 预览图，高清原图不缩小、不覆盖，点击后仍加载原图。更新 `PhotoWall/images.json` 对应原图后运行 `node scripts/generate-work-previews.mjs` 生成预览并更新清单；用 `node scripts/generate-work-previews.mjs --check` 校验。预览图文件名含原图内容哈希，素材更新后必须重新生成；生成的运行预览图与清单一起提交。
 
 ## 换电脑交接
 用户说“收工同步”“准备换电脑”或“保存并同步进度”时：
