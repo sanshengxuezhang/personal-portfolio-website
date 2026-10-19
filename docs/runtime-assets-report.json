@@ -1,10 +1,10 @@
 {
-  "publicFiles": 1061,
+  "publicFiles": 989,
   "includedFiles": 913,
-  "excludedFiles": 148,
-  "publicMiB": 1293.38,
+  "excludedFiles": 76,
+  "publicMiB": 1173.85,
   "includedMiB": 646.25,
-  "excludedMiB": 647.14,
+  "excludedMiB": 527.61,
   "over25MiB": [
     {
       "url": "/Playground/TVC短视频/F1耳机.mp4",
@@ -3727,58 +3727,6 @@
       "bytes": 9686374
     },
     {
-      "url": "/Playground/插画/Frame 143.png",
-      "bytes": 8762932
-    },
-    {
-      "url": "/Playground/插画/Frame 141.png",
-      "bytes": 8446220
-    },
-    {
-      "url": "/Playground/插画/Frame 137.png",
-      "bytes": 7982391
-    },
-    {
-      "url": "/Playground/插画/image 341.png",
-      "bytes": 7801794
-    },
-    {
-      "url": "/Playground/插画/Frame 139.png",
-      "bytes": 7599239
-    },
-    {
-      "url": "/Playground/插画/Frame 145.png",
-      "bytes": 7485692
-    },
-    {
-      "url": "/Playground/插画/Frame 142.png",
-      "bytes": 7344443
-    },
-    {
-      "url": "/Playground/插画渲染.png",
-      "bytes": 7344443
-    },
-    {
-      "url": "/Playground/插画/Frame 144.png",
-      "bytes": 7272719
-    },
-    {
-      "url": "/Playground/插画/Frame 146.png",
-      "bytes": 7128073
-    },
-    {
-      "url": "/Playground/插画/Frame 140.png",
-      "bytes": 7030375
-    },
-    {
-      "url": "/个人介绍.png",
-      "bytes": 6352230
-    },
-    {
-      "url": "/Playground/插画/Frame 138.png",
-      "bytes": 6081064
-    },
-    {
       "url": "/about/about-bg.png",
       "bytes": 4979312
     },
@@ -3787,24 +3735,12 @@
       "bytes": 4937220
     },
     {
-      "url": "/Playground/插画/image 342.png",
-      "bytes": 4878196
-    },
-    {
-      "url": "/about-背景图.png",
-      "bytes": 4769255
-    },
-    {
       "url": "/playground-folders/right.webp",
       "bytes": 4116008
     },
     {
       "url": "/playground-folders/left.webp",
       "bytes": 3948330
-    },
-    {
-      "url": "/10月3日(8)-smooth_x264.mp4",
-      "bytes": 3846745
     },
     {
       "url": "/宇航员-4-1.png",
@@ -3831,10 +3767,6 @@
       "bytes": 2388686
     },
     {
-      "url": "/Playground/插画摄影.png",
-      "bytes": 2207671
-    },
-    {
       "url": "/about-avatar-2.jpeg",
       "bytes": 2088669
     },
@@ -3859,10 +3791,6 @@
       "bytes": 1251348
     },
     {
-      "url": "/Playground/AI视频.png",
-      "bytes": 1230709
-    },
-    {
       "url": "/card-base-dark-3.png",
       "bytes": 1081123
     },
@@ -3875,10 +3803,6 @@
       "bytes": 1006798
     },
     {
-      "url": "/Playground/摄影/试试不加tag会推给谁_1_飞行器的执行周期_来自小红书网页版.jpg",
-      "bytes": 867387
-    },
-    {
       "url": "/accordion-gallery/skyline.webp",
       "bytes": 805964
     },
@@ -3887,124 +3811,24 @@
       "bytes": 724172
     },
     {
-      "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_10_发条橙橙子摄影教学_来自小红书网页版.jpg",
-      "bytes": 722064
-    },
-    {
-      "url": "/Playground/摄影/ddfd4f167689df61368d3800bf40ce14.jpg",
-      "bytes": 652722
-    },
-    {
-      "url": "/Playground/TVC短视频.png",
-      "bytes": 584010
-    },
-    {
       "url": "/宇航员视频-1.png",
       "bytes": 554750
-    },
-    {
-      "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_4_发条橙橙子摄影教学_来自小红书网页版.jpg",
-      "bytes": 546094
     },
     {
       "url": "/profile-card-front-black.webp",
       "bytes": 528812
     },
     {
-      "url": "/Playground/摄影/ea7d4e8dbd65e722793a86b0858daac7.jpg",
-      "bytes": 522782
-    },
-    {
-      "url": "/Playground/摄影/72dc503488e48dfcfc46d09663ed5a67.jpg",
-      "bytes": 472548
-    },
-    {
-      "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_3_发条橙橙子摄影教学_来自小红书网页版.jpg",
-      "bytes": 450714
-    },
-    {
       "url": "/个人介绍.webp",
       "bytes": 403032
-    },
-    {
-      "url": "/Playground/摄影/f44b68886ba7749da5aaa88eda2d194f.jpg",
-      "bytes": 387780
-    },
-    {
-      "url": "/Playground/渲染拍摄.png",
-      "bytes": 354124
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 11.png",
-      "bytes": 343948
-    },
-    {
-      "url": "/Playground/摄影/7adb2de282df44545a8a9340eeb44d98.jpg",
-      "bytes": 333281
-    },
-    {
-      "url": "/Playground/摄影/718268857b3e65eafafb4b166772b32c.jpg",
-      "bytes": 320572
     },
     {
       "url": "/泛歌精选图片/cce03c99-6daf-48c2-8ad0-0254c8685a04.webp",
       "bytes": 289912
     },
     {
-      "url": "/Playground/摄影/合肥今天的晚霞绝了，看看你们拍的_1_三生学长_来自小红书网页版.jpg",
-      "bytes": 275903
-    },
-    {
       "url": "/泛歌精选图片/TG01-8.webp",
       "bytes": 269510
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 5.png",
-      "bytes": 268715
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 8.png",
-      "bytes": 268607
-    },
-    {
-      "url": "/Playground/摄影/dc8af305d10b61e0c789ee8f7621fb01.jpg",
-      "bytes": 255770
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 6.png",
-      "bytes": 251838
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 12.png",
-      "bytes": 243374
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 1.png",
-      "bytes": 235569
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 10.png",
-      "bytes": 231005
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 4.png",
-      "bytes": 228587
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 2.png",
-      "bytes": 227548
-    },
-    {
-      "url": "/Playground/摄影/dbc7792547a2a2f7e80c38dfab355dbf.jpg",
-      "bytes": 223922
-    },
-    {
-      "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_1_发条橙橙子摄影教学_来自小红书网页版.jpg",
-      "bytes": 217688
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 9.png",
-      "bytes": 216429
     },
     {
       "url": "/playground-categories/capsule.webp",
@@ -4015,48 +3839,16 @@
       "bytes": 211654
     },
     {
-      "url": "/Playground/摄影/4b47e823e8e2920fdfc5b68e89200749.jpg",
-      "bytes": 211054
-    },
-    {
       "url": "/宇航员-5.webp",
       "bytes": 198032
-    },
-    {
-      "url": "/Playground/摄影/e32a9b4107ec4d7bb88d64a82cb74ed8.jpg",
-      "bytes": 179062
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 3.png",
-      "bytes": 176988
     },
     {
       "url": "/泛歌精选图片/9f2c7605-47ad-4470-a3a3-91468f255820.webp",
       "bytes": 172440
     },
     {
-      "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_2_发条橙橙子摄影教学_来自小红书网页版.jpg",
-      "bytes": 171599
-    },
-    {
-      "url": "/Playground/TVC短视频/F1策划/Slide 7.png",
-      "bytes": 170857
-    },
-    {
-      "url": "/Playground/摄影/d7e4211835359de403d369195148e495.jpg",
-      "bytes": 169683
-    },
-    {
       "url": "/泛歌精选图片/TG01-10.webp",
       "bytes": 158454
-    },
-    {
-      "url": "/Playground/摄影/5d17d5913aec3af8ec954b8ba025a59c.jpg",
-      "bytes": 155442
-    },
-    {
-      "url": "/Playground/品牌包装.png",
-      "bytes": 140495
     },
     {
       "url": "/泛歌精选图片/Girl_with_Bluetooth_headset_2K_202607140913.webp",
@@ -4067,32 +3859,12 @@
       "bytes": 133012
     },
     {
-      "url": "/Playground/摄影/259fc7393bf9b78c4db18f7fca959e01.jpg",
-      "bytes": 118679
-    },
-    {
-      "url": "/Playground/摄影/c9f715e29d5b021ca76c1b168ac71344.jpg",
-      "bytes": 109876
-    },
-    {
       "url": "/英文手写-1.webp",
       "bytes": 95212
     },
     {
       "url": "/泛歌精选图片/TG01-6.webp",
       "bytes": 89344
-    },
-    {
-      "url": "/Playground/摄影/6b6d296e8e85138fac95538394d8c78e.jpg",
-      "bytes": 87852
-    },
-    {
-      "url": "/Playground/摄影/8d9b2401651415789e83c6f97cf6db20.jpg",
-      "bytes": 82411
-    },
-    {
-      "url": "/Playground/摄影/28fd4701b6f137508c59d863a6ab4467.jpg",
-      "bytes": 77051
     },
     {
       "url": "/Hobby/Rectangle 34.png",
@@ -4131,14 +3903,6 @@
       "bytes": 39652
     },
     {
-      "url": "/Playground/摄影/b2c531f9a0099ddec72b995f79eb1752.jpg",
-      "bytes": 39555
-    },
-    {
-      "url": "/Playground/摄影.jpg",
-      "bytes": 39555
-    },
-    {
       "url": "/Hobby/Rectangle 38.png",
       "bytes": 38004
     },
@@ -4155,14 +3919,6 @@
       "bytes": 26334
     },
     {
-      "url": "/about/previews/icon-6.e0f878b3698d-192.webp",
-      "bytes": 24376
-    },
-    {
-      "url": "/about/previews/icon-9.0c472e846566-192.webp",
-      "bytes": 21852
-    },
-    {
       "url": "/playground-folders/front.webp",
       "bytes": 18322
     },
@@ -4171,48 +3927,12 @@
       "bytes": 16632
     },
     {
-      "url": "/about/previews/icon-5.4df1622e936e-192.webp",
-      "bytes": 14624
-    },
-    {
-      "url": "/about/previews/icon-12.f5841b1b253f-192.webp",
-      "bytes": 12756
-    },
-    {
-      "url": "/about/previews/icon-13.892f08826736-192.webp",
-      "bytes": 12100
-    },
-    {
       "url": "/宇航员-头盔.webp",
       "bytes": 11738
     },
     {
-      "url": "/about/previews/icon-11.cdf04bf72b5f-192.webp",
-      "bytes": 10828
-    },
-    {
-      "url": "/about/previews/icon-8.d5c60e2d227d-192.webp",
-      "bytes": 9274
-    },
-    {
-      "url": "/about/previews/icon-1.89f901974a72-192.webp",
-      "bytes": 7164
-    },
-    {
-      "url": "/about/previews/icon-2.71adb7bff0f4-192.webp",
-      "bytes": 6790
-    },
-    {
       "url": "/泛歌精选图片/TG01-1.thumb.webp",
       "bytes": 6608
-    },
-    {
-      "url": "/about/previews/icon-10.40f9e822d8a3-192.webp",
-      "bytes": 5752
-    },
-    {
-      "url": "/about/previews/icon-4.a9877f85d8fc-192.webp",
-      "bytes": 5302
     },
     {
       "url": "/hobby-icons/cat.webp",
@@ -4221,14 +3941,6 @@
     {
       "url": "/lanyard.png",
       "bytes": 4456
-    },
-    {
-      "url": "/about/previews/icon-3.f7851084fa58-192.webp",
-      "bytes": 4026
-    },
-    {
-      "url": "/about/previews/icon-7.54f5eb6db7d2-192.webp",
-      "bytes": 3626
     },
     {
       "url": "/timeline-line.svg",

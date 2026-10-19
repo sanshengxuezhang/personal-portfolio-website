@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import AccordionGallery from '../AccordionGallery/AccordionGallery'
 import CircularCarousel from '../CircularCarousel/CircularCarousel'
+import Particles from '../Particles/Particles'
 import SplineScene from '../SplineScene/SplineScene'
 import PhotoWall from '../PhotoWall/PhotoWall'
+import MorphGallery from '../ui/morph-gallery.tsx'
 import categoryImages from '../PhotoWall/categoryImages.json'
 import galleryCovers from './covers.json'
 import f1Planning from './f1Planning.json'
@@ -12,6 +14,7 @@ import styles from './PlaygroundPage.module.css'
 import detailStyles from '../ProjectDetail/ProjectDetail.module.css'
 
 const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
+const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, thumb: item.thumbnail || item.img, alt: item.alt }))
 
 const TVC_ITEMS = [
   { id: 'f1', src: '/Playground/TVC短视频/F1耳机-poster.webp', alt: 'F1耳机视频封面', title: 'F1耳机', subtitle: 'TVC / 短视频' },
@@ -27,9 +30,24 @@ const TVC_ITEMS = [
 ]
 
 export default function PlaygroundPage({ active = true, sceneActive = active, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+  const pageRef = useRef(null)
   const [category, setCategory] = useState(null)
   const [videoOpen, setVideoOpen] = useState(false)
   const [tvcWork, setTvcWork] = useState(null)
+  useLayoutEffect(() => {
+    if (!active || tvcWork !== 'f1') return
+    const page = pageRef.current
+    const nav = page.querySelector('nav')
+    const alignVideo = () => {
+      const offset = nav.getBoundingClientRect().bottom - page.getBoundingClientRect().top
+      page.style.setProperty('--video-content-top', `${offset}px`)
+    }
+    alignVideo()
+    const observer = new ResizeObserver(alignVideo)
+    observer.observe(page)
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [active, tvcWork])
   useEffect(() => { if (!active) setCategory(null) }, [active])
   useEffect(() => {
     if (!active || category !== 'TVC/短视频') {
@@ -49,7 +67,26 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
   }
 
   return (
-    <section className={styles.page}>
+    <section ref={pageRef} className={styles.page}>
+      {active && category === 'TVC/短视频' && (
+        <div className={styles.starfield} aria-hidden="true">
+          <Particles
+            particleColors={['#ffffff']}
+            particleCount={560}
+            particleSpread={10.5}
+            speed={1}
+            particleBaseSize={40}
+            glow={0.1}
+            twinkle={0.55}
+            moveParticlesOnHover
+            hoverEffect="parallax"
+            particleHoverFactor={0.4}
+            cameraDistance={35}
+            offsetX={150}
+            paused={videoOpen}
+          />
+        </div>
+      )}
       <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
         <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
       </div>
@@ -61,7 +98,11 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
         leftLabel={category ? '' : 'PLAYGROUND'}
       />
       <NavMenu className={styles.nav} onNavigate={handleNavigate} onWork={onBack} />
-      {category === '工作图片' ? <PhotoWall key={category} className={styles.categoryEnter} /> : categoryImages[category] ? (
+      {category === '插画' ? (
+        <main className={`${styles.illustrationPage} ${styles.categoryEnter}`}>
+          <MorphGallery items={ILLUSTRATIONS} height="100%" />
+        </main>
+      ) : category === '工作图片' ? <PhotoWall key={category} className={styles.categoryEnter} /> : categoryImages[category] ? (
         <PhotoWall key={category} className={styles.categoryEnter} items={categoryImages[category]} showIntro={false} />
       ) : category === 'TVC/短视频' && !tvcWork ? (
         <main className={styles.carouselPage}>

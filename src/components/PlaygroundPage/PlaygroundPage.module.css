@@ -21,6 +21,14 @@
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
 }
 
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+}
+
 .robot {
   position: absolute;
   left: calc(32.6% - 190px);
@@ -70,11 +78,25 @@
   font-weight: 400;
 }
 
-.videoPage {
+.illustrationPage {
+  position: absolute;
+  left: calc(32.6% - 190px);
+  right: 20px;
+  top: 180px;
+  bottom: 40px;
+  z-index: 1;
+}
+
+@media (max-width: 700px) {
+  .illustrationPage { left: 20px; top: 220px; bottom: 20px; }
+}
+
+.page .videoPage {
   position: absolute;
   inset: 0;
   overflow-y: auto;
   z-index: 1;
+  padding-top: var(--video-content-top, 60px);
 }
 
 .videoWork {
