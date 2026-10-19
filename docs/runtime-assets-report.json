@@ -1,11 +1,16 @@
 {
-  "publicFiles": 1035,
-  "includedFiles": 899,
-  "excludedFiles": 136,
-  "publicMiB": 1263.41,
-  "includedMiB": 619.01,
-  "excludedMiB": 644.4,
-  "over25MiB": [],
+  "publicFiles": 1061,
+  "includedFiles": 913,
+  "excludedFiles": 148,
+  "publicMiB": 1293.38,
+  "includedMiB": 646.25,
+  "excludedMiB": 647.14,
+  "over25MiB": [
+    {
+      "url": "/Playground/TVC短视频/F1耳机.mp4",
+      "bytes": 26712648
+    }
+  ],
   "included": [
     {
       "url": "/10月3日(8)-scrub-gop4.mp4",
@@ -117,7 +122,7 @@
     },
     {
       "url": "/fonts/IBM-Plex-OFL.txt",
-      "bytes": 4456
+      "bytes": 4455
     },
     {
       "url": "/fonts/misans-4.3.1/bold/0.woff2",
@@ -762,6 +767,62 @@
     {
       "url": "/Playground/TVC短视频.webp",
       "bytes": 392888
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 1.webp",
+      "bytes": 128662
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 10.webp",
+      "bytes": 138162
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 11.webp",
+      "bytes": 204304
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 12.webp",
+      "bytes": 139824
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 2.webp",
+      "bytes": 126524
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 3.webp",
+      "bytes": 96690
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 4.webp",
+      "bytes": 126264
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 5.webp",
+      "bytes": 155454
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 6.webp",
+      "bytes": 147628
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 7.webp",
+      "bytes": 93830
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 8.webp",
+      "bytes": 163648
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 9.webp",
+      "bytes": 127138
+    },
+    {
+      "url": "/Playground/TVC短视频/F1耳机-poster.webp",
+      "bytes": 199916
+    },
+    {
+      "url": "/Playground/TVC短视频/F1耳机.mp4",
+      "bytes": 26712648
     },
     {
       "url": "/Playground/插画/Frame 137.webp",
@@ -3874,6 +3935,10 @@
       "bytes": 354124
     },
     {
+      "url": "/Playground/TVC短视频/F1策划/Slide 11.png",
+      "bytes": 343948
+    },
+    {
       "url": "/Playground/摄影/7adb2de282df44545a8a9340eeb44d98.jpg",
       "bytes": 333281
     },
@@ -3894,8 +3959,40 @@
       "bytes": 269510
     },
     {
+      "url": "/Playground/TVC短视频/F1策划/Slide 5.png",
+      "bytes": 268715
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 8.png",
+      "bytes": 268607
+    },
+    {
       "url": "/Playground/摄影/dc8af305d10b61e0c789ee8f7621fb01.jpg",
       "bytes": 255770
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 6.png",
+      "bytes": 251838
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 12.png",
+      "bytes": 243374
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 1.png",
+      "bytes": 235569
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 10.png",
+      "bytes": 231005
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 4.png",
+      "bytes": 228587
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 2.png",
+      "bytes": 227548
     },
     {
       "url": "/Playground/摄影/dbc7792547a2a2f7e80c38dfab355dbf.jpg",
@@ -3904,6 +4001,10 @@
     {
       "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_1_发条橙橙子摄影教学_来自小红书网页版.jpg",
       "bytes": 217688
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 9.png",
+      "bytes": 216429
     },
     {
       "url": "/playground-categories/capsule.webp",
@@ -3926,12 +4027,20 @@
       "bytes": 179062
     },
     {
+      "url": "/Playground/TVC短视频/F1策划/Slide 3.png",
+      "bytes": 176988
+    },
+    {
       "url": "/泛歌精选图片/9f2c7605-47ad-4470-a3a3-91468f255820.webp",
       "bytes": 172440
     },
     {
       "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_2_发条橙橙子摄影教学_来自小红书网页版.jpg",
       "bytes": 171599
+    },
+    {
+      "url": "/Playground/TVC短视频/F1策划/Slide 7.png",
+      "bytes": 170857
     },
     {
       "url": "/Playground/摄影/d7e4211835359de403d369195148e495.jpg",

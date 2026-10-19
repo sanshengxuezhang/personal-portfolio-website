@@ -70,6 +70,49 @@
   font-weight: 400;
 }
 
+.videoPage {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  z-index: 1;
+}
+
+.videoWork {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  color: #fff;
+}
+
+.videoWork .videoCoverButton {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: #000;
+  margin-bottom: 0;
+}
+
+.page .videoClose {
+  left: auto;
+  right: 12px;
+  top: 12px;
+}
+
+/* F1 封面底部约 15% 为字幕黑边，按上方实际影像区域居中。 */
+.videoWork .videoCoverPlay {
+  top: 42.6%;
+}
+
+.planningImages {
+  width: min(100%, 1080px);
+  margin-top: 30px;
+}
+
+.planningImages img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .categoryEnter {
   animation: categoryFadeIn 900ms ease-in-out;
 }
@@ -81,4 +124,59 @@
 
 @media (prefers-reduced-motion: reduce) {
   .categoryEnter { animation: none; }
+}
+
+.carouselPage {
+  position: absolute;
+  left: max(150px, calc(32.6% - 440px));
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.carouselStage {
+  position: relative;
+  width: 100%;
+  height: min(912px, calc(100dvh - 120px));
+}
+
+@media (max-width: 700px) {
+  .carouselPage {
+    left: 20px;
+    right: 20px;
+    top: 260px;
+    transform: none;
+  }
+  .carouselStage { height: max(240px, calc(100dvh - 300px)); }
+}
+
+/* TVC carousel play icons: each card's local origin is its image center. */
+.carouselStage :global(.circular-carousel__card)::before,
+.carouselStage :global(.circular-carousel__card)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) translateZ(2px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.carouselStage :global(.circular-carousel__card)::before {
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.carouselStage :global(.circular-carousel__card)::after {
+  left: 2px;
+  width: 18px;
+  height: 24px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translate(-50%, -50%) translateZ(3px);
 }

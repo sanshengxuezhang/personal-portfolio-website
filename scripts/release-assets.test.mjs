@@ -40,10 +40,12 @@ test('3D scenes, textures, shader masks, About icons and font licenses remain', 
   for (const url of urls) assert.ok(included.has(url), url)
 })
 
-test('excluded source videos still exist; included files meet the 25 MiB single-file budget', () => {
+test('excluded source videos still exist; the ECS video is the only asset above the former Pages budget', () => {
   for (const url of ['/10月3日(8)-smooth.mp4', '/projects/k1/video/K1-7.12(2).mp4', '/projects/v3/viede/V3 video_x264.mp4']) {
     assert.ok(!included.has(url), url)
     assert.ok(fs.existsSync('public' + url), 'Original must stay: ' + url)
   }
-  assert.deepEqual(report.over25MiB, [])
+  // ECS deployment accepts the original F1 video; do not recompress it just for the former Pages limit.
+  assert.ok(included.has('/Playground/TVC短视频/F1耳机-poster.webp'))
+  assert.deepEqual(report.over25MiB.map(item => item.url), ['/Playground/TVC短视频/F1耳机.mp4'])
 })
