@@ -11,11 +11,11 @@
   {
     "id": "TG01 (5)",
     "group": "TG01",
-    "img": "/Playground/渲染拍摄/TG01 (5).webp",
-    "ratio": 1.351400730816078,
+    "img": "/Playground/渲染拍摄/TG01-video-lossless.webp",
+    "ratio": 1.353562005277045,
     "alt": "TG01 (5)",
-    "thumbnail": "/Playground/渲染拍摄/previews/TG01 (5).ac11a728bc1f-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(5).ac11a728bc1f-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(5).ac11a728bc1f-1280.webp 1280w"
+    "thumbnail": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-640.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-video-lossless.c137cb4f4daf-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-video-lossless.c137cb4f4daf-758.webp 758w"
   },
   {
     "id": "TG01 (3)",
@@ -29,11 +29,11 @@
   {
     "id": "TG01 (6)",
     "group": "TG01",
-    "img": "/Playground/渲染拍摄/TG01 (6).webp",
-    "ratio": 1.4046296296296297,
+    "img": "/Playground/渲染拍摄/TG01-6-video-v3-lossless.webp",
+    "ratio": 1.4111111111111112,
     "alt": "TG01 (6)",
-    "thumbnail": "/Playground/渲染拍摄/previews/TG01 (6).0a226d836c94-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(6).0a226d836c94-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(6).0a226d836c94-1080.webp 1080w"
+    "thumbnail": "/Playground/渲染拍摄/previews/TG01-6-video-v3-lossless.0297bd4eb235-640.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-6-video-v3-lossless.0297bd4eb235-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-6-video-v3-lossless.0297bd4eb235-720.webp 720w"
   },
   {
     "id": "TG01 (4)",

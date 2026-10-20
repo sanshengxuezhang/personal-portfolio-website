@@ -15,8 +15,6 @@
   line-height: 1.3;
   pointer-events: auto; /* 父级覆盖层为 pointer-events:none，这里开启交互 */
   cursor: pointer;
-  filter: blur(0px); /* 默认无模糊 */
-  transition: filter 0.2s ease, color 0.2s ease;
 }
 
 /* 激活项：白色 + 箭头，箭头与文字一体、紧贴文字左侧 */
@@ -28,8 +26,9 @@
   content: '→ ';
 }
 
-/* 悬浮导航栏时，非激活项加高斯模糊 */
+/* 即时更新导航状态，避免跨页面挂载时重播颜色和模糊过渡。 */
 .linkBlur {
+  color: rgba(255, 255, 255, 0.3);
   filter: blur(2px);
 }
 

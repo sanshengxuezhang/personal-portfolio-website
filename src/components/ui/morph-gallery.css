@@ -2,11 +2,12 @@
 .morph-gallery__canvas, .morph-gallery__fallback { position: absolute; inset: 0 0 100px; display: block; width: 100%; height: calc(100% - 100px); object-fit: contain; }
 .morph-gallery__fallback { transition: opacity 700ms; }
 .morph-gallery__shade { display: none; }
-.morph-gallery__arrow { position: absolute; top: 50%; z-index: 10; display: grid; place-items: center; width: 44px; height: 44px; transform: translateY(-50%); border: 1px solid #fff3; border-radius: 50%; background: #ffffff1a; color: white; backdrop-filter: blur(12px); cursor: pointer; transition: background 200ms; }
+.morph-gallery__arrow { position: absolute; top: var(--morph-arrow-top, 50%); z-index: 10; display: grid; place-items: center; width: 74.36px; height: 74.36px; transform: translateY(-50%); border: 1px solid #fff3; border-radius: 50%; background: #ffffff1a; color: white; backdrop-filter: blur(12px); cursor: pointer; transition: background 200ms; }
+.morph-gallery__arrow svg { width: 33.8px; height: 33.8px; }
 .morph-gallery__arrow:hover { background: #ffffff40; }
 .morph-gallery__arrow:disabled { pointer-events: none; opacity: .25; }
-.morph-gallery__previous { left: 32px; }
-.morph-gallery__next { right: 32px; }
+.morph-gallery__previous { left: clamp(32px, 13%, 260px); }
+.morph-gallery__next { right: clamp(32px, 13%, 260px); }
 .morph-gallery__strip { position: absolute; inset: auto 0 32px; z-index: 10; display: flex; gap: 8px; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 0 0 10px; overflow-x: auto; list-style: none; scrollbar-color: #ffffff4d #ffffff1a; scrollbar-width: thin; }
 .morph-gallery__item { flex-shrink: 0; list-style: none; }
 .morph-gallery__thumb { display: block; cursor: pointer; overflow: hidden; border: 2px solid transparent; border-radius: 4px; background: transparent; padding: 0; opacity: .55; transition: opacity 200ms, border-color 200ms; }
@@ -17,3 +18,7 @@
 .morph-gallery__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 640px) { .morph-gallery__previous { left: 12px; } .morph-gallery__next { right: 12px; } .morph-gallery__strip { bottom: 16px; } .morph-gallery__thumb-image { width: 56px !important; height: 38px !important; } }
 @media (prefers-reduced-motion: reduce) { .morph-gallery__fallback { transition: none; } }
+
+.morph-gallery__original { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 40px; background: rgba(0,0,0,.94); cursor: zoom-out; }
+.morph-gallery__original img { display: block; max-width: 100%; max-height: calc(100dvh - 80px); width: auto; height: auto; object-fit: contain; cursor: default; }
+.morph-gallery__original-close { position: absolute; top: 16px; right: 24px; border: 0; background: transparent; color: white; font-size: 36px; cursor: pointer; }

@@ -5,6 +5,8 @@ import ProjectDetail from './components/ProjectDetail/ProjectDetail'
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 import AboutPage from './components/AboutPage/AboutPage'
 import PlaygroundPage from './components/PlaygroundPage/PlaygroundPage'
+import { ContactActiveContext } from './components/NavMenu/NavMenu'
+import { preserveCardSwapOrientation } from './components/CardSwap/CardSwap'
 import useVideoScroll from './hooks/useVideoScroll'
 import usePageVisible from './hooks/usePageVisible'
 import { PROJECTS } from './data/projects'
@@ -119,6 +121,7 @@ function App() {
   // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
   // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
+    if (item === 'PLAYGROUND') preserveCardSwapOrientation()
     if (item === 'CONTACT') {
       setBadgeMounted(true)
       setBadgeVisible((v) => !v)
@@ -147,6 +150,7 @@ function App() {
   }
 
   return (
+    <ContactActiveContext.Provider value={badgeVisible}>
     <div
       style={{
         position: 'relative',
@@ -225,6 +229,7 @@ function App() {
         </div>
       )}
     </div>
+    </ContactActiveContext.Provider>
   )
 }
 

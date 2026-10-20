@@ -24,6 +24,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     const identityCards = [...(page?.parentElement.querySelectorAll('header img[src^="/卡片/"]') || [])]
     const header = page?.parentElement.querySelector('header')
     const scrollLabel = header?.querySelector(':scope > span:last-child')
+    const heading = page?.querySelector('h1')
     if (!page || !wall || !menu) return
     const align = () => {
       const menuBounds = menu.getBoundingClientRect()
@@ -31,7 +32,8 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
       const top = menuBounds.bottom - pageBounds.top + 90
       wall.style.setProperty('--wall-top', `${top}px`)
       page.style.setProperty('--intro-right-edge', `${menuBounds.right - pageBounds.left}px`)
-      if (identityCards.length) page.style.setProperty('--intro-left-edge', `${Math.max(...identityCards.map((card) => card.getBoundingClientRect().right)) - pageBounds.left}px`)
+      if (heading) page.style.setProperty('--intro-heading-width', `${heading.getBoundingClientRect().width}px`)
+
       if (identityCards.length && scrollLabel) {
         const cardBottom = Math.max(...identityCards.map((card) => card.getBoundingClientRect().bottom))
         page.style.setProperty('--intro-center-y', `${(cardBottom + scrollLabel.getBoundingClientRect().top) / 2 - pageBounds.top}px`)
@@ -42,6 +44,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     ;[page, menu].forEach((element) => observer.observe(element))
     identityCards.forEach((card) => observer.observe(card))
     if (scrollLabel) observer.observe(scrollLabel)
+    if (heading) observer.observe(heading)
     return () => observer.disconnect()
   }, [])
 
@@ -125,9 +128,15 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
   return (
     <div ref={pageRef} className={`${styles.root} ${showIntro ? '' : styles.noIntro} ${className}`}>
       {showIntro && <aside className={styles.intro} aria-label="工作图片简介">
-        <h1>让产品质感可见，让品牌价值被理解。</h1>
-        <p className={styles.skills}>C4D / Octane · 摄影 / 精修 · AIGC</p>
-        <p>基于十年的设计经验，我从产品特点与品牌定位出发，通过光影、材质、构图和场景，把产品卖点转化为直观、有吸引力的视觉表达。这里收录了我的 C4D + Octane 渲染、摄影精修与 AI 创作，涵盖产品质感、结构细节及使用场景的呈现，为新品发布、电商展示与品牌传播提供视觉支持。</p>
+        <div className={styles.introHeading}>
+          <h1>让产品质感可见，让品牌价值被理解。</h1>
+        </div>
+        <p>从产品特点与品牌定位出发，通过光影、材质、构图和场景，把产品卖点转化为直观、有吸引力的<span className={styles.keepTogether}>视觉表达。</span>这里收录了我的 C4D + Octane 渲染、摄影精修与 AI 创作，涵盖产品质感、结构细节及使用场景的呈现，为新品发布、电商展示与品牌传播提供视觉支持。</p>
+        <p className={styles.skills}>
+            <span>C4D / Octane</span>
+            <span>摄影 / 精修</span>
+            <span>AIGC</span>
+          </p>
       </aside>}
       <div className={styles.scroll}>
         {/* 沿用原图片墙的左边界。 */}

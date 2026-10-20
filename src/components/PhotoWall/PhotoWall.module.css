@@ -2,21 +2,26 @@
 .scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 1; }
 .wall { position: absolute; left: calc(32.6% - 190px); right: 20px; top: var(--wall-top, 280px); padding-bottom: 40px; }
 .intro {
+  --intro-title-size: clamp(24px, 1.1cqw, 34px);
   position: absolute;
-  left: var(--intro-left-edge, 140px);
+  left: 40px;
   top: var(--intro-center-y, 50%);
   transform: translateY(-50%);
-  width: min(420px, 16cqw);
+  width: calc(var(--intro-right-edge, 300px) - 40px);
   z-index: 2;
   color: #fff;
   pointer-events: auto;
 }
+.introHeading {
+  width: fit-content;
+  max-width: 100%;
+}
 .intro h1 {
   margin: 0 0 24px;
-  font-size: clamp(18px, 0.86cqw, 26px);
+  font-size: var(--intro-title-size);
   font-weight: 600;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: normal;
 }
 .intro p {
   margin: 0;
@@ -24,13 +29,21 @@
   font-size: clamp(13px, 0.64cqw, 18px);
   line-height: 1.4;
 }
+.intro .keepTogether {
+  white-space: nowrap;
+}
 .intro .skills {
-  margin: 0 0 24px;
+  /* Optical alignment: compensate for the heading’s full-width final punctuation. */
+  width: calc(var(--intro-heading-width, 100%) - var(--intro-title-size) * 0.5);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 0;
   font-size: clamp(13px, 0.64cqw, 18px);
   color: rgba(255, 255, 255, 0.3);
 }
+.skills span { white-space: nowrap; }
 @media (min-width: 521px) and (max-width: 1440px) {
-  .intro { width: 220px; }
   .intro h1 { white-space: normal; }
   .wall { left: calc(13.7% - 40px + 260px); }
 }

@@ -5,7 +5,6 @@
   background: #000;
   container-type: inline-size;
   pointer-events: auto;
-  animation: sectionFadeIn 400ms ease;
 }
 
 @keyframes sectionFadeIn {
@@ -79,6 +78,7 @@
 }
 
 .illustrationPage {
+  --morph-arrow-top: calc(50dvh - 180px);
   position: absolute;
   left: calc(32.6% - 190px);
   right: 20px;
@@ -88,7 +88,7 @@
 }
 
 @media (max-width: 700px) {
-  .illustrationPage { left: 20px; top: 220px; bottom: 20px; }
+  .illustrationPage { --morph-arrow-top: 50%; left: 20px; top: 220px; bottom: 20px; }
 }
 
 .page .videoPage {
@@ -201,4 +201,15 @@
   background: #fff;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   transform: translate(-50%, -50%) translateZ(3px);
+}
+
+.visualCategories {
+  position: absolute;
+  left: calc(13.7% - 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+@media (max-width: 700px) {
+  .visualCategories { left: 20px; top: 200px; transform: none; }
 }

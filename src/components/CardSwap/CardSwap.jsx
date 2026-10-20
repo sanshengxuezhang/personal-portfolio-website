@@ -19,16 +19,39 @@ const TWO_PI = Math.PI * 2
 const FACES = 4 // 四面转筒
 const PANEL_W_FALLBACK = 64 // 测量前的兜底卡宽（px）；实际卡宽由 CSS 高度 + 104:245 比例决定
 const BASE_STEP = TWO_PI / FACES // 相邻面板夹角 = 90°
+const instances = new Set()
+let navigationAngle = 0
+export function preserveCardSwapOrientation() {
+  const visible = [...instances].find(instance => instance.element?.checkVisibility({ visibilityProperty: true }))
+  if (visible) navigationAngle = visible.getAngle()
+  instances.forEach(instance => instance.setAngle(navigationAngle))
+}
 
 export default function CardSwap({ cards = [], hoverCards = [], onClick, className = '' }) {
   const [hovered, setHovered] = useState(false)
   const cardRefs = useRef([])
-  const targetRef = useRef(0) // 滚轮累计的目标角（弧度）
-  const angleRef = useRef(0) // 当前展示角（弹簧跟随 target）
+  const targetRef = useRef(navigationAngle) // 滚轮累计的目标角（弧度）
+  const angleRef = useRef(navigationAngle) // 当前展示角（弹簧跟随 target）
   const velocityRef = useRef(0) // 弹簧速度（惯性，带轻微过冲）
   const rafRef = useRef(null)
   const snapTimerRef = useRef(null)
   const radiusRef = useRef(PANEL_W_FALLBACK / 2) // 面板到转轴距离 = 卡宽/2（横截面正方形），随卡宽响应式更新
+  const stageRef = useRef(null)
+  useEffect(() => {
+    const instance = {
+      element: stageRef.current,
+      getAngle: () => angleRef.current,
+      setAngle: angle => {
+        targetRef.current = angle
+        angleRef.current = angle
+        velocityRef.current = 0
+        if (snapTimerRef.current != null) clearTimeout(snapTimerRef.current)
+        apply()
+      },
+    }
+    instances.add(instance)
+    return () => instances.delete(instance)
+  }, [])
 
   // 相邻面交替人物/文字：人物↔文字↔人物↔文字，任何转角处都是一面文字 + 一面人物。
   // 悬浮时整体切换为蓝色版本（人物蓝 / 文字蓝），悬浮 + 滚轮时同样生效。
@@ -128,6 +151,7 @@ export default function CardSwap({ cards = [], hoverCards = [], onClick, classNa
 
   return (
     <div
+      ref={stageRef}
       className={`${styles.stage} ${className}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

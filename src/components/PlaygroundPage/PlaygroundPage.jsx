@@ -3,6 +3,7 @@ import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import AccordionGallery from '../AccordionGallery/AccordionGallery'
 import CircularCarousel from '../CircularCarousel/CircularCarousel'
+import JellyRadio from '../JellyRadio/JellyRadio'
 import Particles from '../Particles/Particles'
 import SplineScene from '../SplineScene/SplineScene'
 import PhotoWall from '../PhotoWall/PhotoWall'
@@ -95,9 +96,22 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
-        leftLabel={category ? '' : 'PLAYGROUND'}
+        leftLabel={category === 'TVC/短视频' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
       />
-      <NavMenu className={styles.nav} onNavigate={handleNavigate} onWork={onBack} />
+      {(category === '摄影' || category === '插画') && (
+        <div className={styles.visualCategories}>
+          <JellyRadio
+            items={['摄影', '插画']}
+            value={category}
+            onChange={setCategory}
+            orientation="vertical"
+            ariaLabel="作品分类"
+            size="md"
+            gap={8}
+          />
+        </div>
+      )}
+      <NavMenu className={styles.nav} activeItem="PLAYGROUND" onNavigate={handleNavigate} onWork={onBack} />
       {category === '插画' ? (
         <main className={`${styles.illustrationPage} ${styles.categoryEnter}`}>
           <MorphGallery items={ILLUSTRATIONS} height="100%" />

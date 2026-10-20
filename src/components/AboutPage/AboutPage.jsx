@@ -100,7 +100,7 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
         onToggleAudio={onToggleAudio}
         leftLabel="ABOUT"
       />
-      <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
+      <NavMenu className={styles.nav} activeItem="ABOUT" onNavigate={onNavigate} onWork={onBack} />
 
       <div className={styles.container}>
         {/* 姓名 + 职位 */}

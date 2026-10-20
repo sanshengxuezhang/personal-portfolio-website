@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import "./morph-gallery.css"
 
 /**
@@ -271,6 +272,29 @@ export default function MorphGallery({
   const [generation, setGeneration] = React.useState(0)
   const [reduced, setReduced] = React.useState(false)
   const [paused, setPaused] = React.useState(false)
+  const [originalSrc, setOriginalSrc] = React.useState<string | null>(null)
+  const [zoom, setZoom] = React.useState(1)
+  const [maxZoom, setMaxZoom] = React.useState(1)
+  const [pan, setPan] = React.useState({ x: 0, y: 0 })
+  const originalRef = React.useRef<HTMLImageElement | null>(null)
+  const dragRef = React.useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
+  const previousView = React.useRef<{ zoom: number; pan: { x: number; y: number } } | null>(null)
+  React.useEffect(() => {
+    setZoom(1)
+    setMaxZoom(1)
+    setPan({ x: 0, y: 0 })
+    dragRef.current = null
+    previousView.current = null
+  }, [originalSrc])
+  React.useEffect(() => { if (zoom <= 1) setPan({ x: 0, y: 0 }) }, [zoom])
+  React.useEffect(() => {
+    if (!originalSrc) return
+    const close = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.stopPropagation(); setOriginalSrc(null) }
+    }
+    document.addEventListener('keydown', close, true)
+    return () => document.removeEventListener('keydown', close, true)
+  }, [originalSrc])
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -450,8 +474,7 @@ export default function MorphGallery({
         // the whole first impression.
         let running = false
         let refused = 0
-        await Promise.all(
-          items.map((item, i) =>
+        const upload = (item: (typeof items)[number], i: number) =>
             loadImage(item.src).then(
               (img) => {
                 if (disposed) return
@@ -480,9 +503,12 @@ export default function MorphGallery({
                 refused += 1
                 if (refused === items.length && !disposed) setFailed(true)
               },
-            ),
-          ),
-        )
+            )
+        await upload(items[active], active)
+        for (let offset = 1; offset < items.length && !disposed; offset++) {
+          const i = (active + offset) % items.length
+          await upload(items[i], i)
+        }
       } catch {
         // No WebGL, or a driver that refused the program. Either way: show the
         // pictures without the morph rather than showing nothing.
@@ -523,8 +549,16 @@ export default function MorphGallery({
 
   // ---- pointer and keyboard ------------------------------------------------
   const swipe = React.useRef<number | null>(null)
+  const imagePress = React.useRef<{ x: number; y: number } | null>(null)
+  const openOriginal = (e: React.MouseEvent) => {
+    const press = imagePress.current
+    imagePress.current = null
+    if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) return
+    if (items[active]) setOriginalSrc(items[active].src)
+  }
   const onPointerDown = (e: React.PointerEvent) => {
     swipe.current = e.clientX
+    imagePress.current = { x: e.clientX, y: e.clientY }
   }
   const onPointerUp = (e: React.PointerEvent) => {
     const startX = swipe.current
@@ -543,6 +577,27 @@ export default function MorphGallery({
     }
   }
 
+  const wheelState = React.useRef({ total: 0, lastEvent: 0, lockedUntil: 0 })
+  const onWheel = (e: React.WheelEvent<HTMLElement>) => {
+    if (originalSrc || e.ctrlKey || items.length < 2 || (e.target as Element).closest('.morph-gallery__strip')) return
+    const now = performance.now()
+    const state = wheelState.current
+    const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
+    const pixels = delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? e.currentTarget.clientHeight : 1)
+    if (now < state.lockedUntil) {
+      state.total = 0
+      state.lastEvent = now
+      return
+    }
+    if (now - state.lastEvent > 200 || Math.sign(pixels) !== Math.sign(state.total)) state.total = 0
+    state.lastEvent = now
+    state.total += pixels
+    if (Math.abs(state.total) < 40) return
+    go(active + Math.sign(state.total))
+    state.total = 0
+    state.lockedUntil = now + (reduced ? 500 : Math.max(duration, 600))
+  }
+
   const atStart = !loop && active === 0
   const atEnd = !loop && active === items.length - 1
   const current = items[active]
@@ -558,6 +613,7 @@ export default function MorphGallery({
       aria-label="插画画廊"
       tabIndex={0}
       onKeyDown={onKeyDown}
+      onWheel={onWheel}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onMouseEnter={() => setPaused(true)}
@@ -573,15 +629,29 @@ export default function MorphGallery({
             src={item.src}
             alt={item.alt ?? ""}
             className="morph-gallery__fallback"
-            style={{ maxWidth: "none", opacity: i === active ? 1 : 0 }}
+            onClick={openOriginal}
+            style={{ cursor: 'zoom-in', maxWidth: "none", opacity: i === active ? 1 : 0, pointerEvents: i === active ? 'auto' : 'none' }}
             aria-hidden={i !== active}
           />
         ))
       ) : (
+        <>
+        {!ready && items[active] && (
+          <img
+            src={items[active].thumb || items[active].src}
+            alt={items[active].alt ?? ''}
+            className="morph-gallery__fallback"
+            fetchPriority="high"
+            onClick={openOriginal}
+            style={{ cursor: 'zoom-in' }}
+          />
+        )}
         <canvas
           ref={canvasRef}
           className="morph-gallery__canvas"
+          onClick={openOriginal}
           style={{
+            cursor: 'zoom-in',
             // Nothing is on the canvas until the textures land; fading it in
             // avoids a black flash on a slow connection.
             opacity: ready ? 1 : 0,
@@ -589,6 +659,7 @@ export default function MorphGallery({
           }}
           aria-hidden="true"
         />
+        </>
       )}
 
       <div
@@ -654,6 +725,52 @@ export default function MorphGallery({
         </ul>
       )}
 
+      {originalSrc && createPortal(
+        <div className="morph-gallery__original" role="dialog" aria-modal="true" aria-label="插画原图"
+          onPointerDown={e => e.stopPropagation()}
+          onPointerUp={e => e.stopPropagation()}
+          onWheel={e => {
+            e.stopPropagation()
+            setZoom(z => Math.min(Math.max(z * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 1), maxZoom))
+          }}
+          onClick={() => setOriginalSrc(null)}>
+          <button type="button" autoFocus className="morph-gallery__original-close" aria-label="关闭原图"
+            onClick={() => setOriginalSrc(null)}>×</button>
+          <img ref={originalRef} src={originalSrc} alt={current?.alt ?? '插画原图'} draggable={false}
+            style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, cursor: zoom > 1 ? 'grab' : 'zoom-in', touchAction: 'none' }}
+            onLoad={e => {
+              const img = e.currentTarget
+              setMaxZoom(Math.max(1, img.naturalWidth / img.offsetWidth, img.naturalHeight / img.offsetHeight))
+            }}
+            onPointerDown={e => {
+              e.stopPropagation()
+              if (zoom <= 1 || e.button !== 0) return
+              e.preventDefault()
+              e.currentTarget.setPointerCapture(e.pointerId)
+              dragRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y }
+            }}
+            onPointerMove={e => {
+              const drag = dragRef.current
+              if (drag) setPan({ x: drag.panX + e.clientX - drag.x, y: drag.panY + e.clientY - drag.y })
+            }}
+            onPointerUp={e => { e.stopPropagation(); dragRef.current = null }}
+            onPointerCancel={() => { dragRef.current = null }}
+            onClick={e => e.stopPropagation()}
+            onDoubleClick={e => {
+              e.stopPropagation()
+              dragRef.current = null
+              if (previousView.current) {
+                setZoom(previousView.current.zoom)
+                setPan(previousView.current.pan)
+                previousView.current = null
+              } else {
+                previousView.current = { zoom, pan: { ...pan } }
+                setZoom(maxZoom)
+                setPan({ x: 0, y: 0 })
+              }
+            }} />
+        </div>, document.body
+      )}
       <span className="morph-gallery__sr" aria-live="polite">
         {current ? current.alt ?? "Image " + (active + 1) : ""}
         {" — "}

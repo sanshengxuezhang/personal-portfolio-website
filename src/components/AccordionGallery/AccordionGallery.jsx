@@ -44,6 +44,7 @@ const AccordionGallery = ({
   const tlRef = useRef(null);
   const firstRunRef = useRef(true);
   const mediaSizeRef = useRef(320);
+  const layoutRef = useRef(null);
 
   const vertical = orientation === 'vertical';
   const count = items.length;
@@ -79,6 +80,10 @@ const AccordionGallery = ({
       const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
       const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
       const mediaSize = mediaSizeRef.current;
+      const total = Math.max(120, (vertical ? rootRef.current.clientHeight : rootRef.current.clientWidth) - gap * (count - 1));
+      const expandedFont = Math.min(62.4, Math.max(15.6, total * r * 0.13));
+      const narrowFont = Math.min(62.4, Math.max(15.6, total * (1 - r) / Math.max(1, count - 1) * 0.13));
+      rootRef.current.style.setProperty('--ag-label-size', `${expandedFont}px`);
 
       tlRef.current?.kill();
       const dur = animate && !prefersReduced ? duration : 0;
@@ -93,6 +98,7 @@ const AccordionGallery = ({
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
 
         tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        tl.to(panel.querySelector('.ag-panel__text'), { scale: isActive ? 1 : narrowFont / expandedFont, duration: dur, ease }, 0);
 
         if (media) {
           const drift = Math.max(-1.5, Math.min(1.5, active - i));
@@ -128,9 +134,11 @@ const AccordionGallery = ({
       tilt,
       parallax,
       grayscale,
-      prefersReduced
+      prefersReduced,
+      gap
     ]
   );
+  layoutRef.current = applyLayout;
 
   useEffect(() => {
     const el = rootRef.current;
@@ -150,14 +158,14 @@ const AccordionGallery = ({
       const imageHeight = Math.ceil(stacked ? size : rect.height);
       setImageBox(previous => previous?.width === width && previous?.height === imageHeight
         ? previous : { width, height: imageHeight });
-      applyLayout(!firstRunRef.current);
+      layoutRef.current?.(false);
     };
 
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [applyLayout, gap, count, expandRatio, vertical]);
+  }, [gap, count, expandRatio, vertical]);
 
   useEffect(() => {
     applyLayout(!firstRunRef.current);
@@ -203,7 +211,7 @@ const AccordionGallery = ({
   return (
     <div
       ref={rootRef}
-      className={`accordion-gallery${vertical ? ' accordion-gallery--vertical' : ''}${className ? ` ${className}` : ''}`}
+      className={`accordion-gallery${vertical ? ' accordion-gallery--vertical' : ''}${!grayscale ? ' accordion-gallery--color' : ''}${className ? ` ${className}` : ''}`}
       style={{
         '--ag-accent': accentColor,
         '--ag-overlay': overlayColor,
