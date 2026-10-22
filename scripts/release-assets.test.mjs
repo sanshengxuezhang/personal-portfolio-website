@@ -25,7 +25,7 @@ test('every photo original, responsive preview and gallery cover is retained', (
     ...read('src/components/PlaygroundPage/covers.json'),
   ]
   for (const item of photos) {
-    const urls = [item.img, item.full, item.thumbnail,
+    const urls = [item.img, item.full, item.thumbnail, item.animationPoster,
       ...(item.srcSet || '').split(', ').filter(Boolean).map(value => value.replace(/ \d+w$/, ''))].filter(Boolean)
     for (const url of urls) assert.ok(included.has(decodeURI(url)), url)
   }

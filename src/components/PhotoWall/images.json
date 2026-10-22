@@ -11,11 +11,13 @@
   {
     "id": "TG01 (5)",
     "group": "TG01",
-    "img": "/Playground/渲染拍摄/TG01-video-lossless.webp",
+    "img": "/Playground/渲染拍摄/TG01-5-video-rgb-lossless.webp",
     "ratio": 1.353562005277045,
     "alt": "TG01 (5)",
-    "thumbnail": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-video-lossless.c137cb4f4daf-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-video-lossless.c137cb4f4daf-758.webp 758w"
+    "thumbnail": "/Playground/渲染拍摄/TG01-5-video-rgb-lossless.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/TG01-5-video-rgb-lossless.webp 758w",
+    "useOriginalPreview": true,
+    "animationPoster": "/Playground/渲染拍摄/previews/TG01-5-video-rgb-lossless.e41857e8cdf6-poster.webp"
   },
   {
     "id": "TG01 (3)",
@@ -29,11 +31,13 @@
   {
     "id": "TG01 (6)",
     "group": "TG01",
-    "img": "/Playground/渲染拍摄/TG01-6-video-v4-lossless.webp",
+    "img": "/Playground/渲染拍摄/TG01-6-video-rgb-q92.webp",
     "ratio": 1.4027777777777777,
     "alt": "TG01 (6)",
-    "thumbnail": "/Playground/渲染拍摄/previews/TG01-6-video-v4-lossless.75b8af493359-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-6-video-v4-lossless.75b8af493359-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01-6-video-v4-lossless.75b8af493359-720.webp 720w"
+    "thumbnail": "/Playground/渲染拍摄/TG01-6-video-rgb-q92.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/TG01-6-video-rgb-q92.webp 720w",
+    "useOriginalPreview": true,
+    "animationPoster": "/Playground/渲染拍摄/previews/TG01-6-video-rgb-q92.ea65a2026eed-poster.webp"
   },
   {
     "id": "TG01 (4)",
@@ -70,6 +74,28 @@
     "alt": "TG01 (8)",
     "thumbnail": "/Playground/渲染拍摄/previews/TG01 (8).9aed324a52ad-640.webp",
     "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(8).9aed324a52ad-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/TG01%20(8).9aed324a52ad-1280.webp 1280w"
+  },
+  {
+    "id": "F2-1",
+    "group": "F2",
+    "img": "/Playground/渲染拍摄/F2-1-video-rgb-q92.webp",
+    "ratio": 1.3305555555555555,
+    "alt": "F2 产品动态展示",
+    "useOriginalPreview": true,
+    "thumbnail": "/Playground/渲染拍摄/F2-1-video-rgb-q92.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/F2-1-video-rgb-q92.webp 720w",
+    "animationPoster": "/Playground/渲染拍摄/previews/F2-1-video-rgb-q92.ed283e237394-poster.webp"
+  },
+  {
+    "id": "F2-2",
+    "group": "F2",
+    "img": "/Playground/渲染拍摄/F2-2-video-rgb-q96.webp",
+    "ratio": 1.3333333333333333,
+    "alt": "F2 产品动态展示 2",
+    "useOriginalPreview": true,
+    "thumbnail": "/Playground/渲染拍摄/F2-2-video-rgb-q96.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/F2-2-video-rgb-q96.webp 720w",
+    "animationPoster": "/Playground/渲染拍摄/previews/F2-2-video-rgb-q96.dd6e4d7a0aff-poster.webp"
   },
   {
     "id": "H26 (1)",
@@ -200,11 +226,13 @@
   {
     "id": "K1 (2)",
     "group": "K1",
-    "img": "/Playground/渲染拍摄/K1-2-video-v2-lossless.webp",
+    "img": "/Playground/渲染拍摄/K1-2-video-rgb-q92.webp",
     "ratio": 1.7777777777777777,
     "alt": "K1 (2)",
-    "thumbnail": "/Playground/渲染拍摄/previews/K1-2-video-v2-lossless.327c37b2bbb6-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/K1-2-video-v2-lossless.327c37b2bbb6-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/K1-2-video-v2-lossless.327c37b2bbb6-720.webp 720w"
+    "thumbnail": "/Playground/渲染拍摄/K1-2-video-rgb-q92.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/K1-2-video-rgb-q92.webp 720w",
+    "useOriginalPreview": true,
+    "animationPoster": "/Playground/渲染拍摄/previews/K1-2-video-rgb-q92.2fcdd49cd788-poster.webp"
   },
   {
     "id": "K1 (3)",
@@ -218,11 +246,13 @@
   {
     "id": "K1 (6)",
     "group": "K1",
-    "img": "/Playground/渲染拍摄/K1 (6).webp",
-    "ratio": 1.4151685393258426,
+    "img": "/Playground/渲染拍摄/K1-6-video-rgb-q92.webp",
+    "ratio": 1.3333333333333333,
     "alt": "K1 (6)",
-    "thumbnail": "/Playground/渲染拍摄/previews/K1 (6).b3920b708033-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/K1%20(6).b3920b708033-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/K1%20(6).b3920b708033-1280.webp 1280w"
+    "thumbnail": "/Playground/渲染拍摄/K1-6-video-rgb-q92.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/K1-6-video-rgb-q92.webp 720w",
+    "useOriginalPreview": true,
+    "animationPoster": "/Playground/渲染拍摄/previews/K1-6-video-rgb-q92.2b096c58dcdf-poster.webp"
   },
   {
     "id": "V1 (1)",
@@ -450,6 +480,17 @@
     "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/H25%20(8).1c78b6ebee50-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/H25%20(8).1c78b6ebee50-1280.webp 1280w"
   },
   {
+    "id": "H12-2",
+    "group": "H12",
+    "img": "/Playground/渲染拍摄/H12-2-video-rgb-q93.webp",
+    "ratio": 1.3333333333333333,
+    "alt": "H12 产品动态展示 2",
+    "useOriginalPreview": true,
+    "thumbnail": "/Playground/渲染拍摄/H12-2-video-rgb-q93.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/H12-2-video-rgb-q93.webp 720w",
+    "animationPoster": "/Playground/渲染拍摄/previews/H12-2-video-rgb-q93.be6c05998c80-poster.webp"
+  },
+  {
     "id": "h23 (1)",
     "group": "H23",
     "img": "/Playground/渲染拍摄/h23 (1).webp",
@@ -659,11 +700,13 @@
   {
     "id": "H31 (4)",
     "group": "H31",
-    "img": "/Playground/渲染拍摄/H31 (4).webp",
-    "ratio": 1.5695807314897412,
+    "img": "/Playground/渲染拍摄/H31-1-video-rgb-q96.webp",
+    "ratio": 1.3333333333333333,
     "alt": "H31 (4)",
-    "thumbnail": "/Playground/渲染拍摄/previews/H31 (4).24cfe1ab6fb5-640.webp",
-    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/H31%20(4).24cfe1ab6fb5-640.webp 640w, /Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/previews/H31%20(4).24cfe1ab6fb5-1280.webp 1280w"
+    "thumbnail": "/Playground/渲染拍摄/H31-1-video-rgb-q96.webp",
+    "srcSet": "/Playground/%E6%B8%B2%E6%9F%93%E6%8B%8D%E6%91%84/H31-1-video-rgb-q96.webp 720w",
+    "useOriginalPreview": true,
+    "animationPoster": "/Playground/渲染拍摄/previews/H31-1-video-rgb-q96.63d5d71f00b4-poster.webp"
   },
   {
     "id": "H33 (2)",

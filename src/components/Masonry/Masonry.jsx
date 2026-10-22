@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
+import manageAnimatedImages from './animatedImages'
 import styles from './Masonry.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -25,6 +26,7 @@ export default function Masonry({
   zoomOnHover = false,
   zoomScale = 1.2,
   onItemClick = null,
+  animationsPaused = false,
 }) {
   const containerRef = useRef(null)
   const enteredRef = useRef(false)
@@ -61,6 +63,8 @@ export default function Masonry({
     if (containerRef.current) ro.observe(containerRef.current)
     return () => ro.disconnect()
   }, [items, columns])
+
+  useEffect(() => manageAnimatedImages(containerRef.current, animationsPaused), [layout, animationsPaused])
 
   // 入场动画：仅首次布局完成后播一次；之后 resize 触发重算布局不再重播。
   useGSAP(() => {
@@ -126,8 +130,11 @@ export default function Masonry({
             ) : (
               <img
                 className={styles.media}
-                src={item.thumbnail || item.img}
-                srcSet={item.srcSet}
+                src={item.animationPoster || item.thumbnail || item.img}
+                srcSet={item.animationPoster ? undefined : item.srcSet}
+                data-animation-src={item.animationPoster ? item.thumbnail || item.img : undefined}
+                data-animation-srcset={item.animationPoster ? item.srcSet : undefined}
+                data-poster={item.animationPoster}
                 sizes={item.srcSet ? `${Math.ceil(p.w)}px` : undefined}
                 alt={item.alt || ''}
                 loading={item.thumbnail && i < 5 ? 'eager' : 'lazy'}

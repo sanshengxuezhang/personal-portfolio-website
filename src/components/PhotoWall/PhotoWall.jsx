@@ -151,6 +151,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
             zoomOnHover
             zoomScale={1.2}
             onItemClick={setActiveItem}
+            animationsPaused={!!activeItem}
           />
         </div>
       </div>

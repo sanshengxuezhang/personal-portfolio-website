@@ -19,18 +19,50 @@ const check = process.argv.includes('--check')
 const sizes = covers ? [640, 1280, 1920] : [640, 1280]
 sharp.cache({ memory: 64 })
 
+function assertAnimationSize(metadata, byteLength, label) {
+  if ((metadata.pages || 1) < 2) return
+  const durationMs = (metadata.delay || []).reduce((total, delay) => total + delay, 0)
+  const limitMiB = durationMs > 10000 ? 15 : 6
+  if (byteLength > limitMiB * 1024 * 1024) {
+    throw new Error(`Animation exceeds ${limitMiB} MiB (${durationMs} ms): ${label}`)
+  }
+}
+
 async function processImage(item, index, outputUrl, totals) {
   const output = path.join(root, 'public', outputUrl)
   const source = path.join(root, 'public', item.img)
   const bytes = await fs.readFile(source)
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12)
-  const metadata = await sharp(bytes, { animated: true }).metadata()
+  const metadata = await sharp(bytes).metadata()
+  assertAnimationSize(metadata, bytes.length, item.id)
+  if ((metadata.pages || 1) > 1) {
+    // A full-resolution, lossless first frame lets scrolling avoid animation decoding.
+    const name = `${path.parse(item.img).name}.${hash}-poster.webp`
+    const target = path.join(output, name)
+    if (!check && !await fs.access(target).then(() => true, () => false)) {
+      await sharp(bytes, { page: 0, pages: 1 })
+        .webp({ lossless: true, quality: 100, alphaQuality: 100, effort: 5 })
+        .toFile(target)
+    }
+    const poster = await sharp(target).metadata()
+    if (poster.width !== metadata.width || poster.height !== metadata.height || (poster.pages || 1) !== 1) {
+      throw new Error(`Animation poster mismatch: ${name}`)
+    }
+    const url = `${outputUrl}/${name}`
+    if (check && item.animationPoster !== url) throw new Error(`Stale animation poster: ${item.id}; regenerate previews`)
+    item.animationPoster = url
+    totals.posters += (await fs.stat(target)).size
+  } else if (item.animationPoster) {
+    if (check) throw new Error(`Stale animation poster on static image: ${item.id}`)
+    delete item.animationPoster
+  }
   const variants = []
-  for (const size of sizes) {
+  // Explicitly approved compact animations can reuse the original as their preview.
+  for (const size of item.useOriginalPreview ? [metadata.width] : sizes) {
     const width = Math.min(size, metadata.width)
     if (variants.some((variant) => variant.width === width)) continue
     // Keep existing WebP when a collection image already fits the target width.
-    if ((covers || categories) && width === metadata.width) {
+    if ((covers || categories || item.useOriginalPreview) && width === metadata.width) {
       variants.push({ width, url: item.img, bytes: bytes.length })
       continue
     }
@@ -43,7 +75,7 @@ async function processImage(item, index, outputUrl, totals) {
         .webp({ lossless: true, quality: 100, alphaQuality: 100, effort: 5 })
         .toFile(target)
     }
-    const result = await sharp(target, { animated: true }).metadata()
+    const result = await sharp(target).metadata()
     // Subpixel transparency can round to fully opaque when downsampling;
     // WebP then omits the redundant alpha channel. Check the resized pixels.
     let alphaMatches = result.hasAlpha === metadata.hasAlpha
@@ -54,7 +86,9 @@ async function processImage(item, index, outputUrl, totals) {
     if (result.width !== width || !alphaMatches || (result.pages || 1) !== (metadata.pages || 1)) {
       throw new Error(`Preview dimensions/transparency/animation mismatch: ${name}`)
     }
-    variants.push({ width, url: `${outputUrl}/${name}`, bytes: (await fs.stat(target)).size })
+    const previewBytes = (await fs.stat(target)).size
+    assertAnimationSize(metadata, previewBytes, name)
+    variants.push({ width, url: `${outputUrl}/${name}`, bytes: previewBytes })
   }
   const thumbnail = variants[0].url
   const srcSet = variants.map(({ url, width }) => `${encodeURI(url)} ${width}w`).join(', ')
@@ -80,7 +114,7 @@ for (const [group, items] of Object.entries(groups)) {
   const directory = covers ? 'covers' : group === '工作图片' ? '渲染拍摄' : group
   const outputUrl = `/Playground/${directory}/previews`
   if (!check) await fs.mkdir(path.join(root, 'public', outputUrl), { recursive: true })
-  const totals = { originals: 0, small: 0, large: 0, firstFiveOriginals: 0, firstFiveSmall: 0, firstFiveLarge: 0 }
+  const totals = { originals: 0, small: 0, large: 0, firstFiveOriginals: 0, firstFiveSmall: 0, firstFiveLarge: 0, posters: 0 }
   for (let start = 0; start < items.length; start += 2) {
     await Promise.all(items.slice(start, start + 2).map((item, index) => processImage(item, start + index, outputUrl, totals)))
     if (!check) console.log(`${group}: ${Math.min(start + 2, items.length)}/${items.length}`)
@@ -88,5 +122,8 @@ for (const [group, items] of Object.entries(groups)) {
   reports.push({ group, images: items.length, bytes: totals,
     MiB: Object.fromEntries(Object.entries(totals).map(([key, value]) => [key, +(value / 1048576).toFixed(2)])) })
 }
-if (!check) await fs.writeFile(manifest, JSON.stringify(data, null, 2) + '\n')
+if (!check) {
+  await fs.writeFile(`${manifest}.tmp`, JSON.stringify(data, null, 2) + '\n')
+  await fs.rename(`${manifest}.tmp`, manifest)
+}
 console.log(JSON.stringify({ mode: check ? 'validated' : 'generated', reports }, null, 2))

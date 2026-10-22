@@ -1,10 +1,10 @@
 {
-  "publicFiles": 1088,
-  "includedFiles": 914,
-  "excludedFiles": 174,
-  "publicMiB": 1697.57,
-  "includedMiB": 721.33,
-  "excludedMiB": 976.24,
+  "publicFiles": 1142,
+  "includedFiles": 915,
+  "excludedFiles": 227,
+  "publicMiB": 2045.22,
+  "includedMiB": 677.62,
+  "excludedMiB": 1367.6,
   "over25MiB": [
     {
       "url": "/Playground/TVC短视频/F1耳机.mp4",
@@ -1189,6 +1189,14 @@
       "bytes": 6623254
     },
     {
+      "url": "/Playground/渲染拍摄/F2-1-video-rgb-q92.webp",
+      "bytes": 15433784
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-2-video-rgb-q96.webp",
+      "bytes": 12769402
+    },
+    {
       "url": "/Playground/渲染拍摄/F4-3-1 2.webp",
       "bytes": 1686912
     },
@@ -1219,6 +1227,10 @@
     {
       "url": "/Playground/渲染拍摄/H12 (1).webp",
       "bytes": 4450690
+    },
+    {
+      "url": "/Playground/渲染拍摄/H12-2-video-rgb-q93.webp",
+      "bytes": 5900422
     },
     {
       "url": "/Playground/渲染拍摄/H13-1 1.webp",
@@ -1361,8 +1373,8 @@
       "bytes": 5172540
     },
     {
-      "url": "/Playground/渲染拍摄/H31 (4).webp",
-      "bytes": 4093346
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-q96.webp",
+      "bytes": 4854966
     },
     {
       "url": "/Playground/渲染拍摄/H33 (2).webp",
@@ -1385,12 +1397,12 @@
       "bytes": 3977228
     },
     {
-      "url": "/Playground/渲染拍摄/K1 (6).webp",
-      "bytes": 3854424
+      "url": "/Playground/渲染拍摄/K1-2-video-rgb-q92.webp",
+      "bytes": 3045116
     },
     {
-      "url": "/Playground/渲染拍摄/K1-2-video-v2-lossless.webp",
-      "bytes": 12242980
+      "url": "/Playground/渲染拍摄/K1-6-video-rgb-q92.webp",
+      "bytes": 1848152
     },
     {
       "url": "/Playground/渲染拍摄/K2 (2).webp",
@@ -1435,6 +1447,14 @@
     {
       "url": "/Playground/渲染拍摄/previews/F1-2 1.82cbe5481a8f-640.webp",
       "bytes": 610316
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/F2-1-video-rgb-q92.ed283e237394-poster.webp",
+      "bytes": 77790
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/F2-2-video-rgb-q96.dd6e4d7a0aff-poster.webp",
+      "bytes": 80414
     },
     {
       "url": "/Playground/渲染拍摄/previews/F4-3-1 2.4d32d861addc-1280.webp",
@@ -1499,6 +1519,10 @@
     {
       "url": "/Playground/渲染拍摄/previews/H12 (1).acf6047be513-640.webp",
       "bytes": 741870
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/H12-2-video-rgb-q93.be6c05998c80-poster.webp",
+      "bytes": 67698
     },
     {
       "url": "/Playground/渲染拍摄/previews/H13-1 1.6b03dafe177d-1280.webp",
@@ -1781,12 +1805,8 @@
       "bytes": 791382
     },
     {
-      "url": "/Playground/渲染拍摄/previews/H31 (4).24cfe1ab6fb5-1280.webp",
-      "bytes": 1747650
-    },
-    {
-      "url": "/Playground/渲染拍摄/previews/H31 (4).24cfe1ab6fb5-640.webp",
-      "bytes": 467744
+      "url": "/Playground/渲染拍摄/previews/H31-1-video-rgb-q96.63d5d71f00b4-poster.webp",
+      "bytes": 402400
     },
     {
       "url": "/Playground/渲染拍摄/previews/H33 (2).0398ecf6336c-1280.webp",
@@ -1829,20 +1849,12 @@
       "bytes": 671298
     },
     {
-      "url": "/Playground/渲染拍摄/previews/K1 (6).b3920b708033-1280.webp",
-      "bytes": 1933540
+      "url": "/Playground/渲染拍摄/previews/K1-2-video-rgb-q92.2fcdd49cd788-poster.webp",
+      "bytes": 372296
     },
     {
-      "url": "/Playground/渲染拍摄/previews/K1 (6).b3920b708033-640.webp",
-      "bytes": 483026
-    },
-    {
-      "url": "/Playground/渲染拍摄/previews/K1-2-video-v2-lossless.327c37b2bbb6-640.webp",
-      "bytes": 16370050
-    },
-    {
-      "url": "/Playground/渲染拍摄/previews/K1-2-video-v2-lossless.327c37b2bbb6-720.webp",
-      "bytes": 12242142
+      "url": "/Playground/渲染拍摄/previews/K1-6-video-rgb-q92.2b096c58dcdf-poster.webp",
+      "bytes": 392376
     },
     {
       "url": "/Playground/渲染拍摄/previews/K2 (2).b181c4f1f501-1280.webp",
@@ -1977,20 +1989,12 @@
       "bytes": 317840
     },
     {
-      "url": "/Playground/渲染拍摄/previews/TG01-6-video-v4-lossless.75b8af493359-640.webp",
-      "bytes": 9346728
+      "url": "/Playground/渲染拍摄/previews/TG01-5-video-rgb-lossless.e41857e8cdf6-poster.webp",
+      "bytes": 59452
     },
     {
-      "url": "/Playground/渲染拍摄/previews/TG01-6-video-v4-lossless.75b8af493359-720.webp",
-      "bytes": 8596522
-    },
-    {
-      "url": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-640.webp",
-      "bytes": 6548646
-    },
-    {
-      "url": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-758.webp",
-      "bytes": 6750510
+      "url": "/Playground/渲染拍摄/previews/TG01-6-video-rgb-q92.ea65a2026eed-poster.webp",
+      "bytes": 106248
     },
     {
       "url": "/Playground/渲染拍摄/previews/V1 (1).f191ce43d578-1280.webp",
@@ -2133,12 +2137,12 @@
       "bytes": 2390886
     },
     {
-      "url": "/Playground/渲染拍摄/TG01-6-video-v4-lossless.webp",
-      "bytes": 8717390
+      "url": "/Playground/渲染拍摄/TG01-5-video-rgb-lossless.webp",
+      "bytes": 5807184
     },
     {
-      "url": "/Playground/渲染拍摄/TG01-video-lossless.webp",
-      "bytes": 6792630
+      "url": "/Playground/渲染拍摄/TG01-6-video-rgb-q92.webp",
+      "bytes": 3132732
     },
     {
       "url": "/Playground/渲染拍摄/V1 (1).webp",
@@ -3671,6 +3675,10 @@
   ],
   "excluded": [
     {
+      "url": "/Playground/渲染拍摄/F2-1-video-lossless.webp",
+      "bytes": 78830428
+    },
+    {
       "url": "/首页背景视频-smooth.mp4",
       "bytes": 76315923
     },
@@ -3747,8 +3755,28 @@
       "bytes": 20057388
     },
     {
+      "url": "/Playground/渲染拍摄/F2-1-video-q95.webp",
+      "bytes": 18944554
+    },
+    {
       "url": "/Playground/渲染拍摄/TG01-1-1.gif",
       "bytes": 17668538
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-1-video-q94.webp",
+      "bytes": 17327226
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/K1-2-video-v2-lossless.327c37b2bbb6-640.webp",
+      "bytes": 16370050
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-1-video-q93.webp",
+      "bytes": 16210466
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-1-video-q92.webp",
+      "bytes": 14612176
     },
     {
       "url": "/Playground/渲染拍摄/TG01-1-1.webp",
@@ -3759,12 +3787,36 @@
       "bytes": 12829996
     },
     {
+      "url": "/Playground/渲染拍摄/K1-2-video-v2-lossless.webp",
+      "bytes": 12242980
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/K1-2-video-v2-lossless.327c37b2bbb6-720.webp",
+      "bytes": 12242142
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-1-video-rgb-q90.webp",
+      "bytes": 12190130
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-2-video-rgb-q95.webp",
+      "bytes": 11801192
+    },
+    {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-lossless.webp",
+      "bytes": 11136682
+    },
+    {
       "url": "/Playground/渲染拍摄/TG01-6-video-v3-lossless.webp",
       "bytes": 10881560
     },
     {
       "url": "/Playground/渲染拍摄/previews/TG01-6-video-v3-lossless.0297bd4eb235-720.webp",
       "bytes": 10763670
+    },
+    {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-near80.webp",
+      "bytes": 10202658
     },
     {
       "url": "/Playground/渲染拍摄/previews/TG01-6-video-v2-lossless.e9a726f9716b-640.webp",
@@ -3775,8 +3827,28 @@
       "bytes": 9686374
     },
     {
+      "url": "/Playground/渲染拍摄/previews/K1-6-video-lossless.238e4c877aef-640.webp",
+      "bytes": 9624814
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/TG01-6-video-v4-lossless.75b8af493359-640.webp",
+      "bytes": 9346728
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-2-video-rgb-q92.webp",
+      "bytes": 8982380
+    },
+    {
       "url": "/Playground/插画/Frame 143.png",
       "bytes": 8762932
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-6-video-v4-lossless.webp",
+      "bytes": 8717390
+    },
+    {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-near40.webp",
+      "bytes": 8691336
     },
     {
       "url": "/Playground/渲染拍摄/TG01-6-video-v2-lossless.webp",
@@ -3785,6 +3857,10 @@
     {
       "url": "/Playground/渲染拍摄/previews/TG01-6-video-v2-lossless.e9a726f9716b-726.webp",
       "bytes": 8608324
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/TG01-6-video-v4-lossless.75b8af493359-720.webp",
+      "bytes": 8596522
     },
     {
       "url": "/Playground/插画/Frame 141.png",
@@ -3807,12 +3883,24 @@
       "bytes": 7485692
     },
     {
+      "url": "/Playground/渲染拍摄/K1-6-video-lossless.webp",
+      "bytes": 7388492
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/K1-6-video-lossless.238e4c877aef-720.webp",
+      "bytes": 7357558
+    },
+    {
       "url": "/Playground/插画/Frame 142.png",
       "bytes": 7344443
     },
     {
       "url": "/Playground/插画渲染.png",
       "bytes": 7344443
+    },
+    {
+      "url": "/Playground/渲染拍摄/H12-2-video-rgb-q95.webp",
+      "bytes": 7289646
     },
     {
       "url": "/Playground/插画/Frame 144.png",
@@ -3823,8 +3911,36 @@
       "bytes": 7128073
     },
     {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-q98.webp",
+      "bytes": 7082408
+    },
+    {
       "url": "/Playground/插画/Frame 140.png",
       "bytes": 7030375
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-video-lossless.webp",
+      "bytes": 6792630
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-758.webp",
+      "bytes": 6750510
+    },
+    {
+      "url": "/Playground/渲染拍摄/H12-2-video-rgb-q94.webp",
+      "bytes": 6623098
+    },
+    {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-q97.webp",
+      "bytes": 6595506
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/TG01-video-lossless.c137cb4f4daf-640.webp",
+      "bytes": 6548646
+    },
+    {
+      "url": "/Playground/渲染拍摄/H31-1-video-rgb-q97-m6.webp",
+      "bytes": 6490218
     },
     {
       "url": "/个人介绍.png",
@@ -3845,6 +3961,10 @@
     {
       "url": "/Playground/渲染拍摄/previews/TG01-6-video-lossless.352e17f743c5-728.webp",
       "bytes": 5538270
+    },
+    {
+      "url": "/Playground/渲染拍摄/H12-2-video-rgb-q92.webp",
+      "bytes": 5290154
     },
     {
       "url": "/Playground/渲染拍摄/previews/TG01-1-1.c6b35b3a9c3c-640.webp",
@@ -3871,12 +3991,32 @@
       "bytes": 4116008
     },
     {
+      "url": "/Playground/渲染拍摄/H31 (4).webp",
+      "bytes": 4093346
+    },
+    {
       "url": "/playground-folders/left.webp",
       "bytes": 3948330
     },
     {
+      "url": "/Playground/渲染拍摄/K1 (6).webp",
+      "bytes": 3854424
+    },
+    {
       "url": "/10月3日(8)-smooth_x264.mp4",
       "bytes": 3846745
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-6-video-q95.webp",
+      "bytes": 3789040
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-6-video-rgb-q95.webp",
+      "bytes": 3772060
+    },
+    {
+      "url": "/Playground/渲染拍摄/F2-1-video-q60.webp",
+      "bytes": 3711156
     },
     {
       "url": "/Playground/渲染拍摄/TG01-video-loop.mp4",
@@ -3887,12 +4027,20 @@
       "bytes": 3572583
     },
     {
+      "url": "/Playground/渲染拍摄/K1-2-video-rgb-q95.webp",
+      "bytes": 3491378
+    },
+    {
       "url": "/宇航员-3 1.png",
       "bytes": 3477109
     },
     {
       "url": "/泛歌精选图片/TG01-5.webp",
       "bytes": 3409628
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-2-video-q95.webp",
+      "bytes": 3317966
     },
     {
       "url": "/playground-folders/middle.webp",
@@ -3903,12 +4051,28 @@
       "bytes": 2720404
     },
     {
+      "url": "/Playground/渲染拍摄/TG01-6-video-rgb-q90.webp",
+      "bytes": 2647606
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-6-video-q90.webp",
+      "bytes": 2619150
+    },
+    {
       "url": "/泛歌精选图片/TG01-1.webp",
       "bytes": 2494722
     },
     {
       "url": "/Playground/H26 (11).webp",
       "bytes": 2388686
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-6-video-rgb-q95.webp",
+      "bytes": 2356898
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-6-video-q95.webp",
+      "bytes": 2282858
     },
     {
       "url": "/Playground/插画摄影.png",
@@ -3923,12 +4087,28 @@
       "bytes": 1958466
     },
     {
+      "url": "/Playground/渲染拍摄/previews/K1 (6).b3920b708033-1280.webp",
+      "bytes": 1933540
+    },
+    {
       "url": "/Playground/渲染拍摄/previews/K1 (2).ad247e9c3676-1280.webp",
       "bytes": 1909658
     },
     {
       "url": "/about-avatar-1.jpeg",
       "bytes": 1888154
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-2-video-rgb-q90.webp",
+      "bytes": 1865870
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/H31 (4).24cfe1ab6fb5-1280.webp",
+      "bytes": 1747650
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-2-video-q90.webp",
+      "bytes": 1680426
     },
     {
       "url": "/Playground/插画摄影.webp",
@@ -3955,6 +4135,14 @@
       "bytes": 1191360
     },
     {
+      "url": "/Playground/渲染拍摄/TG01-5-video-rgb-q95.webp",
+      "bytes": 1159580
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-5-video-q95.webp",
+      "bytes": 1110570
+    },
+    {
       "url": "/card-base-dark-3.png",
       "bytes": 1081123
     },
@@ -3967,8 +4155,20 @@
       "bytes": 1006798
     },
     {
+      "url": "/Playground/渲染拍摄/K1-6-video-rgb-q90.webp",
+      "bytes": 923918
+    },
+    {
       "url": "/Playground/摄影/试试不加tag会推给谁_1_飞行器的执行周期_来自小红书网页版.jpg",
       "bytes": 867387
+    },
+    {
+      "url": "/Playground/渲染拍摄/K1-6-video-q90.webp",
+      "bytes": 855974
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-5-video-rgb-q92.webp",
+      "bytes": 811078
     },
     {
       "url": "/accordion-gallery/skyline.webp",
@@ -3991,8 +4191,16 @@
       "bytes": 584010
     },
     {
+      "url": "/Playground/渲染拍摄/TG01-5-video-rgb-q90.webp",
+      "bytes": 577576
+    },
+    {
       "url": "/宇航员视频-1.png",
       "bytes": 554750
+    },
+    {
+      "url": "/Playground/渲染拍摄/TG01-5-video-q90.webp",
+      "bytes": 548390
     },
     {
       "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_4_发条橙橙子摄影教学_来自小红书网页版.jpg",
@@ -4011,8 +4219,16 @@
       "bytes": 516654
     },
     {
+      "url": "/Playground/渲染拍摄/previews/K1 (6).b3920b708033-640.webp",
+      "bytes": 483026
+    },
+    {
       "url": "/Playground/摄影/72dc503488e48dfcfc46d09663ed5a67.jpg",
       "bytes": 472548
+    },
+    {
+      "url": "/Playground/渲染拍摄/previews/H31 (4).24cfe1ab6fb5-640.webp",
+      "bytes": 467744
     },
     {
       "url": "/Playground/摄影/合肥，我眼中合肥的冬天（拍摄机位）_3_发条橙橙子摄影教学_来自小红书网页版.jpg",
