@@ -14,6 +14,7 @@ const FooterInfo = forwardRef(function FooterInfo(_props, ref) {
   return (
     <div ref={ref} className={styles.footer}>
       <span className={styles.left}>个人作品集</span>
+      <a className={styles.icp} href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026048639号-1</a>
       <span className={styles.right}>2015-2026</span>
     </div>
   )

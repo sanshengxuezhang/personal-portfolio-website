@@ -1,10 +1,10 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
-import ProjectDetail from './components/ProjectDetail/ProjectDetail'
+const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
-import AboutPage from './components/AboutPage/AboutPage'
-import PlaygroundPage from './components/PlaygroundPage/PlaygroundPage'
+const AboutPage = lazy(() => import('./components/AboutPage/AboutPage'))
+const PlaygroundPage = lazy(() => import('./components/PlaygroundPage/PlaygroundPage'))
 import { ContactActiveContext } from './components/NavMenu/NavMenu'
 import { preserveCardSwapOrientation } from './components/CardSwap/CardSwap'
 import useVideoScroll from './hooks/useVideoScroll'
@@ -32,12 +32,14 @@ function App() {
   const playgroundActive = phase === 'section' && menuSection === 'PLAYGROUND'
   useEffect(() => {
     if (!introReady) return
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(() => setRobotWarm(true), { timeout: 2500 })
-      return () => window.cancelIdleCallback(id)
-    }
-    const id = window.setTimeout(() => setRobotWarm(true), 1500)
-    return () => window.clearTimeout(id)
+    import('./components/ProjectShowcase/gl/scene.js').catch(() => {})
+    const images = PROJECTS.map(p => {
+      const img = new Image()
+      img.fetchPriority = 'low'
+      img.src = p.image
+      return img
+    })
+    return () => { images.length = 0 }
   }, [introReady])
   const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
   audioOnRef.current = audioOn
@@ -57,19 +59,26 @@ function App() {
   // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
   // 浏览器禁止带声音的自动播放，故先用静音自动播放，首次交互时解除静音出声。
   useEffect(() => {
-    const audio = new Audio('/bgm.mp3')
+    const audio = new Audio()
+    audio.preload = 'none'
     audioRef.current = audio
     audio.loop = true
     audio.volume = 0 // 开发期间暂时静音；项目结束恢复为 0.6。
     audio.muted = true // 静音状态下先自动播放，绕过浏览器自动播放限制
 
-    audio.play().catch(() => {})
+    if (audio.volume > 0) {
+      if (!audio.src) audio.src = '/bgm.mp3'
+      audio.play().catch(() => {})
+    }
 
     // 首次交互解锁出声：取消静音；只有开关仍为 ON 时才真正播放。原来这里无条件地
     // play()，会在开关已切到 OFF 时把音乐重新拉起（“off 却还在响”的根因）。
     const unlock = () => {
       audio.muted = false
-      if (audioOnRef.current) audio.play().catch(() => {})
+      if (audioOnRef.current && audio.volume > 0) {
+        if (!audio.src) audio.src = '/bgm.mp3'
+        audio.play().catch(() => {})
+      }
     }
     const events = ['pointerdown', 'click', 'wheel', 'touchstart', 'keydown']
     events.forEach((e) => window.addEventListener(e, unlock, { once: true }))
@@ -85,7 +94,10 @@ function App() {
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
-    if (audioOn) audio.play().catch(() => {})
+    if (audioOn && audio.volume > 0) {
+      if (!audio.src) audio.src = '/bgm.mp3'
+      audio.play().catch(() => {})
+    }
     else audio.pause()
   }, [audioOn])
 
@@ -121,7 +133,7 @@ function App() {
   // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
   // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
-    if (item === 'PLAYGROUND') preserveCardSwapOrientation()
+    if (item === 'PLAYGROUND') { preserveCardSwapOrientation(); setRobotWarm(true) }
     if (item === 'CONTACT') {
       setBadgeMounted(true)
       setBadgeVisible((v) => !v)
@@ -193,6 +205,7 @@ function App() {
             animation: `showcaseFadeIn 400ms ease`,
           }}
         >
+          <Suspense fallback={<div className={styles.loading} role="status">正在加载作品…</div>}>
           <ProjectDetail
             project={PROJECTS.find((p) => p.id === selectedProjectId)}
             onBack={closeProject}
@@ -202,9 +215,11 @@ function App() {
             onSetAudio={setAudio}
             onNavigate={openMenuSection}
           />
+          </Suspense>
         </div>
       )}
 
+      <Suspense fallback={<div className={styles.loading} role="status">正在加载页面…</div>}>
       {phase === 'section' &&
         (menuSection === 'ABOUT' ? (
           <AboutPage onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
@@ -220,10 +235,12 @@ function App() {
         </div>
       )}
 
+      </Suspense>
+
       {/* 3D 工牌：展示在除 hero 外的所有页面（intro 阶段不渲染），单击 CONTACT 切换下落 */}
       {phase !== 'intro' && badgeMounted && (
         <div data-badge className={`${styles.badge} ${badgeVisible ? styles.interactive : ''}`}>
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className={styles.loading} role="status">正在加载工牌…</div>}>
             <LanyardBadge visible={badgeVisible} active={pageVisible} />
           </Suspense>
         </div>

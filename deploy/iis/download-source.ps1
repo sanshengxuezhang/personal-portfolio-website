@@ -1,6 +1,9 @@
-param([Parameter(Mandatory=$true)][string]$ArchiveUrl)
+param(
+    [Parameter(Mandatory=$true)][string]$ArchiveUrl,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$Commit
+)
 $ErrorActionPreference = 'Stop'
-$commit = 'c56b4890e3629474e4bc1422758269d27d12fe26'
+$commit = $Commit
 $uri = [uri]$ArchiveUrl
 if ($uri.Scheme -ne 'https' -or $uri.Host -ne 'codeload.github.com' -or
     $uri.AbsolutePath -ne "/sanshengxuezhang/personal-portfolio-website/legacy.zip/$commit") {
@@ -11,7 +14,7 @@ $archive = Join-Path $incoming "source-$commit.zip"
 if (Test-Path -LiteralPath $archive) { throw 'Source archive already exists; inspect before retrying' }
 New-Item -ItemType Directory -Path $incoming -Force | Out-Null
 try {
-    & curl.exe --silent --fail --connect-timeout 15 --max-time 3600 --output $archive --url $ArchiveUrl 2>$null
+    & curl.exe --silent --fail --connect-timeout 15 --max-time 7200 --output $archive --url $ArchiveUrl 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'curl source download failed' }
 } catch {
     # Suppress the signed URL that network exceptions may contain.
@@ -31,7 +34,7 @@ try {
             throw 'Unexpected source archive entry'
         }
     }
-    Write-Output "SOURCE_ARCHIVE_VALIDATED entries=$($zip.Entries.Count)"
+    Write-Output "SOURCE_ARCHIVE_VALIDATED commit=$commit entries=$($zip.Entries.Count)"
 } finally { $zip.Dispose() }
 Get-FileHash -LiteralPath $archive -Algorithm SHA256 | Select-Object Hash
 # Source stays outside the IIS document root. Building and activation are separate steps.

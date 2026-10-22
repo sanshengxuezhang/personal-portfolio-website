@@ -1,11 +1,17 @@
-# Upload all eight ZIP parts plus files.json to C:\sites\sansheng\incoming first.
+# Upload all ZIP parts plus files.json to C:\sites\sansheng\incoming first.
+# The expected archive hash is the local build package for this exact version.
+param(
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{7}$')][string]$Version,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{64}$')][string]$ArchiveSha256,
+    [int]$PartCount = 8
+)
 $ErrorActionPreference = 'Stop'
 $incoming = 'C:\sites\sansheng\incoming'
-$release = 'C:\sites\sansheng\releases\c56b489'
-$archive = Join-Path $incoming 'sansheng-c56b489-iis.zip'
+$release = "C:\sites\sansheng\releases\$Version"
+$archive = Join-Path $incoming "sansheng-$Version-iis.zip"
 if (Test-Path -LiteralPath $archive) { throw 'Archive already exists; review before overwriting.' }
 if (Test-Path -LiteralPath $release) { throw 'Release directory already exists; review before overwriting.' }
-$parts = 1..8 | ForEach-Object { Join-Path $incoming ('sansheng-c56b489-iis.zip.part{0:00}' -f $_) }
+$parts = 1..$PartCount | ForEach-Object { Join-Path $incoming ("sansheng-$Version-iis.zip.part{0:00}" -f $_) }
 foreach ($part in $parts) {
     if (-not (Test-Path -LiteralPath $part -PathType Leaf)) { throw "Missing part: $part" }
 }
@@ -17,7 +23,7 @@ try {
         try { $inputStream.CopyTo($destination) } finally { $inputStream.Dispose() }
     }
 } finally { $destination.Dispose() }
-$expectedArchiveHash = '2cd68bfc109e0880f8db053ab630bcef23f328bc314b32ce5b761c63b360c288'
+$expectedArchiveHash = $ArchiveSha256.ToLowerInvariant()
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedArchiveHash) {
     throw 'Archive hash mismatch. Keep incoming files for diagnosis; do not extract.'
 }

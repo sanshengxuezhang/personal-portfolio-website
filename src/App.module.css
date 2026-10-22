@@ -34,3 +34,5 @@
   width: 100% !important;
   height: 100% !important;
 }
+
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: #aaa; font: 14px sans-serif; pointer-events: none; z-index: 3; }

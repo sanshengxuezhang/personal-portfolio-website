@@ -32,6 +32,8 @@ const PROFILE_PATTERN = '/profile-card-logo-pattern.svg'
 export default function LanyardBadge({ className = '', visible = false, active = true }) {
   const [isMobile, setIsMobile] = useState(false)
   const [running, setRunning] = useState(visible)
+  const [ready, setReady] = useState(false)
+  const markReady = useCallback(() => setReady(true), [])
   const stop = useCallback(() => setRunning(false), [])
   const surfaceRef = useRef(null)
 
@@ -45,6 +47,8 @@ export default function LanyardBadge({ className = '', visible = false, active =
   }, [])
 
   return (
+    <>
+    {visible && !ready && <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#aaa', pointerEvents: 'none' }}>正在准备工牌…</div>}
     <div ref={surfaceRef} style={{ opacity: 0 }} data-badge-running={running && active} className={className} aria-label="Interactive portfolio badge">
       <Canvas
         frameloop={running && active ? 'always' : 'never'}
@@ -58,7 +62,7 @@ export default function LanyardBadge({ className = '', visible = false, active =
         <ambientLight intensity={Math.PI} />
         <Suspense fallback={null}>
           <Physics paused={!running || !active} gravity={[0, -40, 0]} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-            <BadgeRig isMobile={isMobile} visible={visible} surfaceRef={surfaceRef} onHidden={stop} />
+            <BadgeRig onReady={markReady} isMobile={isMobile} visible={visible} surfaceRef={surfaceRef} onHidden={stop} />
           </Physics>
           <Environment blur={0.75}>
             <Lightformer
@@ -93,6 +97,7 @@ export default function LanyardBadge({ className = '', visible = false, active =
         </Suspense>
       </Canvas>
     </div>
+    </>
   )
 }
 
@@ -100,7 +105,8 @@ export default function LanyardBadge({ className = '', visible = false, active =
  * Internal rig: manages the phase state machine for
  * drop / retract / idle / hidden, flip animation, and rendering.
  */
-function BadgeRig({ isMobile, visible, surfaceRef, onHidden }) {
+function BadgeRig({ isMobile, visible, surfaceRef, onHidden, onReady }) {
+  useEffect(() => { onReady() }, [onReady])
   const band = useRef(null)
   const fixed = useRef(null)
   const j1 = useRef(null)

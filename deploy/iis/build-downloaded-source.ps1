@@ -1,11 +1,15 @@
-param([Parameter(Mandatory=$true)][string]$WebConfigBase64)
+param(
+    [Parameter(Mandatory=$true)][string]$WebConfigBase64,
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$Commit
+)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $base = 'C:/sites/sansheng'
-$commit = 'c56b4890e3629474e4bc1422758269d27d12fe26'
+$commit = $Commit
+$version = $commit.Substring(0, 7)
 $archive = "$base/incoming/source-$commit.zip"
-$work = "$base/build-c56b489"
-$release = "$base/releases/c56b489"
+$work = "$base/build-$version"
+$release = "$base/releases/$version"
 $tools = "$base/tools"
 $nodeName = 'node-v24.19.0-win-x64'
 $nodeDir = "$tools/$nodeName"
@@ -20,7 +24,7 @@ try {
         if ($entry.FullName -notlike "$root/*" -or
             $entry.FullName -match '(^|/)\.\.(/|$)|\\|:') { throw 'Unexpected source archive entry' }
     }
-    Write-Output "SOURCE_VALIDATED entries=$($zip.Entries.Count)"
+    Write-Output "SOURCE_VALIDATED commit=$commit entries=$($zip.Entries.Count)"
 } finally { $zip.Dispose() }
 New-Item -ItemType Directory -Path $tools -Force | Out-Null
 if (!(Test-Path -LiteralPath "$nodeDir/node.exe")) {
@@ -62,6 +66,6 @@ try {
     Move-Item -LiteralPath $distFull -Destination $releaseFull
     $files = @(Get-ChildItem -LiteralPath $release -File -Recurse)
     if (!(Test-Path -LiteralPath "$release/index.html")) { throw 'Release index missing' }
-    Write-Output "RELEASE_BUILT files=$($files.Count) bytes=$(($files | Measure-Object Length -Sum).Sum)"
+    Write-Output "RELEASE_BUILT version=$version files=$($files.Count) bytes=$(($files | Measure-Object Length -Sum).Sum)"
 } finally { Pop-Location }
 # IIS still points to the original loopback staging directory.

@@ -119,6 +119,11 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
       ) : category === '工作图片' ? <PhotoWall key={category} className={styles.categoryEnter} /> : categoryImages[category] ? (
         <PhotoWall key={category} className={styles.categoryEnter} items={categoryImages[category]} showIntro={false} />
       ) : category === 'TVC/短视频' && !tvcWork ? (
+        <>
+        <header className={styles.tvcIntro}>
+          <h1>用影像塑造品牌，用内容连接用户</h1>
+          <p>兼具编导思维与摄影审美，独立完成产品影像创作。把握品牌调性，也理解短视频的节奏与传播逻辑。</p>
+        </header>
         <main className={styles.carouselPage}>
           <div className={styles.carouselStage}>
             <CircularCarousel
@@ -136,6 +141,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
             />
           </div>
         </main>
+        </>
       ) : category === 'TVC/短视频' ? (
         <main key={category} className={`${styles.videoPage} ${detailStyles.body} ${styles.categoryEnter}`}>
           <figure className={styles.videoWork}>

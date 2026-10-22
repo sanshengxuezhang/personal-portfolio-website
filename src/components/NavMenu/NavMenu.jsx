@@ -1,6 +1,8 @@
 import { createContext, useContext, useState } from 'react'
 import styles from './NavMenu.module.css'
 
+const warmContact = () => { import('../LanyardBadge/LanyardBadge').catch(() => {}) }
+
 const NAV_ITEMS = ['WORK', 'ABOUT', 'PLAYGROUND', 'CONTACT']
 export const ContactActiveContext = createContext(false)
 
@@ -24,7 +26,8 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
         <a
           key={item}
           className={`${styles.link} ${item === highlightedItem ? styles.linkActive : ''} ${hoveredItem && item !== highlightedItem ? styles.linkBlur : ''}`}
-          onMouseEnter={() => setHoveredItem(item)}
+          onMouseEnter={() => { setHoveredItem(item); if (item === 'CONTACT') warmContact() }}
+          onFocus={() => { if (item === 'CONTACT') warmContact() }}
           aria-current={item === currentItem ? 'page' : undefined}
           href="#"
           data-contact={item === 'CONTACT' ? '' : undefined}

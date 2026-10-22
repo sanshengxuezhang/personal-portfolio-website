@@ -133,7 +133,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
             </div>
           </div>
         )}
-        {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
+        {(!ready || failed) && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
       </div>
     </main>
   )

@@ -1,5 +1,53 @@
 # 作品集进度交接
 
+## 收工同步（2026-10-23，本节为最新交接）
+- 本次同步范围：TVC简介及位置、首页ICP备案链接、ECS正式上线/Let’s Encrypt部署脚本、首帧视频加载、页面按需分包、工牌预热与加载提示、静音不下载BGM、IIS压缩与缓存、保留公开绑定的版本切换及补丁构建辅助脚本。以下各节按时间保留，旧节“未提交/未部署”仅为当时状态，不代表当前状态。
+- ECS当前公开版本仍为e1022a1（部署标识，不是Git提交号），https://sansheng.art/及www均已上线；本轮仅整理文档与提交推送，不重新发布、不修改DNS/证书/安全组。实际部署和公网测量证据见下一节。用户选择先体验当前优化版，暂不开通CDN/OSS或新增付费服务。
+- 收工复验：npm run build成功（Vite 5.46秒），915项运行素材/677.62MiB；10项Node测试全部通过；deploy/iis全部PowerShell脚本语法解析通过。仍有既有大于500kB分包提示，不表示构建失败。未新增手机冷缓存、FPS或长期稳定性实测，证书自动续期尚未经历实际到期验证。
+- 构建重写的docs/runtime-assets-report.json仅反映本机未引用素材差异，已恢复原已提交报告；源码、实际运行素材及发布集合不受影响。不提交dist、node_modules、.git内日志/截图/上传包、签名URL或凭据。本次待提交文件未发现密码、令牌、环境文件或本机专用路径配置。
+- 下一台电脑：确认工作区干净后git pull --ff-only，重新读取本节，再npm run dev。依赖清单未改变；缺少依赖时npm ci。后续页面继续本地修改→预览→检查→新release→保留五条绑定切换→公网验收，旧版本保留可回退。备案和HTTPS无需为普通内容修改重做；同名未哈希图片缓存一小时，需立即更新时换文件名。
+- 本节与全部已确认代码一并提交至feature/project-showcase；是否推送成功以本次最终回复中fetch后本地/远端SHA一致的核验为准。Git同步不等于再次部署，也不包含浏览器登录状态或运行中的本地服务。
+
+## 首次访问性能优化已上线（2026-10-22，本节优先）
+- 用户反馈首次访问慢、螺旋卡片/工牌/ABOUT背景加载慢；已授权优化，并明确选择先体验当前ECS优化版，暂不开通CDN。本轮没有开通付费产品、OSS、CDN或修改DNS/证书。
+- 当前公开站点版本为e1022a1，目录C:\sites\sansheng\releases\e1022a1。该标识是部署版本，不是Git提交号；从775f457源码加工作区补丁构建。旧775f457和c56b489保留，站点五个HTTP/HTTPS/环回绑定、证书和续期任务保留。
+- useIntroVideo改为浏览器原生视频URL/HTTP Range加载，首帧loadeddata后可操作，取消完整11.2MB下载为Blob的前置条件；15秒仍失败时显示进入作品按钮。加载时也可跳过开场进入作品。没有改动视频文件或降低视频画质；未缓冲位置的滚动seek仍取决于网络，不能保证任意网络下无等待。
+- App将AboutPage、PlaygroundPage、ProjectDetail改为按需分包；开场首帧就绪后预热螺旋场景和六张封面，取消无关机器人提前挂载。机器人进入PLAYGROUND才加载。音量仍为0，静音期间不再下载/播放6.57MB背景音乐；将来恢复音量后仍按原开关播放。
+- CONTACT悬停/键盘聚焦预热工牌模块；第一次点击时显示模块/模型加载提示，避免空白等待。浏览器验证工牌实际弹出、opacity=1/running=true；ABOUT背景加载完整3440×1440；原简介和ICP备案号保留。素材、视觉布局、物理动画参数未改。
+- IIS静态与动态压缩已启用，JS/CSS/JSON/WASM/SVG允许gzip；dynamicCompressionBeforeCache=true保障尚未形成静态压缩缓存时的首请求。只启静态压缩时曾观察到部分请求返回原文件，因此没有仅凭配置成功声称完成；后续用全新query地址实测三项gzip均通过、解压字节与本机构建完全一致。
+- 公网实际传输：首屏index-2d6gcFtK.js为278,546字节（原1,303,348，少78.6%）；LanyardBadge-4Q2CKiMG.js为943,715（原2,574,343，少63.3%）；physics-CLy2MFto.wasm为585,363（原1,569,588，少62.7%）。这些是传输字节降幅，不是FPS或总体加载速度提升承诺。
+- 缓存：首页no-cache；带内容哈希的assets为public, immutable,max-age=31536000；其余未哈希资源max-age=3600。同名替换原图可能在一小时内命中旧缓存，需即时更新时换文件名并更新引用；不对未哈希素材设置immutable。新发布目录合入旧版哈希assets以兼容已打开旧页面。
+- 本机及服务器8项相关Node检查通过，构建通过；IIS验收1103公开文件、首页200、缺失404、视频Range206。服务器先构建后配置时曾因未载入Microsoft.Web.Administration程序集而中断，修正后成功，未误重复构建或覆盖现有版本。
+- 云助手记录：构建t-hz070tgj8govqww（构建成功、配置阶段失败）；切换验收t-hz070tgocic1v5s（成功）；预热t-hz070th1yltd8n4（186个资源）；压缩诊断t-hz070thg39zhc00；动态压缩修正t-hz070thtrjklngg（成功）。补丁3段及运行日志在.git/iis-release，服务器补丁源文件备份在incoming/pre-perf-source。
+- 后续更新：activate-loopback-release.ps1新增-AllowPublicBindings，验证恰好五个允许的绑定及切换前后证书信息不变，失败回滚旧目录。本次该分支已实际执行通过。新增build-source-patch.ps1用于基于服务器已有源码应用SHA256验证补丁并构建独立目录，泛化版本仅语法检查；不要将其当作已在所有输入下实测的自动发布平台。warm-compression.ps1作为后续预热辅助脚本，使用动态匹配的资源名。
+- 仍待实测：用户本机/手机冷缓存、不同网络、长期稳定性与实时FPS；没有量化真实新访客的完整首屏时长。CDN尚未接入；用户选择先体验本轮结果。所有本轮修改仍在工作区，未提交推送；下次收工需一起同步，不漏掉此前简介、备案号与部署脚本。
+
+
+## 正式上线推进（2026-10-22，本节覆盖下方旧服务器状态）
+- 已在阿里云备案订单中核实：sansheng.art 管局审核通过，网站备案号为湘ICP备2026048639号-1；仅记录公开域名与备案号，不保存证件、地址、手机或备案数据码。
+- 首页 FooterInfo 已添加备案号并链接工信部网站；TVC 简介两文件继续保留。本机完整构建通过，915 项运行素材/677.62MiB，仍有既有大包提示。
+- ECS 预检查 t-hz070t9kotijp4w：旧站 c56b489，仅 127.0.0.1:8080，C 盘可用约23.85GiB，无已安装域名证书。
+- 新源码下载 t-hz070tciwdz7v28 成功，提交775f4575a98a5bc853ec70035a809080b2256359，1316 ZIP条目，归档SHA256 D072285AB240203F22813D16F5D8E530E9D25F6E07B25B51BD00DBDEFFD08DDB。第一次签名下载地址返回404，刷新并禁用缓存后验证200并成功下载；不要重用旧临时地址。
+- 四文件补丁（TVC简介两文件、FooterInfo两文件）用gzip/base64单独下发并逐文件SHA256核验；服务器构建版本不是纯775f457，必须保留这些补丁。补丁摘要与命令保存在.git/iis-release，不包含证件信息。
+- 补丁保存任务 t-hz070td5iy5p62o 成功；构建 t-hz070tdbcoisjk0 Exit0：RELEASE_BUILT version=775f457 files=1037 bytes=720505749；Node v24.19.0，npm ci，发布资源测试和构建通过。
+- 验收任务 t-hz070tdrh1e01kw 已输出 HOMEPAGE_OK status=200、VIDEO_RANGE_OK bytes 0-1023/11201643、IIS_LOOPBACK_VERIFIED version=775f457 files=1036 missing=404。站点已切换C:\sites\sansheng\releases\775f457；旧版c56b489保留。该任务最终Exit0，官方win-acme 2.2.9.1701下载与SHA256校验通过并输出WIN_ACME_READY。
+- 用户已明确确认公开网站及接受Let’s Encrypt订阅协议。根域名/@和www的A记录均已指向121.196.193.142，安全组新增80/443入站规则（0.0.0.0/0），服务器新增仅80/443的Windows防火墙规则；未修改其他端口规则。
+- 新增publish-domain.ps1与issue-letsencrypt.ps1，已由云助手任务t-hz070te3jc0yyo0执行，Exit0。IIS保留127.0.0.1:8080，新增两个域名各自的80/443绑定，HTTPS为SNI sslFlags=1。没有新增费用或购买阿里云测试证书。
+- Let’s Encrypt证书CN=sansheng.art，覆盖sansheng.art和www.sansheng.art，Issuer YR2，指纹46E75F1A71E7FBF6492918F73C477D144D07DE4F，到期2027-01-20 21:27:07（北京时间）；配置win-acme每日检查续期任务，首次下一次执行2026-10-23，状态Ready；尚未经历实际到期续期，不能说续期已实测成功。工具目录必须保留，源站80端口及HTTP-01验证能力必须保留。
+- 最终审计t-hz070tektcq7xmo Exit0，输出FINAL_DEPLOYMENT_AUDIT_OK；已在服务器incoming保存release-775f457-files.json，共1037个文件SHA256基线。公网curl普通域名及指定ECS IP的严格TLS校验都200；www HTTPS200，F1视频Range206/1024字节，JS MIME和nosniff正常。
+- 浏览器正式站https://sansheng.art/实看：首页及ICP备案链接正常，滚轮进入作品页正常，Playground机器人和画廊正常，TVC简介保留。首次机器人动态模块请求曾报Failed to fetch，服务器对应文件200；刷新后正常渲染且无新增同类错误，记录为一次加载失败，不宣称已经做了代码重试修复。未做移动端/FPS/长期稳定性测试。
+- HTTP目前仍可访问，尚未配置HTTP强制跳转HTTPS；正式对外分享https://sansheng.art/。未来换版本要保留现有五个绑定与续期任务，不能直接运行仍限定环回绑定的activate-loopback-release.ps1；先扩展该脚本的绑定检查或使用保留绑定的更新流程。源码+4个工作区补丁是本次实际版本，相关改动尚未提交推送。
+
+
+## ECS 更新进行中（2026-10-22，E: 盘，本节优先于下方各节）
+- 本轮从 9454a21 快进到 775f457（`优化照片墙动态素材与滚动播放并更新交接`）。拉取时先清理了 30 分钟前的陈旧 `.git/index.lock`（0 字节、无 git 进程），随后 fetch 因代理链路抖动重试一次成功；工作区两处未提交改动（`PlaygroundPage.jsx`、`PlaygroundPage.module.css` 的 TVC 标题文案块）全程保留，未被覆盖。未执行 reset --hard 或强制推送。
+- 本机复验：11 项 Node 测试全通过；`generate-work-previews.mjs --check` 通过，工作图片 87 项、动态图 8 处、引用缺失 0、poster 合计 1,558,674 字节（1.49MiB），与上方交接一致。8 处分别为 TG01 (5) 无损、TG01 (6)/F2-1/K1 (2)/K1 (6)/H31 (4) q92–q96、F2-2 q96、H12-2 q93。
+- 注意：在本机运行 `--check` 会按本机 public 清单重写 `docs/runtime-assets-report.json`（本机 1017 个 public 文件，另一台机器 1142 个，差的 125 个是未引用试转文件）。发布集合不受影响（仍 915 项 / 677.62MiB），已把该报告恢复到已提交状态，没有把本机清单差异提交进去。
+- 部署脚本已参数化，不再写死 c56b489 与 1021 条清单：`download-source.ps1`/`build-downloaded-source.ps1` 必须传 `-Commit`（版本目录取前 7 位）；`activate-loopback-release.ps1 -Version` 改为逐项枚举版本目录做 IIS 验收，不再依赖本机清单；`verify-release-manifest.ps1 -Version [-Generate]` 可从服务器版本目录反向生成清单；`receive-release.ps1 -Version -ArchiveSha256 [-PartCount]` 仅用于上传打包流程。6 个脚本语法检查通过，README 已补参数说明。**这些改动尚未提交，也尚未在服务器上执行过。**
+- 已为 775f457 准备三步云助手命令（存于 `.git/iis-release/`，未提交）：`cloud-assistant-1-download-775f457.txt`（2624 字符）、`cloud-assistant-2-build-775f457.txt`（6749 字符）、`cloud-assistant-3-activate-775f457.txt`（5194 字符），均在 18432 字符编辑器上限内并通过 PowerShell 语法解析。命令 1 含磁盘预检（C 盘不足 6GB 直接中止），curl 超时放宽到 7200 秒（约 1.3GB 源码在 3Mbps 下接近 1 小时，原 3600 秒不足）。
+- 下载链接为 GitHub codeload 短期签名地址，只写入 `.git/iis-release/archive-url-775f457.txt`，不进聊天记录、不进 Git、不下发到服务器脚本文件以外的地方。web.config 未改动，SHA-256 仍为 d3e5bdbf6a7c5e68afc4b39576c4bab00e645b94b9a2a17ba89a68670052e7b8，base64 往返校验字节一致。
+- **当前状态：ECS 侧尚未执行任何命令，服务器仍为 c56b489，站点仍仅绑定 127.0.0.1:8080。** 本轮不绑定域名、不改安全组、不开放公网。执行结果以三步实际输出为准，完成后回填本节。
+
 ## 最新收工交接（2026-10-22，优先于下方各轮历史状态）
 - 本轮基线9454a21，分支feature/project-showcase。本次同步包括本日素材新增/压缩、按时长分档规则、照片墙滚动减负、生成脚本、回归检查与交接；依赖清单未变，没有安装或升级依赖。下方各轮“尚未提交/未完整构建”等是当时记录，本节验证结果覆盖这些历史状态；实际提交号和推送结果以聊天末尾fetch核验为准。
 - 工作图片当前87项、8处动态图：TG01 (5)5.54MiB无损、TG01 (6)2.99MiB、F2-1为14.72MiB、F2-2为12.18MiB、K1 (2)2.90MiB、K1 (6)1.76MiB、H12-2为5.63MiB、H31 (4)4.63MiB。最终文件以images.json中rgb-lossless/rgb-q92/q93/q96引用为准，所有8张最终动画和8张无损首帧poster一起纳入Git；原图/动态预览复用同一动画文件。
