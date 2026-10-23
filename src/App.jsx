@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
@@ -13,6 +13,38 @@ import { PROJECTS } from './data/projects'
 import styles from './App.module.css'
 
 const LanyardBadge = lazy(() => import('./components/LanyardBadge/LanyardBadge'))
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+// 黑场幕布升降时长（与 App.module.css 中 .veilCover / .veilReveal 的 transition-duration 一致）
+const VEIL_MS = 500
+
+// 页面切换黑场期间等待新页面真正就绪：视口内图片解码完成、主界面首帧已绘制、字体就绪。
+// 超过上限仍揭幕，避免无限黑屏。
+async function waitForPageReady(selector, timeoutMs = 8000) {
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  // 字体最多等 1.2 秒，避免未使用的字体让状态一直是 loading。
+  await Promise.race([document.fonts?.ready || Promise.resolve(), wait(1200)])
+  const start = Date.now()
+  const deadline = start + timeoutMs
+  const robotDeadline = start + 2500
+  while (Date.now() < deadline) {
+    const root = selector ? document.querySelector(selector) : document.body
+    if (!root) { await wait(60); continue }
+    const pendingImages = [...root.querySelectorAll('img')].filter((img) => {
+      const rect = img.getBoundingClientRect()
+      const nearViewport = rect.bottom > -200 && rect.top < window.innerHeight + 200
+      return nearViewport && (!img.complete || img.naturalWidth === 0)
+    })
+    const showcase = root.querySelector('[data-showcase-canvas]')
+    const showcaseReady = !showcase || showcase.dataset.showcaseReady === '1'
+    const robotWrap = root.querySelector('[data-spline-active]')
+    const robotReady = !robotWrap || robotWrap.querySelector('canvas')?.style.display === 'block' || Date.now() > robotDeadline
+    if (!pendingImages.length && showcaseReady && robotReady) return true
+    await wait(120)
+  }
+  return false
+}
 
 function App() {
   const videoRef = useRef(null)
@@ -30,6 +62,39 @@ function App() {
   const [robotWarm, setRobotWarm] = useState(false)
   const [introReady, setIntroReady] = useState(false)
   const playgroundActive = phase === 'section' && menuSection === 'PLAYGROUND'
+
+  // 黑场过渡：幕布从下方升起 500ms 盖满 → 应用页面切换 → 等待新页面就绪
+  // → 停留 150ms → 幕布从上往下降回去 500ms，露出已就绪的新页面。
+  const [veilPhase, setVeilPhase] = useState('idle') // idle | cover | reveal
+  const transitioningRef = useRef(false)
+  const runTransition = useCallback(async (apply, { waitReady = true, waitFor = null } = {}) => {
+    if (transitioningRef.current) return
+    transitioningRef.current = true
+    // 先让幕布完全盖住再换页面，避免中途瞥见新旧交替。
+    setVeilPhase('cover')
+    await wait(VEIL_MS)
+    apply()
+    if (waitReady) await waitForPageReady(waitFor)
+    await wait(150)
+    setVeilPhase('reveal')
+    await wait(VEIL_MS)
+    setVeilPhase('idle') // 停在视口下方（与 reveal 终点同一位置），不会跳变
+    await wait(60)
+    transitioningRef.current = false
+  }, [])
+
+  // 悬停 CONTACT 即提前挂载工牌（物理/模型先加载，点击即刻下落）。
+  // 注意：不要在悬停 PLAYGROUND 时挂载机器人——那会在主界面额外创建一个
+  // WebGL 上下文，低端 GPU 上可能导致螺旋场景创建失败。
+  useEffect(() => {
+    if (phase === 'intro') return
+    const onOver = (e) => {
+      const link = e.target.closest?.('[data-nav]')
+      if (link?.getAttribute('data-nav') === 'CONTACT') setBadgeMounted(true)
+    }
+    document.addEventListener('mouseover', onOver)
+    return () => document.removeEventListener('mouseover', onOver)
+  }, [phase])
   useEffect(() => {
     if (!introReady) return
     import('./components/ProjectShowcase/gl/scene.js').catch(() => {})
@@ -46,7 +111,11 @@ function App() {
 
   useVideoScroll(
     videoRef,
-    { onEnd: () => setPhase('showcase'), disabled: phase !== 'intro' || !introReady },
+    {
+      // 滚动到结尾后同样走黑场过渡，等主界面首帧就绪再揭幕。
+      onEnd: () => runTransition(() => setPhase('showcase'), { waitFor: '[data-page="showcase"]' }),
+      disabled: phase !== 'intro' || !introReady,
+    },
     introKey,
   )
 
@@ -108,39 +177,55 @@ function App() {
 
   // 返回开场页（首页）：重置开场视频并回到 intro 阶段。
   const goHome = () => {
-    setSelectedProjectId(null)
-    setLastCardIndex(null) // 回到开场页后，下次进入主界面重新入场
-    setHeroGone(false)
-    setBadgeVisible(false) // 回到开场页，收起工牌
-    setBadgeMounted(false)
-    setIntroKey((k) => k + 1)
-    setIntroReady(false)
-    setPhase('intro')
+    runTransition(() => {
+      setSelectedProjectId(null)
+      setLastCardIndex(null) // 回到开场页后，下次进入主界面重新入场
+      setHeroGone(false)
+      setBadgeVisible(false) // 回到开场页，收起工牌
+      setBadgeMounted(false)
+      setIntroKey((k) => k + 1)
+      setIntroReady(false)
+      setPhase('intro')
+    }, { waitReady: false })
   }
 
   // 点击卡片 → 进入项目详情页；返回 → 回到作品主界面。
   const openProject = (id, index) => {
-    setLastCardIndex(index)
-    setSelectedProjectId(id)
-    setPhase('detail')
+    runTransition(() => {
+      setLastCardIndex(index)
+      setSelectedProjectId(id)
+      setPhase('detail')
+    }, { waitFor: '[data-page="detail"]' })
   }
 
   const closeProject = () => {
-    setSelectedProjectId(null)
-    setPhase('showcase')
+    runTransition(() => {
+      setSelectedProjectId(null)
+      setPhase('showcase')
+    }, { waitFor: '[data-page="showcase"]' })
   }
 
   // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
   // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
-    if (item === 'PLAYGROUND') { preserveCardSwapOrientation(); setRobotWarm(true) }
     if (item === 'CONTACT') {
       setBadgeMounted(true)
       setBadgeVisible((v) => !v)
       return
     }
-    setMenuSection(item)
-    setPhase('section')
+    if (item === 'PLAYGROUND') {
+      runTransition(() => {
+        preserveCardSwapOrientation()
+        setRobotWarm(true)
+        setMenuSection(item)
+        setPhase('section')
+      }, { waitFor: '[data-page="playground"]' })
+      return
+    }
+    runTransition(() => {
+      setMenuSection(item)
+      setPhase('section')
+    }, { waitFor: item === 'ABOUT' ? '[data-page="about"]' : '[data-page="section"]' })
   }
 
   // 工牌下落可见时，点击工牌以外的区域（除 CONTACT 菜单外）收起工牌
@@ -157,8 +242,10 @@ function App() {
 
   // 关闭占位新界面，返回作品主界面。
   const closeSection = () => {
-    setMenuSection(null)
-    setPhase('showcase')
+    runTransition(() => {
+      setMenuSection(null)
+      setPhase('showcase')
+    }, { waitFor: '[data-page="showcase"]' })
   }
 
   return (
@@ -231,7 +318,8 @@ function App() {
 
       {(robotWarm || playgroundActive) && (
         <div inert={!playgroundActive} aria-hidden={!playgroundActive} style={{ position: 'absolute', inset: 0, visibility: playgroundActive ? 'visible' : 'hidden' }}>
-          <PlaygroundPage active={playgroundActive} sceneActive={playgroundActive && pageVisible} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          {/* revealed：幕布完全退去后才让页面内的入场动画开始，避免动画藏在黑场后面 */}
+          <PlaygroundPage active={playgroundActive} sceneActive={playgroundActive && pageVisible} revealed={veilPhase === 'idle'} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 
@@ -245,6 +333,11 @@ function App() {
           </Suspense>
         </div>
       )}
+      {/* 黑场过渡：幕布自下而上盖住整屏，等新页面就绪后再自上而下降下去 */}
+      <div
+        className={`${styles.veil} ${veilPhase === 'cover' ? styles.veilCover : veilPhase === 'reveal' ? styles.veilReveal : ''}`}
+        aria-hidden="true"
+      />
     </div>
     </ContactActiveContext.Provider>
   )

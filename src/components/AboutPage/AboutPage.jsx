@@ -89,7 +89,7 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
   const [activeCard, setActiveCard] = useState(null) // 当前弹出的爱好卡片（{ image, alt }）
 
   return (
-    <section className={styles.page}>
+    <section className={styles.page} data-page="about">
       {/* 背景人物图：全屏铺满（不受内容 max-width 限制），置于文字下层，不拦截鼠标 */}
       <img className={styles.bg} src="/about-背景图.webp" alt="" aria-hidden="true" draggable={false} />
 

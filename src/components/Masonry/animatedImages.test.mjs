@@ -13,7 +13,9 @@ test('only visible animations play, yield to scrolling and overlays, and release
     constructor(callback) { this.callback = callback; observer = this; this.observed = [] }
     observe(image) { this.observed.push(image) }
     disconnect() { this.disconnected = true }
-    show(image, isIntersecting) { this.callback([{ target: image, isIntersecting }]) }
+    show(image, isIntersecting, ratio = 1) {
+      this.callback([{ target: image, isIntersecting, intersectionRatio: isIntersecting ? ratio : 0 }])
+    }
   }
   const previous = Object.fromEntries(['document', 'window', 'IntersectionObserver'].map(key => [key, globalThis[key]]))
   Object.assign(globalThis, { document: page, window: viewport, IntersectionObserver: Observer })
@@ -59,9 +61,22 @@ test('only visible animations play, yield to scrolling and overlays, and release
   assert.equal(first.getAttribute('src'), 'first.webp')
 
   observer.show(first, false)
-  observer.show(second, true)
+  observer.show(second, true, 0.8)
   assert.equal(first.getAttribute('src'), 'first-poster.webp')
   assert.equal(second.getAttribute('src'), 'second.webp')
+
+  // 同时可见多张时只播放占比最大的一张，其余保持静帧。
+  observer.show(first, true, 0.6)
+  assert.equal(second.getAttribute('src'), 'second.webp', 'larger visible ratio keeps playing')
+  assert.equal(first.getAttribute('src'), 'first-poster.webp', 'second animation stays static')
+  observer.show(first, true, 1)
+  assert.equal(first.getAttribute('src'), 'first.webp', 'most-visible animation takes over')
+  assert.equal(second.getAttribute('src'), 'second-poster.webp')
+
+  // 回到只有第二张可见的状态，供后续可见性切换断言使用。
+  observer.show(first, false)
+  assert.equal(second.getAttribute('src'), 'second.webp')
+  assert.equal(first.getAttribute('src'), 'first-poster.webp')
   page.hidden = true
   page.dispatchEvent(new Event('visibilitychange'))
   assert.equal(second.getAttribute('src'), 'second-poster.webp')

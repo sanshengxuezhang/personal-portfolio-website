@@ -261,14 +261,21 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
 
   const entryWait = setTimeout(() => {
     pending = 0;
+    markReady();
     beginEntry();
   }, ENTRY_WAIT_LIMIT);
+
+  // 供黑场过渡判断主界面是否已经可以显示（贴图已就绪或已到等待上限）。
+  function markReady() {
+    canvas.dataset.showcaseReady = "1";
+  }
 
   // Counts down to the open. Guarded against the wait limit having fired first,
   // which would otherwise restart the entry as the late textures trickled in.
   function textureSettled() {
     if (pending === 0 || --pending > 0) return;
     clearTimeout(entryWait);
+    markReady();
     beginEntry();
   }
 
@@ -610,6 +617,9 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
         card.material.dispose();
       });
       renderer.dispose();
+      // 显式释放 WebGL 上下文：反复进入/离开主界面时，避免上下文堆积导致
+      // 下一次创建失败（表现为刷新后螺旋空白）。
+      renderer.forceContextLoss();
     },
   };
 }

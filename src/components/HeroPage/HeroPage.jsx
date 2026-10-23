@@ -16,6 +16,7 @@ const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
 export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, onEnter }) {
   const { progress, ready, failed } = useIntroVideo(videoRef)
+  const [minSplashDone, setMinSplashDone] = useState(false)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
   const canvasRef = useRef(null)
@@ -26,6 +27,12 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
   useEffect(() => {
     onReady(ready && !failed)
   }, [ready, failed, onReady])
+
+  // 开屏进度条最短展示时间：即使视频很快解码，也保留约 1.4 秒的展示节奏。
+  useEffect(() => {
+    const timer = setTimeout(() => setMinSplashDone(true), 1400)
+    return () => clearTimeout(timer)
+  }, [])
 
   // GSAP entrance animations — staggered reveal on mount
   useGSAP(() => {
@@ -123,7 +130,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
         >
           {ready && <MainTitle />}
         </div>
-        {!ready && (
+        {!(ready && minSplashDone) && (
           <div className={`${styles.loading} ${progress === 100 ? styles.loadingComplete : ''}`}>
             <div className={styles.loadingProgress} role="progressbar" aria-label="首页视频加载进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress ?? undefined}>
               <div className={`${styles.loadingTrack} ${progress === null ? styles.indeterminate : ''}`}>

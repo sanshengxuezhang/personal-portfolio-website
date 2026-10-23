@@ -1,4 +1,4 @@
-import { Euler, Matrix4, Mesh, MeshBasicMaterial, Quaternion, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { Euler, Matrix4, Quaternion, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js'
 
 export async function attachRobotLogo(app) {
@@ -35,6 +35,7 @@ export async function attachRobotLogo(app) {
       })
     })
   } catch (error) {
+    app.canvas.dataset.logoError = String(error?.message).slice(0, 300)
     if (!error.message.includes('classic WebGL')) throw error
   }
   if (material) {
@@ -48,15 +49,13 @@ export async function attachRobotLogo(app) {
     })
     remove = () => { if (!app.disposed) app.removeObject(decal) }
   } else {
-    material = new MeshBasicMaterial({
-      map: texture, transparent: true, opacity: 0.4, depthWrite: false,
-      polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false,
-    })
-    const decal = new Mesh(geometry, material)
-    decal.name = 'Sansheng chest logo'
-    decal.raycast = () => {}
-    body.add(decal)
-    remove = () => body.remove(decal)
+    // Classic WebGL：Spline 运行时内置的是旧版 three，若把项目 three 创建的 Mesh
+    // 加进它的场景，渲染时会调用旧版 Matrix4 不存在的 determinantAffine 并抛错，
+    // 导致整个机器人场景停止/空白。这里放弃贴花，保证机器人本体正常显示。
+    app.canvas.dataset.logoState = 'skipped-classic-webgl'
+    geometry.dispose()
+    texture.dispose()
+    return () => {}
   }
   app.requestRender()
   app.canvas.dataset.logoState = `attached-${geometry.attributes.position.count}`

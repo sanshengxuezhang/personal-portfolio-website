@@ -74,6 +74,9 @@ await visit(path.join(root, 'src/main.jsx'))
 // Explicit derived paths and binary-scene resources that text scanning cannot infer.
 for (const project of PROJECTS) for (const image of project.detailImages || []) await addAsset(image.replace(/\.webp$/, '.thumb.webp'))
 for (const url of available.keys()) if (url.startsWith('/robot/')) keep.add(url)
+// Self-hosted Spline runtime wasm files: resolved at runtime from the wasmPath prop,
+// so no literal URL appears in source for the text scanner to find.
+for (const url of available.keys()) if (url.startsWith('/spline-runtime/')) keep.add(url)
 for (const url of ['/fonts/README.md', '/fonts/MiSans-license.md', '/fonts/IBM-Plex-OFL.txt']) {
   if (!available.has(url)) throw new Error(`Font attribution missing: ${url}`)
   keep.add(url)

@@ -19,17 +19,36 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
     }
 
     let targetTime = 0
+    let desiredTime = 0 // 用户滚轮累计的目标位置；缓冲增长后再追上
     let animating = false
     let ready = false
 
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+
+    // 目标时间点之前、已缓冲到的最远位置；超出缓冲时停在这里，避免 seek 到未下载区域。
+    const bufferedEndAt = (time) => {
+      const ranges = video.buffered
+      let end = 0
+      for (let i = 0; i < ranges.length; i++) {
+        if (ranges.start(i) <= time + 0.1) end = Math.max(end, Math.min(ranges.end(i), time))
+      }
+      return end
+    }
+
     const onReady = () => {
       ready = true
-      targetTime = video.currentTime
+      targetTime = desiredTime = video.currentTime
     }
     video.addEventListener('loadedmetadata', onReady)
     if (video.readyState >= 1) {
       ready = true
-      targetTime = video.currentTime
+      targetTime = desiredTime = video.currentTime
+    }
+
+    const finish = () => {
+      if (endedRef.current) return
+      endedRef.current = true
+      onEndRef.current?.()
     }
 
     const tick = () => {
@@ -37,14 +56,33 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
         animating = false
         return
       }
-      const diff = targetTime - video.currentTime
-      if (Math.abs(diff) < 0.0005) {
+      // 缓冲增长后自动把目标推进到已下载的位置
+      targetTime = Math.min(desiredTime, bufferedEndAt(desiredTime))
+      if (desiredTime >= video.duration - 0.01 && video.currentTime >= video.duration - 0.05) {
         animating = false
+        finish()
         return
       }
-      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + diff * 0.12))
+      const diff = targetTime - video.currentTime
+      if (Math.abs(diff) < 0.0005) {
+        animating = false // 等待缓冲；progress 事件会重新启动
+        return
+      }
+      video.currentTime = clamp(video.currentTime + diff * 0.12, 0, video.duration)
       requestAnimationFrame(tick)
     }
+
+    const pump = () => {
+      if (animating) return
+      animating = true
+      requestAnimationFrame(tick)
+    }
+
+    // 下载进度增加时继续追赶累计的目标位置
+    const onProgress = () => {
+      if (ready && desiredTime > video.currentTime + 0.001) pump()
+    }
+    video.addEventListener('progress', onProgress)
 
     const onWheel = (e) => {
       if (!ready || !video.duration) return
@@ -52,18 +90,11 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
 
       e.preventDefault()
 
-      targetTime = Math.max(0, Math.min(video.duration, targetTime + e.deltaY * sensitivity))
-
-      if (targetTime >= video.duration - 0.01) {
-        endedRef.current = true
-        onEndRef.current?.()
-        return
-      }
-
-      if (!animating) {
-        animating = true
-        requestAnimationFrame(tick)
-      }
+      // 限制单次滚轮增量：触控板一次快速滑动可能抛出很大的 deltaY，
+      // 不限制会直接跨完整段视频，表现为“没有滚动播放、直接进入”。
+      const step = clamp(e.deltaY, -140, 140) * sensitivity
+      desiredTime = clamp(desiredTime + step, 0, video.duration)
+      pump()
     }
 
     window.addEventListener('wheel', onWheel, { passive: false })
@@ -71,6 +102,7 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
     return () => {
       window.removeEventListener('wheel', onWheel)
       video.removeEventListener('loadedmetadata', onReady)
+      video.removeEventListener('progress', onProgress)
     }
   }, [videoRef, sensitivity, resetKey, disabled])
 }

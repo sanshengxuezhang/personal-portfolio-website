@@ -30,7 +30,8 @@ const TVC_ITEMS = [
   { id: 'placeholder-10', src: '/Playground/渲染拍摄/previews/H26 (11).1f42f42ad9d2-640.webp', alt: '视频占位封面', title: '视频 10', subtitle: 'TVC / 短视频' },
 ]
 
-export default function PlaygroundPage({ active = true, sceneActive = active, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+// revealed：黑场幕布已完全退去。入场动画要等这一刻再触发，否则整段动画都藏在黑场后面。
+export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   const pageRef = useRef(null)
   const [category, setCategory] = useState(null)
   const [videoOpen, setVideoOpen] = useState(false)
@@ -68,7 +69,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
   }
 
   return (
-    <section ref={pageRef} className={styles.page}>
+    <section ref={pageRef} className={styles.page} data-page="playground">
       {active && category === 'TVC/短视频' && (
         <div className={styles.starfield} aria-hidden="true">
           <Particles
@@ -162,7 +163,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, on
         <main key={category} className={`${styles.categoryPage} ${styles.categoryEnter}`}><h1>{category}</h1></main>
       ) : <div className={styles.scroll}>
         <div className={styles.gallery}>
-          <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active} tilt={0} height={540} onItemClick={(item) => setCategory(item.label)} />
+          <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active && revealed} tilt={0} height={540} onItemClick={(item) => setCategory(item.label)} />
         </div>
       </div>}
       {videoOpen && active && category === 'TVC/短视频' && tvcWork === 'f1' && (

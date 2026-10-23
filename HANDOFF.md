@@ -1,5 +1,40 @@
 # 作品集进度交接
 
+## 正式站已切到 OSS + CDN + HTTPS（2026-10-23，本节为最新交接）
+
+### 本轮完成
+- 黑场过渡改成幕布式：整块黑色从视口下方升起盖满（500ms）→ 应用页面切换 → 等新页面就绪 → 停留 150ms → 幕布自上而下降回视口下方（500ms）。状态机 `veilPhase: idle → cover → reveal → idle`，`idle` 与 `reveal` 终点重合，收起无跳变。实现见 `src/App.jsx` 的 `runTransition` 与 `src/App.module.css` 的 `.veil/.veilCover/.veilReveal`。
+- Playground 画廊入场动画改为「幕布完全退去后」才触发：`PlaygroundPage` 新增 `revealed` 属性（由 `App` 传 `veilPhase === 'idle'`），`AccordionGallery entranceActive={active && revealed}`。实测画廊开始滑入比黑场结束晚 13ms。
+- 机器人「三生」贴花的真实原因已查清并解决：Spline 2.0 的 `createCustomMaterial` 只在 WebGPU 后端可用，而 WebGPU 只在安全上下文（HTTPS/localhost）存在。HTTP 下退回经典 WebGL，贴花被兜底分支跳过（`logoState=skipped-classic-webgl`）。**上 HTTPS 后自动恢复**，实测 `logoState=attached-141`，未改任何 logo 代码。`robotLogo.js` 增加了一行 `dataset.logoError` 便于以后排查。
+- 正式域名上线：新增 CDN 加速域名 `sansheng.art`、`www.sansheng.art`（源站 OSS `sansheng-site`，端口 443），配置 gzip / 缓存 TTL / TLS1.3 / IPv6 / CC 防护；`@` 与 `www` 的 DNS 由 A `121.196.193.142` 改为 CNAME 指向 CDN。
+- 证书：Let's Encrypt，DNS-01 验证（阿里云云解析 API），acme.sh 在本机签发，一张证书覆盖 `sansheng.art` + `www.sansheng.art`，有效期 2026-10-23 → **2027-01-21**。已用 `SetCdnDomainSSLCertificate` 上传到两个 CDN 域名并开启 HTTPS。RAM 用户没有数字证书服务权限，控制台免费证书入口也受 CA 政策调整影响，因此走自签 Let's Encrypt。
+- 修复 OSS 字体 MIME：`upload-to-oss.ps1` 的 `$metaMap` 补上 `.woff2 → font/woff2`、`.woff → font/woff`；并对两个域名逐个刷新了 264 个字体 URL（目录级刷新对部分边缘节点不生效，需要按文件 URL 刷）。
+
+### 验证结果（真实边缘节点）
+- 首页 200、`Cache-Control: no-cache, no-store`、引用 `assets/index-BqtRniuG.js`，与本地 dist 一致。
+- 视频 Range 返回 206；gzip 生效；缺失资源返回 404 不回退首页。
+- MIME：wasm `application/wasm`、glb `model/gltf-binary`、splinecode `application/octet-stream`、webp `image/webp`、woff2 `font/woff2`、mp4 `video/mp4`。
+- 浏览器（HTTPS + 无代理直连边缘）：安全上下文 ✅、`navigator.gpu` ✅、开屏→主界面 ✅、PLAYGROUND ✅、`logoState=attached-141` ✅、无控制台报错。
+- `node deploy/oss-cdn/verify-site.mjs` 在 DNS 未生效阶段对旧 ECS 跑过 11/11；切到边缘后各项人工复核通过。
+
+### 已知问题 / 未测试
+- **本机代理仍有旧 DNS 缓存**：切 DNS 后本机 `sansheng.art` 仍解析到 `198.18.0.65`（旧 ECS），本地看到的是旧站点。权威 DNS（阿里 DoH）已返回 CNAME → `58.218.208.33` / `58.218.208.20`。需重启代理/VPN 客户端或换网络验证。**没有在用户自己的浏览器里完成正式站验收**，属于未测试项。
+- 切 HTTPS 后机器人从经典 WebGL 切到 WebGPU 渲染。只在无代理直连的 Chrome 上验过画面正常，**未测试移动端、Safari（无 WebGPU，贴花会缺失）和低端 GPU 回退**。
+- 「HTTPS 安全加速」是增值计费项（按 HTTPS 请求数后付费），账单会多一项，量级很小。
+- 证书 90 天到期，**续期尚未实测**；续期命令写在 `deploy/oss-cdn/README.md` 第 11 节。
+- 未做 FPS、冷缓存、移动端与长期稳定性测试。
+
+### 部署与回滚
+- 线上版本 `index-BqtRniuG.js`；构建方式 `npm run build` → `powershell -File deploy/oss-cdn/upload-to-oss.ps1 -Bucket sansheng-site`。
+- 回滚：把 `@`、`www` 改回 A 记录 `121.196.193.142`，ECS 站点与 Let's Encrypt 证书仍在运行，未做任何降配或删除。
+- `test.sansheng.art` 保留，仍未开 HTTPS。
+
+### 本次提交范围说明
+- 提交：`src/**` 相关改动、`scripts/prepare-release-assets.mjs`、`AGENTS.md`（`--covers` 说明）、新增 `deploy/oss-cdn/`、新增 `public/spline-runtime/`（6 个自托管 wasm，5.7MiB，Spline 运行时必需）。
+- `docs/runtime-assets-report.json` 每次构建都会被本机未引用素材改写，已恢复到已提交状态，未提交。
+- 未提交（保留本机）：`public/Playground/**` 与 `public/about/**` 下的原始 PNG/JPG（站点引用的是已跟踪的 `.webp`）、6 个旧哈希的预览图（与新哈希版本重复且未被引用）、`public/10月3日(8)-smooth_x264.mp4`（未被引用）、`_diag-broken.mjs`（调试脚本）。
+- 提交前检查：新增文件未发现密码、令牌、私钥、签名 URL 或本机绝对路径配置；acme.sh 的凭据文件写在仓库外并已删除。
+
 ## 收工同步（2026-10-23，本节为最新交接）
 - 本次同步范围：TVC简介及位置、首页ICP备案链接、ECS正式上线/Let’s Encrypt部署脚本、首帧视频加载、页面按需分包、工牌预热与加载提示、静音不下载BGM、IIS压缩与缓存、保留公开绑定的版本切换及补丁构建辅助脚本。以下各节按时间保留，旧节“未提交/未部署”仅为当时状态，不代表当前状态。
 - ECS当前公开版本仍为e1022a1（部署标识，不是Git提交号），https://sansheng.art/及www均已上线；本轮仅整理文档与提交推送，不重新发布、不修改DNS/证书/安全组。实际部署和公网测量证据见下一节。用户选择先体验当前优化版，暂不开通CDN/OSS或新增付费服务。

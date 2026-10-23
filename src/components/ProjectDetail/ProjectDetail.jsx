@@ -30,6 +30,22 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
   // 详情长图路径 → 缩略图小图路径（01.webp → 01.thumb.webp）
   const thumbOf = (src) => src.replace(/\.webp$/, '.thumb.webp')
 
+  // 优先加载详情页首屏长图：不等兄弟图片排队，进入详情立刻预取前两张。
+  useEffect(() => {
+    const images = project?.detailImages || []
+    if (!images.length) return
+    const links = images.slice(0, 2).map((src) => {
+      const link = document.createElement('link')
+      link.rel = 'preload'
+      link.as = 'image'
+      link.href = src
+      link.fetchPriority = 'high'
+      document.head.appendChild(link)
+      return link
+    })
+    return () => links.forEach((link) => link.remove())
+  }, [project])
+
   // 离开详情页时，若视频曾暂停背景音乐，恢复它。
   useEffect(() => {
     return () => {
@@ -160,7 +176,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
     : [project.image]
 
   return (
-    <section className={styles.container} ref={scrollRef}>
+    <section className={styles.container} ref={scrollRef} data-page="detail">
       {/* 顶部栏：与主页面一致（返回键 + 音乐开关 + 邮箱）+ 左侧菜单 */}
       <header className={styles.header}>
         <BackButton className={styles.back} onClick={onBack} />
@@ -196,6 +212,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
                 className={styles.thumbImg}
                 draggable={false}
                 loading="lazy"
+                fetchPriority="low"
               />
             ))}
           </div>
@@ -230,6 +247,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
               src={project.videoCover}
               alt={`${project.name} 视频`}
               draggable={false}
+              fetchPriority="low"
             />
             <span className={styles.videoCoverPlay} aria-hidden="true">
               <svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor">
@@ -246,6 +264,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
             className={styles.image}
             loading="lazy"
             decoding="async"
+            fetchPriority={i < 2 ? 'high' : 'auto'}
             draggable={false}
             onClick={() => setZoomSrc(src)}
           />

@@ -30,6 +30,7 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
           onFocus={() => { if (item === 'CONTACT') warmContact() }}
           aria-current={item === currentItem ? 'page' : undefined}
           href="#"
+          data-nav={item}
           data-contact={item === 'CONTACT' ? '' : undefined}
           onClick={(e) => {
             e.preventDefault()
