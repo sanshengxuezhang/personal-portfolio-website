@@ -132,11 +132,11 @@ function App() {
     audio.preload = 'none'
     audioRef.current = audio
     audio.loop = true
-    audio.volume = 0 // 开发期间暂时静音；项目结束恢复为 0.6。
+    audio.volume = 0.6 // 正常背景音量；页面音乐开关及视频联动继续控制播放。
     audio.muted = true // 静音状态下先自动播放，绕过浏览器自动播放限制
 
     if (audio.volume > 0) {
-      if (!audio.src) audio.src = '/bgm.mp3'
+      if (!audio.src) audio.src = '/bgm-hq-f482aab3a43e.mp3'
       audio.play().catch(() => {})
     }
 
@@ -145,7 +145,7 @@ function App() {
     const unlock = () => {
       audio.muted = false
       if (audioOnRef.current && audio.volume > 0) {
-        if (!audio.src) audio.src = '/bgm.mp3'
+        if (!audio.src) audio.src = '/bgm-hq-f482aab3a43e.mp3'
         audio.play().catch(() => {})
       }
     }
@@ -164,7 +164,7 @@ function App() {
     const audio = audioRef.current
     if (!audio) return
     if (audioOn && audio.volume > 0) {
-      if (!audio.src) audio.src = '/bgm.mp3'
+      if (!audio.src) audio.src = '/bgm-hq-f482aab3a43e.mp3'
       audio.play().catch(() => {})
     }
     else audio.pause()

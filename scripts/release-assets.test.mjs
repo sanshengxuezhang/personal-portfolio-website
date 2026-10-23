@@ -34,7 +34,7 @@ test('every photo original, responsive preview and gallery cover is retained', (
 test('3D scenes, textures, shader masks, About icons and font licenses remain', () => {
   const urls = ['/card.glb', '/lanyard-1.webp', '/card-base-dark-4.webp', '/profile-card-front.webp',
     '/profile-card-logo-pattern.svg', '/profile-card-grain.webp', '/robot/scene.splinecode', '/robot/sansheng-logo.webp',
-    '/hero-first-frame.webp', '/10月3日(8)-scrub-gop4.mp4', '/about-背景图.webp', '/bgm.mp3',
+    '/hero-first-frame.webp', '/10月3日(8)-scrub-gop4.mp4', '/about-背景图.webp', '/bgm-hq-f482aab3a43e.mp3',
     '/fonts/fonts.css', '/fonts/README.md', '/fonts/MiSans-license.md', '/fonts/IBM-Plex-OFL.txt',
     ...Object.values(read('src/components/AboutPage/iconPreviews.json'))]
   for (const url of urls) assert.ok(included.has(url), url)
@@ -45,6 +45,8 @@ test('excluded source videos still exist; the ECS video is the only asset above 
     assert.ok(!included.has(url), url)
     assert.ok(fs.existsSync('public' + url), 'Original must stay: ' + url)
   }
+  assert.ok(!included.has('/bgm.mp3'), 'Original music stays local, outside the release')
+  assert.ok(fs.existsSync('public/bgm.mp3'), 'Original music must stay')
   // ECS deployment accepts the original F1 video; do not recompress it just for the former Pages limit.
   assert.ok(included.has('/Playground/TVC短视频/F1耳机-poster.webp'))
   assert.deepEqual(report.over25MiB.map(item => item.url), ['/Playground/TVC短视频/F1耳机.mp4'])

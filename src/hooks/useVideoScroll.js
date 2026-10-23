@@ -27,6 +27,9 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
 
     // 目标时间点之前、已缓冲到的最远位置；超出缓冲时停在这里，避免 seek 到未下载区域。
     const bufferedEndAt = (time) => {
+      // Intro Blob is assigned only after the entire file has downloaded.
+      // buffered can lag behind local decoding; it must not throttle local seeks.
+      if (video.src.startsWith('blob:')) return time
       const ranges = video.buffered
       let end = 0
       for (let i = 0; i < ranges.length; i++) {

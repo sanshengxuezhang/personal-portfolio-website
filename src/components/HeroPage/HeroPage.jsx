@@ -25,10 +25,10 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
   const footerRef = useRef(null)
 
   useEffect(() => {
-    onReady(ready && !failed)
-  }, [ready, failed, onReady])
+    onReady(ready && minSplashDone && !failed)
+  }, [ready, minSplashDone, failed, onReady])
 
-  // 开屏进度条最短展示时间：即使视频很快解码，也保留约 1.4 秒的展示节奏。
+  // 完整缓冲后才放行滚动，进度条最短保留约 1.4 秒的展示节奏。
   useEffect(() => {
     const timer = setTimeout(() => setMinSplashDone(true), 1400)
     return () => clearTimeout(timer)
@@ -136,11 +136,11 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
               <div className={`${styles.loadingTrack} ${progress === null ? styles.indeterminate : ''}`}>
                 <span style={progress === null ? undefined : { transform: `scaleX(${progress / 100})` }} />
               </div>
-              <span className={styles.loadingLabel}>{progress === null ? '加载中' : `${progress}%`}</span>
+              <span className={styles.loadingLabel}>{failed ? '视频加载失败，可直接进入作品' : progress === null ? '正在缓冲视频' : `${progress}%`}</span>
             </div>
           </div>
         )}
-        {(!ready || failed) && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
+        {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
       </div>
     </main>
   )

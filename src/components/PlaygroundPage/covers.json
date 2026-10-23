@@ -25,12 +25,12 @@
     "ratio": 0.8960612691466083
   },
   {
-    "img": "/Playground/插画/Frame 141.webp",
+    "img": "/Playground/插画/插画 (1).a71ea0d46332.webp",
     "label": "插画",
     "link": "#",
-    "thumbnail": "/Playground/covers/previews/Frame 141.2199742ecb95-640.webp",
-    "srcSet": "/Playground/covers/previews/Frame%20141.2199742ecb95-640.webp 640w, /Playground/covers/previews/Frame%20141.2199742ecb95-1280.webp 1280w, /Playground/%E6%8F%92%E7%94%BB/Frame%20141.webp 1792w",
-    "ratio": 1.3392857142857142
+    "ratio": 1.3392857142857142,
+    "thumbnail": "/Playground/covers/previews/插画 (1).a71ea0d46332.5eef0b703f36-640.webp",
+    "srcSet": "/Playground/covers/previews/%E6%8F%92%E7%94%BB%20(1).a71ea0d46332.5eef0b703f36-640.webp 640w, /Playground/covers/previews/%E6%8F%92%E7%94%BB%20(1).a71ea0d46332.5eef0b703f36-1280.webp 1280w, /Playground/%E6%8F%92%E7%94%BB/%E6%8F%92%E7%94%BB%20(1).a71ea0d46332.webp 1792w"
   },
   {
     "img": "/Playground/摄影.webp",
