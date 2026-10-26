@@ -21,12 +21,19 @@
 ### 已知问题与未测试项
 - `/视频/web/H32-1.mp4` 34.9MB，是运行素材里第二个超过 25MiB 的文件。未获压缩授权，保留原分辨率与时长。
 - `public/视频/`（TVC 网页版与卡片图，约 707MiB）和 `public/Playground` 下新增的 273 个素材**没有纳入 Git**，仓库总未跟踪体积约 1.6GB。这些是本地素材，正式站通过 OSS 上传获得；换电脑拉取后 Playground 的 TVC 视频会缺文件，需要在原机发布或另行同步素材。
-- 线上 `https://sansheng.art/paint/p5.min.js` 与 `p5.brush.js` 目前仍是 404（上次部署早于水彩开屏），正式站现在每次都是空白纸片。必须重新部署才会好。
+- ~~线上 `/paint/p5.min.js` 仍是 404~~ 已于 2026-10-26 部署完成，见下方「正式站部署记录」。
 - 未做移动端、低性能设备与真机 FPS 验收；开屏水彩在低端机上的绘制耗时未测。
 
+### 正式站部署记录（2026-10-26）
+- 本机 `~/.ossutilconfig` 已有 OSS 凭据，`ossutil v1.7.19` 在 `%LOCALAPPDATA%\ossutil\`。构建后 `dist` 为 1094 文件 / 906.79MiB，`ossutil sync dist oss://sansheng-site/ --update` 上传 133 个变更文件、跳过 961 个未变文件；Bucket 合计 1981 对象 / 1,124,847,802 字节（含保留的旧哈希文件，未加 `--delete`）。
+- CDN 刷新按 URL 逐条提交（`RefreshObjectCaches`，ObjectType=File）：`sansheng.art` 与 `www.sansheng.art` 各刷新 `/`、`/index.html`、`/paint/p5.min.js`、`/paint/p5.brush.js`、`/projects/k1-1.webp`，两个域名各生成一个刷新任务。注意该 API 的 `ObjectPath` 传 JSON 数组会报 `InvalidObjectPath.Malformed`，逐条传单个 URL 正常。
+- 验收：`node deploy/oss-cdn/verify-site.mjs https://sansheng.art` **11/11 通过**（首页 200、首页不缓存、WASM/WebP/WOFF2/GLB/JS 类型、视频 Range 206、缺失资源 404、备案号、Spline 场景）。三个新文件线上均 200 且字节数与本地一致：`/paint/p5.min.js` 990372（text/javascript）、`/paint/p5.brush.js` 71789、`/projects/k1-1.webp` 818298（image/webp）。线上 `index.html` 与本地构建同一哈希 `assets/index-BNYXS285.js`，两个域名一致。
+- 浏览器实测线上站：`/paint/*.js` 两个请求 200，开屏水彩正常绘制（卡片区域方差 39），100% 后首页出现、无 console 报错；六个项目日期全部正确，`/projects/k1-1.webp` 200 且旧 `k1.webp` 不再请求。
+
 ### 下一步
-- 在已配置 OSS 凭据的电脑上按 `deploy/oss-cdn/README.md` 流程重新构建并上传，**确认 `/paint/p5.min.js`、`/paint/p5.brush.js`、`/projects/k1-1.webp` 三个新文件在线上返回 200**，再刷新 `sansheng.art` 与 `www.sansheng.art` 的 `/` 与 `/index.html`。
+- ~~重新部署正式站~~ 已完成（见上方部署记录）。后续每次发布仍按同样流程：`npm run build` → `upload-to-oss.ps1 -Bucket sansheng-site` → 对 `/`、`/index.html` 及所有同名替换的素材逐条刷新 CDN → `verify-site.mjs`。
 - 如需要，把 `public/视频/` 等大体积运行素材纳入 Git 或另建素材同步方式；当前只在原机与 OSS 上完整。
+- 待用户验收线上观感：开屏水彩、首页出现时机、六个项目文案与日期、K1 新封面。
 
 ## 待在已配置电脑发布正式站（2026-10-24，本节优先）
 - 用户要求更新正式站；本机未安装ossutil/aliyun，也没有标准OSS/阿里云配置文件或对应凭据环境变量。未进行上传、DNS变更或CDN刷新。用户已明确选择改用之前已配置的电脑发布，因此本轮先将已确认代码、54个新运行素材（17张插画完整图、36张预览和1个压缩MP3）、测试与交接一起提交推送，正式站目前仍是上一轮版本。
