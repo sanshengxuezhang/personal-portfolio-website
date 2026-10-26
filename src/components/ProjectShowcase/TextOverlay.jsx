@@ -34,7 +34,7 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
 
       {/* 左侧日期行：Launch 标签（卡片左边缘）+ 日期（左边缘与菜单导航对齐） */}
       <span className={styles.dateLaunch}>WORK</span>
-      <span className={styles.date}>2025-10-5</span>
+      <span className={styles.date}>{project.date}</span>
 
       {/* 左下大序号 */}
       <span className={styles.index}>{String(activeIndex + 1).padStart(2, '0')}</span>

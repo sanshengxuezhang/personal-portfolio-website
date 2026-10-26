@@ -26,7 +26,9 @@
   /* 高度 = 返回键顶到导航菜单底的全高(7.95dvh - 35px + 6.632cqw) 再收窄 18px，
      顶部在页面里再下移 6px。收窄后底边落在菜单文字上方、不越出菜单底，且给
      3D 透视放大(约 +3%)留出余量。宽度随 104:245 比例自适应，JS 同步转筒半径 = 卡宽/2。 */
-  height: calc(7.95dvh - 35px + 6.632cqw - 18px);
+  /* 默认高度按「返回键顶边到导航菜单底」推算；主页会通过 --cs-card-h 覆盖，
+     让缩小后的卡片底边与菜单底对齐 */
+  height: var(--cs-card-h, calc(7.95dvh - 35px + 6.632cqw - 18px));
   aspect-ratio: 104 / 245; /* 与卡片图 104×245 同比例，宽度自动 = 高 × 104/245 */
   backface-visibility: hidden; /* 隐藏背对观众的面板；转角处相邻两面仍同时可见 */
   -webkit-backface-visibility: hidden;

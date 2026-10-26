@@ -73,6 +73,9 @@
   position: absolute;
   left: calc(13.7% - 40px);
   top: calc(13.75% - 65px); /* 统一上移 65px（原 -35px，再整体上移 30px） */
+  /* 整体缩小 15%，以左上角为原点，位置不变 */
+  transform: scale(0.85);
+  transform-origin: left top;
 }
 
 /* ===== 左上角卡片（滚轮驱动四面转筒绕轴转动：人物卡 + 竖排标题交替排布） =====
@@ -81,6 +84,11 @@
   position: absolute;
   left: 40px; /* 距屏幕左边缘 40px */
   top: calc(5.8% - 30px + 6px); /* 返回键顶边(5.8% - 30px)下方 6px，卡片顶不越出返回键视觉顶部 */
+  /* 与菜单栏同步缩小 15%；容器是 0×0 锚点，以左上角为原点缩放 */
+  transform: scale(0.85);
+  transform-origin: left top;
+  /* 卡片高度：缩放后底边与菜单导航底对齐（原公式再多 1.09cqw，正好补上缩小后的落差） */
+  --cs-card-h: calc(9.44dvh - 41px + 5.67cqw);
 }
 
 /* ===== 右上 Cases ===== */
@@ -103,7 +111,7 @@
   left: 40px; /* 与卡片左边缘对齐 */
   top: 50%; /* 与中心卡片水平中线对齐 */
   transform: translateY(-50%);
-  font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
+  font-size: 0.48cqw; /* 全大写标签，视觉上比同字号的 Scroll 重，缩小一点对齐观感 */
   color: rgba(255, 255, 255, 0.5); /* 灰色标签 */
   line-height: 1;
 }
@@ -166,7 +174,7 @@
 .projectDescription {
   font-size: 0.5cqw;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.6); /* 正文灰：与 About 正文同档 */
   line-height: 1.9;
 }
 
@@ -220,7 +228,9 @@
   .date {
     font-size: 1.6cqw;
   }
-  .dateLaunch,
+  .dateLaunch {
+    font-size: 0.81cqw; /* 与页面标签的观感比例保持一致（Scroll 仍为 0.896cqw） */
+  }
   .scrollLabel {
     font-size: 0.896cqw; /* 原 1.28cqw，缩小 30% */
   }

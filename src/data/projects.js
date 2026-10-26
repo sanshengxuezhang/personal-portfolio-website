@@ -1,4 +1,4 @@
-// 作品项目数据（封面已接真实 JPG 1600×800；描述仍沿用 K1 文案模板，待替换）。
+// 作品项目数据（封面已接真实 JPG 1600×800；描述为各项目独立文案，取自对应详情长图的定位与洞察）。
 // 换封面：替换 public/projects/ 下对应文件；换文案：改 description。
 // 详情长图：detailImages 数组（纵向滚动，从上到下），路径指向 public/ 下长图；留空 = 用封面占位。
 export const PROJECTS = [
@@ -7,9 +7,10 @@ export const PROJECTS = [
     name: 'K1蓝牙K歌音响',
     title: 'K1蓝牙K歌音响项目',
     subtitle: '详情全案设计',
+    date: '2023-03-13',
     description:
       '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
-    image: '/projects/k1.webp',
+    image: '/projects/k1-1.webp',
     video: '/projects/k1/video/K1-web.mp4',
     videoCover: '/projects/k1/video/K1%20video%20cover.webp',
     detailImages: [
@@ -54,8 +55,9 @@ export const PROJECTS = [
     name: 'TG01蓝牙耳机',
     title: 'TG01蓝牙耳机项目',
     subtitle: '详情全案设计',
+    date: '2023-10-17',
     description:
-      '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
+      '面向年轻男性的硬核蓝牙耳机，以三棱灯效、40毫秒低延迟与音乐/游戏/通话三模式切入百元价位的游戏场景。视觉以冷调金属与霓虹光建立科技感，用真实使用场景替代参数堆砌，把性价比讲成专业与态度。',
     image: '/projects/tg01.webp',
     detailImages: [
       '/projects/tg01/detail/01.webp',
@@ -91,8 +93,9 @@ export const PROJECTS = [
     name: 'H26蓝牙耳机',
     title: 'H26蓝牙耳机项目',
     subtitle: '详情全案设计',
+    date: '2024-02-07',
     description:
-      '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
+      '主打轻盈舒适的开放式蓝牙耳机，以久戴不胀耳的佩戴体验和多色配色切入运动、通勤等全天候场景。详情以「轻松一点，自在聆听」为叙事主线，用柔和的自然场景与人物状态传达陪伴感，把参数竞争转译为体验与生活方式。',
     image: '/projects/h26.webp',
     detailImages: [
       '/projects/h26/detail/01.webp',
@@ -127,8 +130,9 @@ export const PROJECTS = [
     name: 'V3蓝牙K歌音响',
     title: 'V3蓝牙K歌音响项目',
     subtitle: '详情全案设计',
+    date: '2022-10-23',
     description:
-      '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
+      '复古木质机身与金色网罩的双麦K歌音响，把HiFi音质、无线双麦与便携提手整合进家庭聚会和户外休闲场景。视觉以暖调生活实拍还原真实欢聚氛围，用材质细节建立品质信任，让音响从播放设备变成承载情绪的生活方式符号。',
     image: '/projects/v3.webp',
     video: '/projects/v3/viede/V3-web.mp4',
     videoCover: '/projects/v3/viede/V3%20video%20cover.webp',
@@ -175,8 +179,9 @@ export const PROJECTS = [
     name: 'V1蓝牙音响',
     title: 'V1蓝牙音响项目',
     subtitle: '详情全案设计',
+    date: '2022-08-25',
     description:
-      '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
+      '高颜值氛围型家用蓝牙音响，以透明音管、暖光与复古金属机身构成一件能发声的空间陈设。视觉围绕「好听、好看、好感觉」展开，把灯光、材质与家居场景并置，让声音产品从功能设备升格为融入日常的美学物件。',
     image: '/projects/v1.webp',
     detailImages: [
       '/projects/v1/detail/01.webp',
@@ -211,8 +216,9 @@ export const PROJECTS = [
     name: 'H22蓝牙耳机',
     title: 'H22蓝牙耳机项目',
     subtitle: '详情全案设计',
+    date: '2025-06-24',
     description:
-      '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
+      '在经典款之上完成个性化升级的短柄蓝牙耳机，新增多色配色与智能App，兼顾轻便佩戴与久戴舒适。本次视觉迭代重构信息层级，以干净的排版与柔和色彩强化「个性不张扬」的时尚感，让产品卖点更易读、更具转化力。',
     image: '/projects/h22.webp',
     detailImages: [
       '/projects/h22/detail/01.webp',

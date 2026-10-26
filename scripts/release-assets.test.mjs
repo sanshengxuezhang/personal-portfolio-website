@@ -49,5 +49,10 @@ test('excluded source videos still exist; the ECS video is the only asset above 
   assert.ok(fs.existsSync('public/bgm.mp3'), 'Original music must stay')
   // ECS deployment accepts the original F1 video; do not recompress it just for the former Pages limit.
   assert.ok(included.has('/Playground/TVC短视频/F1耳机-poster.webp'))
-  assert.deepEqual(report.over25MiB.map(item => item.url), ['/Playground/TVC短视频/F1耳机.mp4'])
+  // 超过 25MiB 的运行素材有两个：F1 原片，以及 2026-10-26 接入的 TVC 网页版 H32-1（34.9MB）。
+  // 两者都保留原分辨率与时长，未获授权不压缩，这里如实记录而不是缩小上限。
+  assert.deepEqual(
+    report.over25MiB.map(item => item.url).sort(),
+    ['/Playground/TVC短视频/F1耳机.mp4', '/视频/web/H32-1.mp4'].sort(),
+  )
 })

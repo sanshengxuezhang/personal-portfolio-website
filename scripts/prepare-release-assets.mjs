@@ -77,6 +77,8 @@ for (const url of available.keys()) if (url.startsWith('/robot/')) keep.add(url)
 // Self-hosted Spline runtime wasm files: resolved at runtime from the wasmPath prop,
 // so no literal URL appears in source for the text scanner to find.
 for (const url of available.keys()) if (url.startsWith('/spline-runtime/')) keep.add(url)
+// 开屏水彩用的 p5 / p5.brush：通过 <script src> 运行时注入，扫描器只认资源类扩展名，这里显式保留。
+for (const url of available.keys()) if (url.startsWith('/paint/')) keep.add(url)
 for (const url of ['/fonts/README.md', '/fonts/MiSans-license.md', '/fonts/IBM-Plex-OFL.txt']) {
   if (!available.has(url)) throw new Error(`Font attribution missing: ${url}`)
   keep.add(url)

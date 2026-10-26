@@ -42,6 +42,9 @@
   position: absolute;
   left: calc(13.7% - 40px);
   top: calc(13.75% - 65px);
+  /* 与主页面一致：整体缩小 15%，以左上角为原点 */
+  transform: scale(0.85);
+  transform-origin: left top;
   z-index: 2;
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif; /* 与主页面覆盖层字体一致 */
 }

@@ -107,6 +107,33 @@
   animation: circular-carousel-leave 700ms cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
+/* 胶片边：卡片上下各一条黑色齿孔带，图片内缩在两条带之间。
+   --cc-film-x 由 JS 按每片瓦片在卡片里的横向位置给出，保证跨瓦片齿孔连续。 */
+.circular-carousel__frame--film {
+  background-color: #0b0b0b;
+}
+
+.circular-carousel__film {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--cc-film-h, 26px);
+  background-color: #0b0b0b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Crect x='3' y='1' width='14' height='8' rx='1.6' fill='%23e8e8e8'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: var(--cc-film-x, 0px) center;
+  background-size: calc(var(--cc-film-h, 26px) * 0.78) calc(var(--cc-film-h, 26px) * 0.46);
+  pointer-events: none;
+}
+
+.circular-carousel__film--top {
+  top: 0;
+}
+
+.circular-carousel__film--bottom {
+  bottom: 0;
+}
+
 .circular-carousel__shade,
 .circular-carousel__inner {
   position: absolute;

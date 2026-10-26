@@ -2,13 +2,16 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import manageAnimatedImages from './animatedImages.js'
 
-test('only visible animations play, yield to scrolling and overlays, and release listeners', t => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
+const flush = () => new Promise(resolve => setTimeout(resolve, 40))
+
+test('animations wait for their download, prefetch ahead, keep playing while scrolling, and yield to overlays', async t => {
   const page = new EventTarget()
   const viewport = new EventTarget()
   page.hidden = false
+  viewport.innerHeight = 900
   let observer
   let cleanup = () => {}
+  let loads = 0
   class Observer {
     constructor(callback) { this.callback = callback; observer = this; this.observed = [] }
     observe(image) { this.observed.push(image) }
@@ -17,8 +20,14 @@ test('only visible animations play, yield to scrolling and overlays, and release
       this.callback([{ target: image, isIntersecting, intersectionRatio: isIntersecting ? ratio : 0 }])
     }
   }
-  const previous = Object.fromEntries(['document', 'window', 'IntersectionObserver'].map(key => [key, globalThis[key]]))
-  Object.assign(globalThis, { document: page, window: viewport, IntersectionObserver: Observer })
+  // 预取用的 <img>：设置 src 后立刻异步触发 onload。
+  class FakeImage {
+    set src(value) { this._src = value; loads += 1; setTimeout(() => this.onload?.(), 0) }
+    get src() { return this._src }
+    decode() { return Promise.resolve() }
+  }
+  const previous = Object.fromEntries(['document', 'window', 'IntersectionObserver', 'Image'].map(key => [key, globalThis[key]]))
+  Object.assign(globalThis, { document: page, window: viewport, IntersectionObserver: Observer, Image: FakeImage })
   t.after(() => {
     cleanup()
     for (const [key, value] of Object.entries(previous)) {
@@ -26,70 +35,79 @@ test('only visible animations play, yield to scrolling and overlays, and release
       else globalThis[key] = value
     }
   })
-  const image = name => {
-    const attributes = new Map([['src', `${name}.webp`], ['srcset', `${name}.webp 720w`]])
+  const image = (name, top) => {
+    const attributes = new Map([['src', `${name}.webp`], ['sizes', '320px']])
     return {
       dataset: { animationSrc: `${name}.webp`, animationSrcset: `${name}.webp 720w`, poster: `${name}-poster.webp` },
       getAttribute: key => attributes.get(key),
       setAttribute: (key, value) => attributes.set(key, value),
       removeAttribute: key => attributes.delete(key),
+      rect: { top, bottom: top + 200 },
+      getBoundingClientRect() { return this.rect },
     }
   }
-  const first = image('first')
-  const second = image('second')
+  const first = image('first', -1200)
+  const second = image('second', 6000)
   const container = { querySelectorAll: () => [first, second] }
   const stop = cleanup = manageAnimatedImages(container)
+
   assert.equal(first.getAttribute('src'), 'first-poster.webp', 'offscreen animation must release its animated source')
-  assert.equal(first.getAttribute('srcset'), undefined)
+  await flush()
+  assert.equal(loads, 0, 'nothing far from the viewport is fetched')
+
+  // 提前 300px 预取：只下载，不播放。
+  second.rect = { top: 1000, bottom: 1200 }
+  viewport.dispatchEvent(new Event('scroll'))
+  await flush()
+  assert.equal(loads, 1, 'images within 300px of the viewport are prefetched')
+  assert.equal(second.getAttribute('src'), 'second-poster.webp', 'prefetch must not start playback')
+
+  // 进入视口：先静帧，等预取完成后才切动画。
   observer.show(first, true)
+  assert.equal(first.getAttribute('src'), 'first-poster.webp', 'poster stays until the animation is downloaded')
+  await flush()
   assert.equal(first.getAttribute('src'), 'first.webp')
   assert.equal(first.getAttribute('srcset'), 'first.webp 720w')
-  assert.equal(second.getAttribute('src'), 'second-poster.webp')
+
   page.dispatchEvent(new Event('visibilitychange'))
   assert.equal(first.getAttribute('srcset'), 'first.webp 720w', 'unchanged playback must retain responsive sources')
 
-  // Captured scroll events can come from either desktop or mobile scroll roots.
-  const scroll = new Event('scroll')
-  Object.defineProperty(scroll, 'target', { value: page })
-  viewport.dispatchEvent(scroll)
-  assert.equal(first.getAttribute('src'), 'first-poster.webp')
-  t.mock.timers.tick(100)
-  viewport.dispatchEvent(scroll)
-  t.mock.timers.tick(159)
-  assert.equal(first.getAttribute('src'), 'first-poster.webp', 'continuous scrolling must not restart decoding')
-  t.mock.timers.tick(1)
-  assert.equal(first.getAttribute('src'), 'first.webp')
+  // 滚轮滑动不再打断播放。
+  viewport.dispatchEvent(new Event('scroll'))
+  assert.equal(first.getAttribute('src'), 'first.webp', 'scrolling must not stop a visible animation')
 
-  observer.show(first, false)
+  // 已经预取好的图，滚到视口立刻播放，不再下载。
   observer.show(second, true, 0.8)
-  assert.equal(first.getAttribute('src'), 'first-poster.webp')
-  assert.equal(second.getAttribute('src'), 'second.webp')
+  assert.equal(second.getAttribute('src'), 'second.webp', 'prefetched animation plays immediately')
+  assert.equal(loads, 2, 'no extra download for the prefetched image')
 
-  // 同时可见多张时只播放占比最大的一张，其余保持静帧。
+  // 同时可见的多张一起播放。
   observer.show(first, true, 0.6)
-  assert.equal(second.getAttribute('src'), 'second.webp', 'larger visible ratio keeps playing')
-  assert.equal(first.getAttribute('src'), 'first-poster.webp', 'second animation stays static')
-  observer.show(first, true, 1)
-  assert.equal(first.getAttribute('src'), 'first.webp', 'most-visible animation takes over')
-  assert.equal(second.getAttribute('src'), 'second-poster.webp')
-
-  // 回到只有第二张可见的状态，供后续可见性切换断言使用。
-  observer.show(first, false)
+  assert.equal(first.getAttribute('src'), 'first.webp')
   assert.equal(second.getAttribute('src'), 'second.webp')
+
+  // 离开视口 → 静帧；再回来 → 因为有缓存，立刻播放。
+  observer.show(first, false)
   assert.equal(first.getAttribute('src'), 'first-poster.webp')
+  observer.show(first, true)
+  assert.equal(first.getAttribute('src'), 'first.webp', 'cached animation resumes without a reload')
+  assert.equal(loads, 2)
+
+  // 切到后台 / 打开原图弹窗 → 全部静帧。
   page.hidden = true
   page.dispatchEvent(new Event('visibilitychange'))
+  assert.equal(first.getAttribute('src'), 'first-poster.webp')
   assert.equal(second.getAttribute('src'), 'second-poster.webp')
   page.hidden = false
   page.dispatchEvent(new Event('visibilitychange'))
+  assert.equal(first.getAttribute('src'), 'first.webp')
   assert.equal(second.getAttribute('src'), 'second.webp')
 
-  viewport.dispatchEvent(scroll)
   stop()
+  await flush()
   assert.equal(observer.disconnected, true)
-  t.mock.timers.tick(500)
-  page.dispatchEvent(new Event('visibilitychange'))
-  assert.equal(second.getAttribute('src'), 'second-poster.webp', 'cleanup must prevent delayed restart')
+  assert.equal(first.getAttribute('src'), 'first-poster.webp', 'cleanup must not leave animations running')
+  assert.equal(second.getAttribute('src'), 'second-poster.webp')
 
   const pause = manageAnimatedImages(container, true)
   page.dispatchEvent(new Event('visibilitychange'))

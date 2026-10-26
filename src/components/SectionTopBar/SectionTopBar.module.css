@@ -42,6 +42,10 @@
   position: absolute;
   left: 40px;
   top: calc(5.8% - 30px + 6px);
+  /* 与主页一致：整体缩小 15%，底边对齐菜单 CONTACT 字母底部 */
+  transform: scale(0.85);
+  transform-origin: left top;
+  --cs-card-h: calc(9.44dvh - 41px + 5.67cqw);
 }
 
 /* 左侧标签：与主页面一致（Launch 垂直居中、Scroll 底部） */
@@ -50,7 +54,7 @@
   left: 40px; /* 与卡片左边缘对齐 */
   top: 50%; /* 与中心卡片水平中线对齐 */
   transform: translateY(-50%);
-  font-size: 0.532cqw;
+  font-size: 0.48cqw; /* 全大写标签，视觉上比同字号的 Scroll 重，缩小一点对齐观感 */
   color: rgba(255, 255, 255, 0.5);
   line-height: 1;
 }
@@ -75,7 +79,10 @@
     font-size: 1.12cqw;
   }
 
-  .launch,
+  .launch {
+    font-size: 0.81cqw; /* 与页面标签的观感比例保持一致（Scroll 仍为 0.896cqw） */
+  }
+
   .scroll {
     font-size: 0.896cqw;
   }

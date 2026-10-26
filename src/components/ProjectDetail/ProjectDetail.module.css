@@ -39,6 +39,9 @@
   position: absolute;
   left: calc(13.7% - 40px);
   top: calc(13.75% - 65px); /* 与主页面统一上移 65px（原 -35px，再整体上移 30px） */
+  /* 与主页面一致：整体缩小 15%，以左上角为原点 */
+  transform: scale(0.85);
+  transform-origin: left top;
 }
 
 /* ===== 左上角卡片（滚轮驱动四面转筒绕轴转动，随顶栏固定） =====
@@ -47,6 +50,10 @@
   position: absolute;
   left: 40px; /* 距屏幕左边缘 40px */
   top: calc(5.8% - 30px + 6px); /* 返回键顶边(5.8% - 30px)下方 6px，卡片顶不越出返回键视觉顶部 */
+  /* 与主页一致：整体缩小 15%，底边对齐菜单 CONTACT 字母底部 */
+  transform: scale(0.85);
+  transform-origin: left top;
+  --cs-card-h: calc(9.44dvh - 41px + 5.67cqw);
 }
 
 /* 音乐开关：左中 */

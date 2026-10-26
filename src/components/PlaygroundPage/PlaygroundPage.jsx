@@ -17,27 +17,40 @@ import detailStyles from '../ProjectDetail/ProjectDetail.module.css'
 const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
 const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, thumb: item.thumbnail || item.img, alt: item.alt }))
 
-const TVC_ITEMS = [
-  { id: 'f1', src: '/Playground/TVC短视频/F1耳机-poster.webp', alt: 'F1耳机视频封面', title: 'F1耳机', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-2', src: '/projects/k1.webp', alt: '视频占位封面', title: '视频 02', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-3', src: '/projects/v3.webp', alt: '视频占位封面', title: '视频 03', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-4', src: '/projects/tg01.webp', alt: '视频占位封面', title: '视频 04', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-5', src: '/projects/h26.webp', alt: '视频占位封面', title: '视频 05', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-6', src: '/projects/v1.webp', alt: '视频占位封面', title: '视频 06', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-7', src: '/projects/h22.webp', alt: '视频占位封面', title: '视频 07', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-8', src: '/Playground/渲染拍摄/previews/TG01 (1).0dfe005c02d7-640.webp', alt: '视频占位封面', title: '视频 08', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-9', src: '/Playground/渲染拍摄/previews/TG01 (5).ac11a728bc1f-640.webp', alt: '视频占位封面', title: '视频 09', subtitle: 'TVC / 短视频' },
-  { id: 'placeholder-10', src: '/Playground/渲染拍摄/previews/H26 (11).1f42f42ad9d2-640.webp', alt: '视频占位封面', title: '视频 10', subtitle: 'TVC / 短视频' },
+// TVC / 短视频作品：
+//   cover —— 详情页头图，1080×810 无损 WebP（= public/视频/<名字>.webp）
+//   card  —— 圆环卡片用，432×324 无损 WebP（= public/视频/cards/<名字>.webp）
+//   video —— 网页版成片，public/视频/web/；原始 mp4 留在 public/视频/ 不参与发布
+// 新增作品：封面 PNG 放 public/视频/，转换脚本生成 webp 与卡片图，再在这里加一条。
+const TVC_WORKS = [
+  { id: 'f1', title: 'F1耳机', cover: '/Playground/TVC短视频/F1耳机-poster.webp', video: '/Playground/TVC短视频/F1耳机.mp4', planning: true },
+  { id: 'h22-1', title: 'H22-1', cover: '/视频/H22-1.webp', card: '/视频/cards/H22-1.webp', video: '/视频/web/H22-1.mp4' },
+  { id: 'h23-1', title: 'H23-1', cover: '/视频/H23-1.webp', card: '/视频/cards/H23-1.webp', video: '/视频/web/H23-1.mp4' },
+  { id: 'h32-1', title: 'H32-1', cover: '/视频/H32-1.webp', card: '/视频/cards/H32-1.webp', video: '/视频/web/H32-1.mp4' },
+  { id: 'k1-1', title: 'K1-1', cover: '/视频/K1-1.webp', card: '/视频/cards/K1-1.webp', video: '/视频/web/K1-1.mp4' },
+  { id: 'k1-2', title: 'K1-2', cover: '/视频/K1-2.webp', card: '/视频/cards/K1-2.webp', video: '/视频/web/K1-2.mp4' },
+  { id: 'k1-3', title: 'K1-3', cover: '/视频/K1-3.webp', card: '/视频/cards/K1-3.webp', video: '/视频/web/K1-3.mp4' },
+  { id: 'k1-4', title: 'K1-4', cover: '/视频/K1-4.webp', card: '/视频/cards/K1-4.webp', video: '/视频/web/K1-4.mp4' },
+  { id: 'tg01-1', title: 'TG01-1', cover: '/视频/TG01-1.webp', card: '/视频/cards/TG01-1.webp', video: '/视频/web/TG01-1.mp4' },
+  { id: 'tg01-2', title: 'TG01-2', cover: '/视频/TG01-2.webp', card: '/视频/cards/TG01-2.webp', video: '/视频/web/TG01-2.mp4' },
 ]
+
+const TVC_ITEMS = TVC_WORKS.map((work) => ({
+  ...work,
+  src: work.card || work.cover,
+  alt: `${work.title}视频封面`,
+  subtitle: 'TVC / 短视频',
+}))
 
 // revealed：黑场幕布已完全退去。入场动画要等这一刻再触发，否则整段动画都藏在黑场后面。
 export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   const pageRef = useRef(null)
   const [category, setCategory] = useState(null)
   const [videoOpen, setVideoOpen] = useState(false)
-  const [tvcWork, setTvcWork] = useState(null)
+  const [tvcWork, setTvcWork] = useState(null) // 有详情页的作品（目前只有 F1）
+  const [tvcPlaying, setTvcPlaying] = useState(null) // 圆环上直接播放的作品（不进详情页）
   useLayoutEffect(() => {
-    if (!active || tvcWork !== 'f1') return
+    if (!active || !tvcWork) return
     const page = pageRef.current
     const nav = page.querySelector('nav')
     const alignVideo = () => {
@@ -55,14 +68,26 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
     if (!active || category !== 'TVC/短视频') {
       setVideoOpen(false)
       setTvcWork(null)
+      setTvcPlaying(null)
     }
   }, [active, category])
   useEffect(() => {
     if (!videoOpen) return
-    const onKey = (event) => { if (event.key === 'Escape') setVideoOpen(false) }
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return
+      setVideoOpen(false)
+      setTvcPlaying(null)
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [videoOpen])
+  const tvcCurrent = TVC_WORKS.find((work) => work.id === tvcWork) || null
+  // 播放浮层显示的作品：详情页进来的用 tvcCurrent，圆环直接播放的用 tvcPlaying
+  const tvcPlayingWork = tvcCurrent || tvcPlaying
+  const closeVideo = () => {
+    setVideoOpen(false)
+    setTvcPlaying(null)
+  }
   const handleNavigate = (item) => {
     if (item !== 'CONTACT') setCategory(null)
     onNavigate(item)
@@ -93,7 +118,12 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
       </div>
       <SectionTopBar
-        onBack={tvcWork ? () => { setVideoOpen(false); setTvcWork(null) } : category ? () => setCategory(null) : onBack}
+        onBack={
+          videoOpen && tvcPlaying ? closeVideo
+            : tvcWork ? () => { setVideoOpen(false); setTvcWork(null) }
+              : category ? () => setCategory(null)
+                : onBack
+        }
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
@@ -138,26 +168,35 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
               speed={5}
               depthFade={0.75}
               captions
-              onItemClick={(item) => { if (item.id === 'f1') setTvcWork('f1') }}
+              film
+              onItemClick={(item) => {
+                if (!item.video) return
+                // F1 有详情页（封面 + 策划图），其余作品点卡片直接进播放
+                if (item.planning) { setTvcWork(item.id); return }
+                setTvcPlaying(item)
+                setVideoOpen(true)
+              }}
             />
           </div>
         </main>
         </>
-      ) : category === 'TVC/短视频' ? (
+      ) : category === 'TVC/短视频' && tvcCurrent ? (
         <main key={category} className={`${styles.videoPage} ${detailStyles.body} ${styles.categoryEnter}`}>
           <figure className={styles.videoWork}>
-            <button type="button" className={`${detailStyles.videoCoverWrap} ${styles.videoCoverButton}`} onClick={() => setVideoOpen(true)} aria-label="播放 F1耳机视频">
-              <img className={detailStyles.videoCover} src="/Playground/TVC短视频/F1耳机-poster.webp" alt="F1耳机视频封面" />
+            <button type="button" className={`${detailStyles.videoCoverWrap} ${styles.videoCoverButton}`} onClick={() => setVideoOpen(true)} aria-label={`播放 ${tvcCurrent.title} 视频`}>
+              <img className={detailStyles.videoCover} src={tvcCurrent.cover} alt={`${tvcCurrent.title}视频封面`} />
               <span className={`${detailStyles.videoCoverPlay} ${styles.videoCoverPlay}`} aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
               </span>
             </button>
           </figure>
-          <div className={styles.planningImages}>
-            {f1Planning.map((image, index) => (
-              <img key={image.src} src={image.src} width={image.width} height={image.height} alt={`F1 策划 ${index + 1}`} loading="lazy" decoding="async" />
-            ))}
-          </div>
+          {tvcCurrent.planning && (
+            <div className={styles.planningImages}>
+              {f1Planning.map((image, index) => (
+                <img key={image.src} src={image.src} width={image.width} height={image.height} alt={`F1 策划 ${index + 1}`} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
         </main>
       ) : category ? (
         <main key={category} className={`${styles.categoryPage} ${styles.categoryEnter}`}><h1>{category}</h1></main>
@@ -166,14 +205,14 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active && revealed} tilt={0} height={540} onItemClick={(item) => setCategory(item.label)} />
         </div>
       </div>}
-      {videoOpen && active && category === 'TVC/短视频' && tvcWork === 'f1' && (
-        <div className={detailStyles.videoOverlay} role="dialog" aria-modal="true" aria-label="F1耳机视频播放">
-          <div className={detailStyles.videoBackdrop} onClick={() => setVideoOpen(false)} aria-hidden="true" />
+      {videoOpen && active && category === 'TVC/短视频' && tvcPlayingWork && (
+        <div className={detailStyles.videoOverlay} role="dialog" aria-modal="true" aria-label={`${tvcPlayingWork.title}视频播放`}>
+          <div className={detailStyles.videoBackdrop} onClick={closeVideo} aria-hidden="true" />
           <div className={detailStyles.videoStage}>
-            <button type="button" autoFocus className={`${detailStyles.videoClose} ${styles.videoClose}`} onClick={() => setVideoOpen(false)} aria-label="关闭视频">
+            <button type="button" autoFocus className={`${detailStyles.videoClose} ${styles.videoClose}`} onClick={closeVideo} aria-label="关闭视频">
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
-            <video className={detailStyles.videoOverlayVideo} src="/Playground/TVC短视频/F1耳机.mp4" controls playsInline autoPlay preload="metadata" />
+            <video className={detailStyles.videoOverlayVideo} src={tvcPlayingWork.video} controls playsInline autoPlay preload="metadata" />
           </div>
         </div>
       )}

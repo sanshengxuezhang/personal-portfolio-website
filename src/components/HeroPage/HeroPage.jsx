@@ -5,6 +5,7 @@ import BackgroundVideo from '../BackgroundVideo/BackgroundVideo'
 import MainTitle from '../MainTitle/MainTitle'
 import FooterInfo from '../FooterInfo/FooterInfo'
 import TopBarControls from '../TopBarControls/TopBarControls'
+import PaintProgress from '../PaintProgress/PaintProgress'
 import styles from './HeroPage.module.css'
 import useIntroVideo from '../../hooks/useIntroVideo'
 
@@ -17,6 +18,8 @@ const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, onEnter }) {
   const { progress, ready, failed } = useIntroVideo(videoRef)
   const [minSplashDone, setMinSplashDone] = useState(false)
+  const [splashHidden, setSplashHidden] = useState(false) // 画面淡出结束后才真正移除
+  const [paintDone, setPaintDone] = useState(false) // 水彩画画满（或超时兜底）
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
   const canvasRef = useRef(null)
@@ -34,9 +37,27 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
     return () => clearTimeout(timer)
   }, [])
 
-  // GSAP entrance animations — staggered reveal on mount
+  // 加载完成后再等水彩画画满，然后才开始淡出，避免最后几笔被切掉
+  const splashCanFade = failed || (ready && minSplashDone && paintDone)
+
+  // 画满信号的兜底：p5 加载失败或进度卡住时，最多多等 4 秒
+  useEffect(() => {
+    if (!(ready && minSplashDone) || paintDone) return
+    const timer = setTimeout(() => setPaintDone(true), 4000)
+    return () => clearTimeout(timer)
+  }, [ready, minSplashDone, paintDone])
+
+  // 淡出动画 350ms，结束后再卸载
+  useEffect(() => {
+    if (!splashCanFade) return
+    const timer = setTimeout(() => setSplashHidden(true), 380)
+    return () => clearTimeout(timer)
+  }, [splashCanFade])
+
+  // GSAP entrance animations — staggered reveal once the splash starts clearing.
+  // 开屏是全黑遮罩，入场动画必须等遮罩开始淡出才播，否则会在黑底后面演完。
   useGSAP(() => {
-    if (!ready) return
+    if (!splashCanFade) return
     gsap.from(roleRef.current, {
       x: -30,
       opacity: 0,
@@ -51,7 +72,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
       ease: 'power3.out',
       delay: 0.7,
     })
-  }, { scope: contentRef, dependencies: [ready], revertOnUpdate: true })
+  }, { scope: contentRef, dependencies: [splashCanFade], revertOnUpdate: true })
 
   // Video-driven: content fade + title scale + scroll tracking
   useEffect(() => {
@@ -130,14 +151,10 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
         >
           {ready && <MainTitle />}
         </div>
-        {!(ready && minSplashDone) && (
-          <div className={`${styles.loading} ${progress === 100 ? styles.loadingComplete : ''}`}>
-            <div className={styles.loadingProgress} role="progressbar" aria-label="首页视频加载进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress ?? undefined}>
-              <div className={`${styles.loadingTrack} ${progress === null ? styles.indeterminate : ''}`}>
-                <span style={progress === null ? undefined : { transform: `scaleX(${progress / 100})` }} />
-              </div>
-              <span className={styles.loadingLabel}>{failed ? '视频加载失败，可直接进入作品' : progress === null ? '正在缓冲视频' : `${progress}%`}</span>
-            </div>
+        {!splashHidden && (
+          <div className={`${styles.loading} ${splashCanFade ? styles.loadingComplete : ''}`}>
+            {/* 水彩画随真实加载进度一笔一笔画出来，画满即加载完成 */}
+            <PaintProgress progress={progress} failed={failed} onDone={() => setPaintDone(true)} />
           </div>
         )}
         {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}

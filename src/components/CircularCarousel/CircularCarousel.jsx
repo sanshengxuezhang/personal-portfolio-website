@@ -203,6 +203,7 @@ const CircularCarousel = ({
   innerShade = 0.6,
   cornerRadius = 12,
   captions = false,
+  film = false,
   onChange,
   onItemClick,
   className = '',
@@ -221,6 +222,8 @@ const CircularCarousel = ({
 
   const cardW = Math.max(40, cardWidth);
   const cardH = cardW / clamp(aspectRatio, 0.2, 5);
+  // 胶片边：上下各一条黑色齿孔带，图片内缩到两条带之间
+  const filmBar = film ? Math.max(12, Math.round(cardH * 0.085)) : 0;
   const along = axis === 'x' ? cardH : cardW;
   const step = 360 / count;
 
@@ -865,8 +868,11 @@ const CircularCarousel = ({
       axis === 'x'
         ? { left: -cardW / 2, top: -size / 2, width: cardW, height: size }
         : { left: -size / 2, top: -cardH / 2, width: size, height: cardH };
-    const photoStyle =
-      axis === 'x'
+    const photoStyle = film
+      ? axis === 'x'
+        ? { left: filmBar, top: -offset, width: cardW - filmBar * 2, height: cardH }
+        : { left: -offset, top: filmBar, width: cardW, height: cardH - filmBar * 2 }
+      : axis === 'x'
         ? { left: 0, top: -offset, width: cardW, height: cardH }
         : { left: -offset, top: 0, width: cardW, height: cardH };
     const flip = axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)';
@@ -879,8 +885,14 @@ const CircularCarousel = ({
         aria-hidden="true"
       >
         <div
-          className="circular-carousel__frame"
-          style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
+          className={`circular-carousel__frame${film ? ' circular-carousel__frame--film' : ''}`}
+          style={{
+            height: axis === 'x' ? size : cardH,
+            borderRadius: frameRadius,
+            ...(film
+              ? { '--cc-film-h': `${filmBar}px`, '--cc-film-x': `${-offset}px` }
+              : null)
+          }}
         >
           <img
             className="circular-carousel__photo"
@@ -900,6 +912,12 @@ const CircularCarousel = ({
               decoding="async"
               style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
             />
+          )}
+          {film && (
+            <>
+              <span className="circular-carousel__film circular-carousel__film--top" aria-hidden="true" />
+              <span className="circular-carousel__film circular-carousel__film--bottom" aria-hidden="true" />
+            </>
           )}
           {back && <div className="circular-carousel__inner" />}
           <div className="circular-carousel__shade" />
