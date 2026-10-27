@@ -1,5 +1,26 @@
 # 作品集进度交接
 
+## 照片墙：H22 (10) 换动态图、新增 H10-1（2026-10-27，本节为最新交接）
+### 本轮完成
+- **H22 (10) 由静态图换成动态图**：源 `J:\作品集\泛歌项目\H22\H22-1027.mp4`（720×960、60fps、4.27 秒）。输出 `public/Playground/渲染拍摄/H22-10-video-rgb-q99.webp`，5,782,662 字节（5.51 MiB）、720×960、256 帧、4.266 秒、无限循环。`images.json` 对应条目改为该文件，`ratio` 由 1.2793 改为 1.3333（=960/720），`useOriginalPreview: true`、`srcSet` 720w，脚本生成首帧 poster `previews/H22-10-video-rgb-q99.4acb0a907388-poster.webp`。
+- **新增 H10-1 动态条目**：源 `J:\作品集\泛歌项目\H10\H10-1.mp4`（720×720、60fps、4.04 秒）。输出 `public/Playground/渲染拍摄/H10-1-video-rgb-q99.webp`，4,521,850 字节（4.31 MiB）、720×720、242 帧、4.032 秒、无限循环。条目插在 `H10 (2)` 之后，id/alt 用 `H10-1`（与 F2-1/F2-2 的命名做法一致），`ratio: 1`，poster 为 `previews/H10-1-video-rgb-q99.3558a647c943-poster.webp`。照片墙总数 87 → 88。
+- **两段的无损都超限，改用有损 q99**：H22 无损 11,434,852 字节（10.91 MiB）、H10 无损 12,933,824 字节（12.33 MiB），均超过「≤10 秒 → 6 MiB」上限（6,291,456 字节）。H22 由用户在三个档位中明确选择 q99；H10 沿用同一档位（仍在同一上限内），如需更小可改 q96/q92 重转。分辨率和时长均未改。
+- 编码参数：`ffmpeg -vf format=rgb24 -c:v libwebp_anim -lossless 0 -q:v 99 -compression_level 5 -loop 0`，显式 RGB 转换避免继承 YUV 色彩矩阵。
+- 画质抽查（编码帧与源视频同帧 SSIM All）：H22 0.9961 / 0.9931 / 0.9939（0.1s / 2.0s / 3.9s），H10 0.9983 / 0.9972 / 0.9951。
+
+### 工具变更（重要）
+- 项目里原有的 `@ffmpeg-installer/ffmpeg` 是 4.0 版本（2018），**只有单帧 `libwebp`、没有 `libwebp_anim`**，无法生成动态 WebP。已在 `node_modules` 安装 `ffmpeg-static`（`npm install --no-save`），不进 `package.json` / `package-lock.json`、不提交 Git。**换电脑后要转动态图需重新执行一次该安装**，或自行准备带 `libwebp_anim` 的 ffmpeg。
+
+### 验证
+- `node scripts/generate-work-previews.mjs` 生成两张 poster，`--check` 通过（动画按时长与 6 MiB 档位校验）。
+- `node --test scripts/release-assets.test.mjs` 通过；15 项 Node 测试全部通过。
+- `npm run build` 通过（Vite 64 秒，965 项运行素材 / 904.91 MiB）。
+- 浏览器实测本地：两张卡先显示 poster，滚进视口后切到动画；动画与 poster 四个请求均 200；H10-1 渲染为 232×232、H22 (10) 为 278×371，比例正确。
+
+### 未完成 / 下一步
+- **尚未部署**：线上 sansheng.art 仍是 2026-10-26 的版本，照片墙里还是旧的静态 H22 (10)、没有 H10-1。需要重新 `npm run build` → `upload-to-oss.ps1 -Bucket sansheng-site` → 刷新 `/Playground/` 下这两个新文件与 poster（新文件名未缓存过，可只刷新 `/`、`/index.html` 和这两个动画路径）→ `verify-site.mjs`。
+- 泛歌 App 的设计背景文案已起草（UI 分析 + 100 字版本），只存在于对话里、未写入仓库；如果要接到网站上再落文件。
+
 ## 主页面文案与日期、K1 卡片图、开屏水彩纯黑与白方块修复（2026-10-26，本节为最新交接）
 本节覆盖工作区里此前几轮一直未提交的改动（开屏水彩、菜单与左上卡片缩小 15%、TVC 胶片卡片、动图缩略图预取），这些都已随本次提交进入 Git。
 
