@@ -22,3 +22,29 @@
 .morph-gallery__original { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 40px; background: rgba(0,0,0,.94); cursor: zoom-out; }
 .morph-gallery__original img { display: block; max-width: 100%; max-height: calc(100dvh - 80px); width: auto; height: auto; object-fit: contain; cursor: default; }
 .morph-gallery__original-close { position: absolute; top: 16px; right: 24px; border: 0; background: transparent; color: white; font-size: 36px; cursor: pointer; }
+
+.morph-gallery--mobile { display: grid; grid-template-rows: minmax(0, 1fr) 44px 70px; gap: 8px; padding: 0 16px; box-sizing: border-box; touch-action: auto; }
+.morph-gallery__mobile-preview { display: grid; place-items: center; width: 100%; min-height: 0; padding: 0; overflow: hidden; border: 0; background: #000; color: #fff; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+.morph-gallery__mobile-preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; }
+.morph-gallery__mobile-caption { grid-row: 2; align-self: center; margin: 0 52px; color: #aaa; font: 12px/1.5 'MiSans', Arial, sans-serif; text-align: center; }
+.morph-gallery--mobile .morph-gallery__arrow { top: auto; bottom: 78px; width: 44px; height: 44px; transform: none; background: #222; backdrop-filter: none; }
+.morph-gallery--mobile .morph-gallery__arrow svg { width: 22px; height: 22px; }
+.morph-gallery--mobile .morph-gallery__previous { left: 16px; }
+.morph-gallery--mobile .morph-gallery__next { right: 16px; }
+.morph-gallery--mobile .morph-gallery__strip { position: static; grid-row: 3; align-self: start; width: 100%; max-width: 100%; margin: 0; padding: 2px 0 8px; touch-action: pan-x pan-y pinch-zoom; overscroll-behavior-x: contain; }
+.morph-gallery--mobile .morph-gallery__thumb { min-width: 64px; min-height: 48px; }
+.morph-gallery--mobile .morph-gallery__thumb-image { width: 72px !important; height: 48px !important; }
+.morph-gallery__original--mobile { padding: calc(68px + env(safe-area-inset-top, 0px)) 12px calc(76px + env(safe-area-inset-bottom, 0px)); overflow: hidden; }
+.morph-gallery__original--mobile img { max-height: calc(100dvh - 144px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+.morph-gallery__original--mobile .morph-gallery__original-close { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 2; width: 44px; height: 44px; }
+.morph-gallery__zoom { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 2; display: flex; gap: 12px; }
+.morph-gallery__zoom button { min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid #ffffff50; border-radius: 6px; background: #222; color: #fff; font: 16px 'MiSans', Arial, sans-serif; cursor: pointer; }
+.morph-gallery__zoom button:disabled { opacity: .4; cursor: default; }
+.morph-gallery__original--mobile button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+@media (max-height: 500px) and (max-width: 1024px) {
+  .morph-gallery--mobile { grid-template-rows: minmax(0, 1fr) 64px; }
+  .morph-gallery__mobile-caption { display: none; }
+  .morph-gallery--mobile .morph-gallery__arrow { bottom: 10px; }
+  .morph-gallery--mobile .morph-gallery__strip { grid-row: 2; width: calc(100% - 112px); margin: 0 56px; }
+}

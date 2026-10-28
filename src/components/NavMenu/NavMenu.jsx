@@ -11,14 +11,15 @@ export const ContactActiveContext = createContext(false)
 // 其余项变灰 + 高斯模糊；鼠标移开恢复默认。
 // 点击进入对应新界面；WORK 不导航（主界面本身即 WORK 页面），
 // 但若父级传了 onWork（如 hero 开场页），点击 WORK 直接进入主界面。
-export default function NavMenu({ className = '', onNavigate, onWork, activeItem = 'WORK' }) {
+export default function NavMenu({ className = '', onNavigate, onWork, activeItem = 'WORK', hoverEnabled = true }) {
   const [hoveredItem, setHoveredItem] = useState(null)
   const contactActive = useContext(ContactActiveContext)
   const currentItem = contactActive ? 'CONTACT' : activeItem
-  const highlightedItem = hoveredItem ?? currentItem
+  const highlightedItem = hoverEnabled ? hoveredItem ?? currentItem : currentItem
 
   return (
     <nav
+      data-site-nav=""
       className={`${styles.menu} ${className}`}
       onMouseLeave={() => setHoveredItem(null)}
     >
@@ -26,7 +27,7 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
         <a
           key={item}
           className={`${styles.link} ${item === highlightedItem ? styles.linkActive : ''} ${hoveredItem && item !== highlightedItem ? styles.linkBlur : ''}`}
-          onMouseEnter={() => { setHoveredItem(item); if (item === 'CONTACT') warmContact() }}
+          onMouseEnter={() => { if (hoverEnabled) setHoveredItem(item); if (hoverEnabled && item === 'CONTACT') warmContact() }}
           onFocus={() => { if (item === 'CONTACT') warmContact() }}
           aria-current={item === currentItem ? 'page' : undefined}
           href="#"
@@ -34,6 +35,7 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
           data-contact={item === 'CONTACT' ? '' : undefined}
           onClick={(e) => {
             e.preventDefault()
+            setHoveredItem(null)
             if (item === 'WORK') {
               onWork?.()
               return

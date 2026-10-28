@@ -354,3 +354,23 @@
   text-align: center;
   max-width: 560px;
 }
+
+.mobileIntro { display: none; }
+@media (max-width: 768px), (max-height: 500px) and (max-width: 1024px) {
+  .container { container-type: normal; }
+  .body { padding: calc(var(--mobile-top) + 24px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .mobileIntro { display: block; width: 100%; padding: 0 20px 24px; }
+  .mobileIntro > p { color: #999; font-size: 11px; line-height: 1.8; }
+  .mobileIntro h1 { margin-top: 12px; font-size: 26px; line-height: 1.4; font-weight: 500; }
+  .mobileCredits { margin-top: 12px; color: #aaa; font-size: 12px; line-height: 1.8; }
+  .mobileCredits summary { min-height: 44px; padding: 12px 0; cursor: pointer; }
+  .mobileCredits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-block: 1px solid #ffffff20; }
+  .mobileCredits dd { margin: 0; color: #ddd; }
+  .mobileCredits > p { margin-top: 12px; }
+  .videoCoverWrap { margin-bottom: 0; }
+  .videoCoverPlay { width: 56px; height: 56px; }
+  .videoStage { width: 100%; }
+  .videoOverlayVideo { width: 100%; max-width: 100%; max-height: 82dvh; }
+  .videoClose { position: fixed; left: auto; right: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); }
+  .zoomImage { max-width: 100%; }
+}

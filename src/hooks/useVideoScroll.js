@@ -22,6 +22,9 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
     let desiredTime = 0 // 用户滚轮累计的目标位置；缓冲增长后再追上
     let animating = false
     let ready = false
+    let disposed = false
+    let frame = 0
+    let touchY = null
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 
@@ -55,6 +58,7 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
     }
 
     const tick = () => {
+      if (disposed) return
       if (!ready || !video.duration) {
         animating = false
         return
@@ -72,13 +76,13 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
         return
       }
       video.currentTime = clamp(video.currentTime + diff * 0.12, 0, video.duration)
-      requestAnimationFrame(tick)
+      frame = requestAnimationFrame(tick)
     }
 
     const pump = () => {
       if (animating) return
       animating = true
-      requestAnimationFrame(tick)
+      frame = requestAnimationFrame(tick)
     }
 
     // 下载进度增加时继续追赶累计的目标位置
@@ -100,10 +104,35 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
       pump()
     }
 
+    const onTouchStart = (e) => {
+      const control = e.target?.closest?.('button, a, input, select, textarea, [role="button"]')
+      touchY = e.touches.length === 1 && !control ? e.touches[0].clientY : null
+    }
+    const onTouchMove = (e) => {
+      if (e.touches.length !== 1) { touchY = null; return }
+      if (touchY === null || !ready || !video.duration || endedRef.current) return
+      const y = e.touches[0].clientY
+      e.preventDefault()
+      desiredTime = clamp(desiredTime + clamp(touchY - y, -140, 140) * sensitivity * 2.5, 0, video.duration)
+      touchY = y
+      pump()
+    }
+    const onTouchEnd = () => { touchY = null }
+
     window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('touchend', onTouchEnd)
+    window.addEventListener('touchcancel', onTouchEnd)
 
     return () => {
+      disposed = true
+      cancelAnimationFrame(frame)
       window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('touchcancel', onTouchEnd)
       video.removeEventListener('loadedmetadata', onReady)
       video.removeEventListener('progress', onProgress)
     }

@@ -1,0 +1,14 @@
+.header { position: fixed; inset: 0 0 auto; z-index: 70; padding: calc(8px + env(safe-area-inset-top, 0px)) var(--mobile-right, 16px) 8px var(--mobile-left, 16px); background: rgba(0, 0, 0, .93); border-bottom: 1px solid #ffffff1a; color: #fff; }
+.row { display: flex; align-items: center; gap: 8px; height: 48px; }
+.brand { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; text-align: left; color: #fff; font: 700 12px/1.5 Arial, sans-serif; letter-spacing: .04em; cursor: pointer; }
+.brand span { display: block; color: #999; font-size: 8px; letter-spacing: .08em; font-weight: 400; }
+.back { flex: 0 0 44px; height: 44px; border: 1px solid #ffffff20; border-radius: 50%; color: #fff; background: transparent; font-size: 22px; cursor: pointer; }
+.row .audio, .row .email { position: static; transform: none; min-height: 44px; font-size: 11px; flex-shrink: 0; }
+.row .email { max-width: 108px; overflow: hidden; align-items: center; }
+.email span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header .nav { position: static; transform: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 4px; width: 100%; }
+.nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; font-size: 11px; line-height: 1; filter: none; color: #999; }
+.nav a[aria-current="page"] { color: #fff; }
+.nav a::before { white-space: pre; }
+.header button:focus-visible, .nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 360px) { .row .email { max-width: 82px; } .nav a { font-size: 11px; padding: 0 2px; } .row { gap: 4px; } }

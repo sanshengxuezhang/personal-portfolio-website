@@ -158,6 +158,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
           </div>
         )}
         {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
+        {ready && splashHidden && <button className={styles.mobileEnter} onClick={onEnter} aria-label="进入作品"><span>上滑探索</span>进入作品 ↗</button>}
       </div>
     </main>
   )

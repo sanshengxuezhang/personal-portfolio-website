@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { createPortal } from "react-dom"
+import useMobileLayout from "../../hooks/useMobileLayout"
 import "./morph-gallery.css"
 
 /**
@@ -261,7 +262,11 @@ export default function MorphGallery({
   onIndexChange,
   className = "",
 }: MorphGalleryProps) {
+  const isMobile = useMobileLayout()
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
+  const stripRef = React.useRef<HTMLUListElement | null>(null)
+  const previewRef = React.useRef<HTMLButtonElement | null>(null)
+  const dialogRef = React.useRef<HTMLDivElement | null>(null)
   const [uncontrolled, setUncontrolled] = React.useState(() =>
     wrapIndex(defaultIndex, items.length, loop),
   )
@@ -295,6 +300,23 @@ export default function MorphGallery({
     document.addEventListener('keydown', close, true)
     return () => document.removeEventListener('keydown', close, true)
   }, [originalSrc])
+  React.useEffect(() => {
+    if (!isMobile || !originalSrc) return
+    const dialog = dialogRef.current
+    const trapFocus = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialog) return
+      const buttons = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+    }
+    dialog?.addEventListener('keydown', trapFocus)
+    return () => {
+      dialog?.removeEventListener('keydown', trapFocus)
+      previewRef.current?.focus({ preventScroll: true })
+    }
+  }, [originalSrc, isMobile])
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -331,8 +353,11 @@ export default function MorphGallery({
   const sources = items.map((i) => i.src).join("\n")
 
   React.useEffect(() => {
+    if (isMobile) return
     const canvas = canvasRef.current
     if (!canvas || items.length === 0) return
+    setReady(false)
+    request.current = null
 
     const gl =
       canvas.getContext("webgl", { alpha: false, antialias: false }) ??
@@ -531,7 +556,18 @@ export default function MorphGallery({
     // `active` is read once to seed the first frame; changes arrive through
     // `request` instead, which is why it is deliberately not a dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sources, generation, items.length, loop])
+  }, [sources, generation, items.length, loop, isMobile])
+
+  React.useEffect(() => {
+    if (!isMobile) return
+    const strip = stripRef.current
+    const selected = strip?.querySelector<HTMLButtonElement>('[aria-current="true"]')
+    if (!strip || !selected) return
+    const box = strip.getBoundingClientRect()
+    const thumb = selected.getBoundingClientRect()
+    if (thumb.left < box.left) strip.scrollLeft -= box.left - thumb.left
+    else if (thumb.right > box.right) strip.scrollLeft += thumb.right - box.right
+  }, [active, isMobile])
 
   // ---- autoplay ------------------------------------------------------------
   React.useEffect(() => {
@@ -550,7 +586,13 @@ export default function MorphGallery({
   // ---- pointer and keyboard ------------------------------------------------
   const swipe = React.useRef<number | null>(null)
   const imagePress = React.useRef<{ x: number; y: number } | null>(null)
+  const mobileSwipe = React.useRef<{ id: number; x: number; y: number } | null>(null)
+  const moved = React.useRef(false)
   const openOriginal = (e: React.MouseEvent) => {
+    if (isMobile && e.detail !== 0 && moved.current) {
+      moved.current = false
+      return
+    }
     const press = imagePress.current
     imagePress.current = null
     if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) return
@@ -567,7 +609,32 @@ export default function MorphGallery({
     const dx = e.clientX - startX
     if (Math.abs(dx) > 48) go(active + (dx < 0 ? 1 : -1))
   }
+  const onMobileDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!e.isPrimary || e.button !== 0) {
+      mobileSwipe.current = null
+      moved.current = true
+      return
+    }
+    moved.current = false
+    imagePress.current = null
+    mobileSwipe.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const onMobileMove = (e: React.PointerEvent) => {
+    const start = mobileSwipe.current
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) moved.current = true
+  }
+  const onMobileUp = (e: React.PointerEvent) => {
+    const start = mobileSwipe.current
+    mobileSwipe.current = null
+    if (!start || start.id !== e.pointerId) return
+    const dx = e.clientX - start.x
+    const dy = e.clientY - start.y
+    if (Math.hypot(dx, dy) > 8) moved.current = true
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(active + (dx < 0 ? 1 : -1))
+  }
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (originalSrc) return
     if (e.key === "ArrowLeft") {
       e.preventDefault()
       go(active - 1)
@@ -579,6 +646,7 @@ export default function MorphGallery({
 
   const wheelState = React.useRef({ total: 0, lastEvent: 0, lockedUntil: 0 })
   const onWheel = (e: React.WheelEvent<HTMLElement>) => {
+    if (isMobile) return
     if (originalSrc || e.ctrlKey || items.length < 2 || (e.target as Element).closest('.morph-gallery__strip')) return
     const now = performance.now()
     const state = wheelState.current
@@ -606,7 +674,7 @@ export default function MorphGallery({
 
   return (
     <section
-      className={"morph-gallery " + className}
+      className={"morph-gallery " + (isMobile ? "morph-gallery--mobile " : "") + className}
       style={{ height }}
       role="region"
       aria-roledescription="carousel"
@@ -614,14 +682,23 @@ export default function MorphGallery({
       tabIndex={0}
       onKeyDown={onKeyDown}
       onWheel={onWheel}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
+      onPointerDown={isMobile ? undefined : onPointerDown}
+      onPointerUp={isMobile ? undefined : onPointerUp}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {failed ? (
+      {isMobile ? (
+        <button ref={previewRef} type="button" className="morph-gallery__mobile-preview" onClick={openOriginal}
+          aria-label={`查看${items[active]?.alt || '插画'}原图`}
+          disabled={!items[active]}
+          onPointerDown={onMobileDown} onPointerMove={onMobileMove} onPointerUp={onMobileUp}
+          onPointerCancel={() => { mobileSwipe.current = null; moved.current = true }}>
+          {items[active] && <img key={items[active].src} src={items[active].thumb || items[active].src}
+            alt={items[active].alt || ''} decoding="async" draggable={false} />}
+        </button>
+      ) : failed ? (
         // The same gallery without the shader: stacked images, opacity only.
         items.map((item, i) => (
           <img
@@ -667,6 +744,8 @@ export default function MorphGallery({
         aria-hidden="true"
       />
 
+      {isMobile && <p className="morph-gallery__mobile-caption">{items.length ? active + 1 : 0} / {items.length} · 轻点查看原图</p>}
+
       {arrows && items.length > 1 && (
         <>
           <button
@@ -696,6 +775,7 @@ export default function MorphGallery({
 
       {thumbnails && items.length > 1 && (
         <ul
+          ref={stripRef}
           className="morph-gallery__strip"
         >
           {items.map((item, i) => (
@@ -726,7 +806,7 @@ export default function MorphGallery({
       )}
 
       {originalSrc && createPortal(
-        <div className="morph-gallery__original" role="dialog" aria-modal="true" aria-label="插画原图"
+        <div ref={dialogRef} className={"morph-gallery__original" + (isMobile ? " morph-gallery__original--mobile" : "")} role="dialog" aria-modal="true" aria-label="插画原图"
           onPointerDown={e => e.stopPropagation()}
           onPointerUp={e => e.stopPropagation()}
           onWheel={e => {
@@ -736,6 +816,11 @@ export default function MorphGallery({
           onClick={() => setOriginalSrc(null)}>
           <button type="button" autoFocus className="morph-gallery__original-close" aria-label="关闭原图"
             onClick={() => setOriginalSrc(null)}>×</button>
+          {isMobile && <div className="morph-gallery__zoom" role="group" aria-label="原图缩放" onClick={e => e.stopPropagation()}>
+            <button type="button" aria-label="缩小原图" disabled={zoom <= 1} onClick={() => setZoom(z => Math.max(1, z / 1.5))}>−</button>
+            <button type="button" aria-label="适应屏幕" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }) }}>适应</button>
+            <button type="button" aria-label="放大原图" disabled={zoom >= maxZoom} onClick={() => setZoom(z => Math.min(maxZoom, z * 1.5))}>＋</button>
+          </div>}
           <img ref={originalRef} src={originalSrc} alt={current?.alt ?? '插画原图'} draggable={false}
             style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, cursor: zoom > 1 ? 'grab' : 'zoom-in', touchAction: 'none' }}
             onLoad={e => {

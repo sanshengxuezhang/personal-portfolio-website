@@ -178,7 +178,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
   return (
     <section className={styles.container} ref={scrollRef} data-page="detail">
       {/* 顶部栏：与主页面一致（返回键 + 音乐开关 + 邮箱）+ 左侧菜单 */}
-      <header className={styles.header}>
+      <header className={styles.header} data-desktop-header="">
         <BackButton className={styles.back} onClick={onBack} />
         <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
         {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
@@ -240,6 +240,15 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
       </header>
 
       <main className={styles.body}>
+        <section className={styles.mobileIntro}>
+          <p>{project.subtitle} / {project.date}</p>
+          <h1>{project.name}</h1>
+          <details className={styles.mobileCredits}>
+            <summary>项目分工与说明</summary>
+            <dl>{CREDITS.map(([role, name]) => <div key={role}><dt>{role}</dt><dd>{name}</dd></div>)}</dl>
+            <p>此处作品仅用于展示交流分享，所有视觉呈现以线上版本为准。</p>
+          </details>
+        </section>
         {project.video && (
           <div className={styles.videoCoverWrap} onClick={openVideo}>
             <img

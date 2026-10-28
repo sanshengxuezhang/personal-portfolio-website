@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Masonry from '../Masonry/Masonry'
 import styles from './PhotoWall.module.css'
+import useMobileLayout from '../../hooks/useMobileLayout'
 
 import WALL_ITEMS from './images.json'
 
 
 export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntro = true }) {
+  const isMobile = useMobileLayout()
   const [activeItem, setActiveItem] = useState(null)
   const [zoom, setZoom] = useState(1)
   const [maxZoom, setMaxZoom] = useState(1)
@@ -15,6 +17,8 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
   const previousViewRef = useRef(null)
   const pageRef = useRef(null)
   const wallRef = useRef(null)
+  const pointers = useRef(new Map())
+  const pinch = useRef(null)
 
   // 图片墙与页面菜单保持间距，复用原先的全屏预览和缩放拖拽。
   useLayoutEffect(() => {
@@ -25,7 +29,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     const header = page?.parentElement.querySelector('header')
     const scrollLabel = header?.querySelector(':scope > span:last-child')
     const heading = page?.querySelector('h1')
-    if (!page || !wall || !menu) return
+    if (!page || !wall || !menu || isMobile) return
     const align = () => {
       const menuBounds = menu.getBoundingClientRect()
       const pageBounds = page.getBoundingClientRect()
@@ -46,7 +50,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     if (scrollLabel) observer.observe(scrollLabel)
     if (heading) observer.observe(heading)
     return () => observer.disconnect()
-  }, [])
+  }, [isMobile])
 
   // 打开新图时重置缩放与平移
   useEffect(() => {
@@ -55,6 +59,8 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     setPan({ x: 0, y: 0 })
     previousViewRef.current = null
     dragRef.current = null
+    pointers.current.clear()
+    pinch.current = null
   }, [activeItem])
 
   // Esc 关闭全屏预览
@@ -65,14 +71,23 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     return () => window.removeEventListener('keydown', onKey)
   }, [activeItem])
 
-  // 计算最大缩放：把「适配 90% 视口」的图放大回原始像素尺寸（原尺寸）
-  const handleMediaLoad = (e) => {
-    const nW = e.target.naturalWidth
-    const nH = e.target.naturalHeight
-    if (nW && nH) {
-      setMaxZoom(Math.max(1, nW / (window.innerWidth * 0.9), nH / (window.innerHeight * 0.9)))
-    }
-  }
+  // 按实际显示宽度计算原始像素倍率，旋转屏幕后重新测量。
+  const handleMediaLoad = useCallback(() => {
+    const image = mediaRef.current
+    if (!image?.naturalWidth || !image.offsetWidth) return
+    const limit = Math.max(1, image.naturalWidth / image.offsetWidth)
+    previousViewRef.current = null
+    setMaxZoom(limit)
+    setZoom(value => Math.min(value, limit))
+  }, [])
+
+  useEffect(() => {
+    const image = mediaRef.current
+    if (!activeItem || !image) return
+    const observer = new ResizeObserver(handleMediaLoad)
+    observer.observe(image)
+    return () => observer.disconnect()
+  }, [activeItem, handleMediaLoad])
 
   // 滚轮缩放：向上放大、向下缩小，范围 [1, 原尺寸]
   const handleWheel = (e) => {
@@ -103,6 +118,16 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
 
   // 按住左键拖拽平移（放大后才可拖）
   const handlePointerDown = (e) => {
+    if (e.pointerType === 'touch') {
+      pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      e.currentTarget.setPointerCapture?.(e.pointerId)
+      if (pointers.current.size === 2) {
+        const [a, b] = [...pointers.current.values()]
+        pinch.current = { distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), zoom }
+        dragRef.current = null
+        return
+      }
+    }
     if (zoom <= 1) return
     e.preventDefault()
     e.currentTarget.setPointerCapture?.(e.pointerId)
@@ -110,6 +135,12 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
   }
 
   const handlePointerMove = (e) => {
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch.current && pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()]
+      setZoom(Math.min(maxZoom, Math.max(1, pinch.current.zoom * Math.hypot(a.x - b.x, a.y - b.y) / pinch.current.distance)))
+      return
+    }
     const d = dragRef.current
     const img = mediaRef.current
     if (!d || !img) return
@@ -123,7 +154,15 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
     setPan({ x, y })
   }
 
-  const handlePointerUp = () => { dragRef.current = null }
+  const handlePointerUp = (e) => {
+    pointers.current.delete(e.pointerId)
+    pinch.current = null
+    dragRef.current = null
+    if (pointers.current.size === 1 && zoom > 1) {
+      const [point] = pointers.current.values()
+      dragRef.current = { startX: point.x, startY: point.y, panX: pan.x, panY: pan.y }
+    }
+  }
 
   return (
     <div ref={pageRef} className={`${styles.root} ${showIntro ? '' : styles.noIntro} ${className}`}>
@@ -143,7 +182,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
         <div ref={wallRef} className={styles.wall}>
           <Masonry
             items={items}
-            columns={5}
+            columns={isMobile ? 2 : 5}
             ease="power3.out"
             duration={0.6}
             stagger={0.02}
@@ -158,9 +197,10 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
 
       {/* 单击图片 → 全屏完整显示（点击背景 / 右上角 × 或 Esc 关闭） */}
       {activeItem && (
-        <div className={styles.lightbox} onClick={() => setActiveItem(null)} onWheel={handleWheel}>
+        <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="图片原图" onClick={() => setActiveItem(null)} onWheel={handleWheel}>
           <button
             type="button"
+            autoFocus
             className={styles.lightboxClose}
             aria-label="关闭"
             onClick={() => setActiveItem(null)}

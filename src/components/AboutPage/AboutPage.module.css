@@ -392,3 +392,137 @@
 .contact      { animation: aboutFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.00s both; }
 .orbit        { animation: aboutFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.22s both; }
 .pocketSlot   { animation: aboutFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.40s both; }
+
+.mobileHobbies { display: none; }
+
+@media (max-width: 768px), (max-height: 500px) and (max-width: 1024px) {
+  .page {
+    /* Keep the fixed hobby overlay anchored to the viewport while this page scrolls. */
+    container-type: normal;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: var(--mobile-top, 112px);
+    scroll-padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+    padding: calc(var(--mobile-top, 112px) + 16px) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+    overflow: visible;
+    container-type: normal;
+  }
+
+  .bg {
+    inset: auto;
+    top: calc(var(--mobile-top, 112px) + 16px);
+    left: 16px;
+    width: calc(100% - 32px);
+    height: clamp(260px, 70vw, 340px);
+    object-position: 58% top;
+    border-radius: 18px;
+  }
+
+  .nameBlock {
+    position: relative;
+    inset: auto;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 6px;
+    height: clamp(260px, 70vw, 340px);
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.85));
+    animation: none;
+  }
+
+  .name { font-size: 30px; }
+  .role { font-size: 18px; }
+
+  .leftColumn,
+  .cardAboutGroup {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .card,
+  .mobileHobbies {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 22px 20px;
+    gap: 16px;
+    overflow: visible;
+    border-radius: 18px;
+    background: #151515;
+    border: 1px solid #333;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: none;
+    /* TiltCard writes inline transforms; mobile cards must stay in normal flow. */
+    transform: none !important;
+  }
+
+  .card:hover { z-index: 1; }
+  .cardTitle { font-size: 22px; line-height: 1.4; white-space: normal; }
+  .cardExp .cardTitle { padding-left: 0; }
+
+  .personalInfo { gap: 6px; }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .aboutParagraphs { gap: 16px; }
+  .personalLine,
+  .skillItem,
+  .aboutParagraph,
+  .expDesc { font-size: 15px; line-height: 1.8; color: #ccc; }
+
+  .expItem { padding-left: 20px; padding-bottom: 28px; }
+  .expItem::before { left: 4px; top: 14px; }
+  .expDot { left: 4px; top: 8px; width: 8px; height: 8px; }
+  .expBody { min-width: 0; }
+  .expHeader { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .expCompany { font-size: 16px; white-space: normal; }
+  .expPeriod { font-size: 14px; color: #ccc; }
+  .expRole { margin-top: 8px; font-size: 15px; }
+  .expDesc { margin-top: 14px; }
+
+  .orbit,
+  .pocketSlot { display: none; }
+  .mobileHobbies { display: flex; flex-direction: column; }
+  .hobbyGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hobbyButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 96px;
+    padding: 10px 4px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    background: #202020;
+    color: #eee;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .hobbyButton img { width: 44px; height: 44px; object-fit: contain; }
+  .hobbyButton:focus-visible { outline: 2px solid #05b8ff; outline-offset: 3px; }
+  .container { padding-left: var(--mobile-left, 16px); padding-right: var(--mobile-right, 16px); }
+  .bg { left: var(--mobile-left, 16px); width: calc(100% - var(--mobile-left, 16px) - var(--mobile-right, 16px)); }
+}

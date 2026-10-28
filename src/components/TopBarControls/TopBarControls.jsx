@@ -64,7 +64,7 @@ export default function TopBarControls({ audioOn, onToggleAudio, audioClassName 
         title="点击复制邮箱"
       >
         {showCopyHint && <span className={styles.copyHint}>{copied ? '已复制' : '点击复制'}</span>}
-        <span className={styles.emailText}>{EMAIL}</span>
+        <span className={styles.emailText}>{copied && !showCopyHint ? '已复制' : EMAIL}</span>
       </button>
     </>
   )

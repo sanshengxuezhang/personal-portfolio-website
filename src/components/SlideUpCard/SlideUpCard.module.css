@@ -61,3 +61,29 @@
   background: rgba(0, 0, 0, 0.82);
   transform: scale(1.08);
 }
+
+@media (max-width: 768px), (max-height: 500px) and (max-width: 1024px) {
+  .overlay { position: fixed; touch-action: none; }
+  .stage {
+    left: 16px !important; /* Override the desktop centerX inline position. */
+    right: 16px;
+    top: calc(var(--mobile-top, 112px) + 16px);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: none;
+  }
+  .card {
+    max-width: 100%;
+    max-height: 100%;
+    /* The desktop random tilt can push the close button beyond a narrow viewport. */
+    transform: none !important;
+  }
+  .image {
+    max-width: 100%;
+    max-height: calc(100dvh - var(--mobile-top, 112px) - 32px - env(safe-area-inset-bottom, 0px));
+  }
+  .close { top: 8px; right: 8px; width: 44px; height: 44px; }
+  .close:hover { transform: none; }
+}

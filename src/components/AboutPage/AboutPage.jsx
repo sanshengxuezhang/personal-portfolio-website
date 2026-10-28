@@ -177,6 +177,24 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
           }}
         />
       </div>
+      {/* 手机端直接显示可点击的兴趣入口，避免口袋扇形图标超出窄屏。 */}
+      <section className={styles.mobileHobbies} aria-label="兴趣爱好">
+        <h2 className={styles.cardTitle}>兴趣爱好</h2>
+        <div className={styles.hobbyGrid}>
+          {HOBBY_ICONS.map((item) => (
+            <button
+              key={item.alt}
+              type="button"
+              className={styles.hobbyButton}
+              onClick={() => setActiveCard({ image: item.card, alt: item.alt })}
+              aria-label={`查看${item.alt}兴趣卡片`}
+            >
+              <img src={item.src} alt="" loading="lazy" draggable={false} />
+              <span>{item.alt}</span>
+            </button>
+          ))}
+        </div>
+      </section>
       </div>
 
       {/* 工作经历 */}

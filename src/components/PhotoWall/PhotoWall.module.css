@@ -92,3 +92,18 @@
 .lightboxClose:hover {
   background: rgba(255, 255, 255, 0.24);
 }
+
+@media (max-width: 768px), (max-height: 500px) and (max-width: 1024px) {
+  .root { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: calc(var(--mobile-top) + 64px) 16px calc(28px + env(safe-area-inset-bottom, 0px)); overscroll-behavior-y: contain; }
+  .intro { position: relative; inset: auto; transform: none; width: 100%; margin: 0 0 28px; }
+  .intro h1 { margin-bottom: 16px; font-size: 24px; line-height: 1.5; }
+  .intro p { font-size: 14px; line-height: 1.8; color: #999; }
+  .intro .skills { width: 100%; margin-top: 16px; font-size: 11px; gap: 8px; }
+  .scroll { position: relative; inset: auto; overflow: visible; margin: 0; }
+  .noIntro .scroll { padding-top: 0; }
+  .wall { position: relative; inset: auto; padding-bottom: 0; }
+  .lightbox { position: fixed; overflow: hidden; }
+  .lightboxMedia { max-width: 94%; max-height: 84dvh; }
+  .lightboxClose { top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; z-index: 1; }
+  .root { padding-left: var(--mobile-left, 16px); padding-right: var(--mobile-right, 16px); }
+}

@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import AccordionGallery from '../AccordionGallery/AccordionGallery'
 import CircularCarousel from '../CircularCarousel/CircularCarousel'
 import JellyRadio from '../JellyRadio/JellyRadio'
 import Particles from '../Particles/Particles'
-import SplineScene from '../SplineScene/SplineScene'
 import PhotoWall from '../PhotoWall/PhotoWall'
 import MorphGallery from '../ui/morph-gallery.tsx'
 import categoryImages from '../PhotoWall/categoryImages.json'
@@ -13,6 +12,9 @@ import galleryCovers from './covers.json'
 import f1Planning from './f1Planning.json'
 import styles from './PlaygroundPage.module.css'
 import detailStyles from '../ProjectDetail/ProjectDetail.module.css'
+import useMobileLayout from '../../hooks/useMobileLayout'
+
+const SplineScene = lazy(() => import('../SplineScene/SplineScene'))
 
 const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
 const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, thumb: item.thumbnail || item.img, alt: item.alt }))
@@ -44,13 +46,14 @@ const TVC_ITEMS = TVC_WORKS.map((work) => ({
 
 // revealed：黑场幕布已完全退去。入场动画要等这一刻再触发，否则整段动画都藏在黑场后面。
 export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+  const isMobile = useMobileLayout()
   const pageRef = useRef(null)
   const [category, setCategory] = useState(null)
   const [videoOpen, setVideoOpen] = useState(false)
   const [tvcWork, setTvcWork] = useState(null) // 有详情页的作品（目前只有 F1）
   const [tvcPlaying, setTvcPlaying] = useState(null) // 圆环上直接播放的作品（不进详情页）
   useLayoutEffect(() => {
-    if (!active || !tvcWork) return
+    if (!active || !tvcWork || isMobile) return
     const page = pageRef.current
     const nav = page.querySelector('nav')
     const alignVideo = () => {
@@ -62,7 +65,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
     observer.observe(page)
     observer.observe(nav)
     return () => observer.disconnect()
-  }, [active, tvcWork])
+  }, [active, tvcWork, isMobile])
   useEffect(() => { if (!active) setCategory(null) }, [active])
   useEffect(() => {
     if (!active || category !== 'TVC/短视频') {
@@ -88,14 +91,17 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
     setVideoOpen(false)
     setTvcPlaying(null)
   }
+  const categoryBack = videoOpen && tvcPlaying ? closeVideo
+    : tvcWork ? () => { setVideoOpen(false); setTvcWork(null) }
+      : () => setCategory(null)
   const handleNavigate = (item) => {
     if (item !== 'CONTACT') setCategory(null)
     onNavigate(item)
   }
 
   return (
-    <section ref={pageRef} className={styles.page} data-page="playground">
-      {active && category === 'TVC/短视频' && (
+    <section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
+      {!isMobile && active && category === 'TVC/短视频' && (
         <div className={styles.starfield} aria-hidden="true">
           <Particles
             particleColors={['#ffffff']}
@@ -114,9 +120,11 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           />
         </div>
       )}
-      <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
-        <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
-      </div>
+      {!isMobile && <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
+        <Suspense fallback={null}>
+          <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
+        </Suspense>
+      </div>}
       <SectionTopBar
         onBack={
           videoOpen && tvcPlaying ? closeVideo
@@ -129,7 +137,21 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         onToggleAudio={onToggleAudio}
         leftLabel={category === 'TVC/短视频' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
       />
-      {(category === '摄影' || category === '插画') && (
+      {isMobile && category && (
+        <div className={styles.mobileToolbar}>
+          <button type="button" className={styles.categoryBack} onClick={categoryBack}>
+            <span aria-hidden="true">←</span> {tvcWork || tvcPlaying ? '返回视频列表' : '返回分类'}
+          </button>
+          {(category === '摄影' || category === '插画') && (
+            <div className={styles.mobileCategories} role="group" aria-label="作品分类">
+              {['摄影', '插画'].map((label) => (
+                <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {!isMobile && (category === '摄影' || category === '插画') && (
         <div className={styles.visualCategories}>
           <JellyRadio
             items={['摄影', '插画']}
@@ -150,7 +172,31 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
       ) : category === '工作图片' ? <PhotoWall key={category} className={styles.categoryEnter} /> : categoryImages[category] ? (
         <PhotoWall key={category} className={styles.categoryEnter} items={categoryImages[category]} showIntro={false} />
       ) : category === 'TVC/短视频' && !tvcWork ? (
-        <>
+        isMobile ? (
+          <main className={styles.mobileContent}>
+            <header className={styles.mobileTvcIntro}>
+              <h1>用影像塑造品牌，用内容连接用户</h1>
+              <p>兼具编导思维与摄影审美，独立完成产品影像创作。把握品牌调性，也理解短视频的节奏与传播逻辑。</p>
+            </header>
+            <div className={styles.mobileCards}>
+              {TVC_ITEMS.map((item) => (
+                <button key={item.id} type="button" className={styles.mobileCard} aria-label={`${item.planning ? '查看' : '播放'} ${item.title}${item.planning ? ' 视频与策划' : ' 视频'}`} onClick={() => {
+                  if (item.planning) { setTvcWork(item.id); return }
+                  setTvcPlaying(item)
+                  setVideoOpen(true)
+                }}>
+                  <span className={styles.mobileCover}>
+                    <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                    <span className={styles.mobilePlay} aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    </span>
+                  </span>
+                  <span className={styles.mobileCaption}>{item.title}<span>{item.planning ? '视频 / 策划' : item.subtitle}</span></span>
+                </button>
+              ))}
+            </div>
+          </main>
+        ) : <>
         <header className={styles.tvcIntro}>
           <h1>用影像塑造品牌，用内容连接用户</h1>
           <p>兼具编导思维与摄影审美，独立完成产品影像创作。把握品牌调性，也理解短视频的节奏与传播逻辑。</p>
@@ -200,6 +246,18 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         </main>
       ) : category ? (
         <main key={category} className={`${styles.categoryPage} ${styles.categoryEnter}`}><h1>{category}</h1></main>
+      ) : isMobile ? (
+        <main className={`${styles.mobileContent} ${styles.mobileEntry}`} aria-label="Playground 作品分类">
+          <h1>PLAYGROUND</h1>
+          <div className={styles.mobileCards}>
+            {ITEMS.map((item) => (
+              <button key={item.label} type="button" className={styles.mobileCard} onClick={() => setCategory(item.label)}>
+                <span className={styles.mobileCover}><img src={item.image} srcSet={item.srcSet} sizes="(max-width: 768px) calc(100vw - 32px), 640px" alt="" loading="lazy" decoding="async" /></span>
+                <span className={styles.mobileCaption}>{item.label}{item.description && <span>{item.description}</span>}</span>
+              </button>
+            ))}
+          </div>
+        </main>
       ) : <div className={styles.scroll}>
         <div className={styles.gallery}>
           <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active && revealed} tilt={0} height={540} onItemClick={(item) => setCategory(item.label)} />

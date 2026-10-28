@@ -59,3 +59,9 @@
   line-height: 1;
   text-align: right;
 }
+
+@media (max-width: 768px), (max-height: 500px) and (max-width: 1024px) {
+  .footer { top: auto; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .left, .right { font-size: 11px; margin: 0 20px; }
+  .icp { top: 24px; font-size: 10px; }
+}

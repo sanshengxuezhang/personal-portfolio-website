@@ -254,3 +254,80 @@
 @media (max-width: 700px) {
   .visualCategories { left: 20px; top: 200px; transform: none; }
 }
+
+.mobile {
+  container-type: normal;
+  color: #fff;
+  font-family: 'MiSans', Arial, sans-serif;
+}
+
+.mobileToolbar {
+  position: absolute;
+  top: var(--mobile-top, 112px);
+  left: 16px;
+  right: 16px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 4;
+  background: #000;
+}
+
+.categoryBack,
+.mobileCategories button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.categoryBack { display: flex; align-items: center; gap: 8px; }
+.mobileCategories { display: flex; gap: 8px; }
+.mobileCategories button[aria-pressed='true'] { background: #fff; color: #111; }
+.mobile button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.mobileContent {
+  position: absolute;
+  inset: calc(var(--mobile-top, 112px) + 64px) 0 0;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+.mobileEntry { top: var(--mobile-top, 112px); padding-top: 20px; }
+.mobileEntry h1 { margin: 0 0 24px; font-size: 24px; font-weight: 500; letter-spacing: .06em; }
+.mobileCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.mobileCard { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.mobileCover { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #151515; }
+.mobileCover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mobileCaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding: 14px 0 0; font-size: 18px; line-height: 1.5; }
+.mobileCaption > span { font-size: 13px; color: #aaa; }
+.mobilePlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #ffffffcc; border-radius: 50%; background: #0009; color: #fff; }
+.mobileTvcIntro { margin: 0 0 28px; }
+.mobileTvcIntro h1 { margin: 0 0 14px; font-size: 24px; line-height: 1.5; font-weight: 500; }
+.mobileTvcIntro p { margin: 0; color: #aaa; font-size: 14px; line-height: 1.8; }
+
+.mobile .illustrationPage {
+  inset: calc(var(--mobile-top, 112px) + 64px) 0 calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile .videoPage {
+  padding: calc(var(--mobile-top, 112px) + 64px) 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior-y: contain;
+}
+
+.mobile .videoWork .videoCoverButton { width: 100%; }
+.mobile .videoWork .videoCoverPlay { width: 56px; height: 56px; }
+.mobile .planningImages { margin-top: 20px; }
+.mobile .categoryPage { inset: calc(var(--mobile-top, 112px) + 80px) 16px auto; }
+.mobile .categoryEnter { animation: none; }
+.mobileToolbar { left: var(--mobile-left, 16px); right: var(--mobile-right, 16px); }
+.mobileContent, .mobile .videoPage { padding-left: var(--mobile-left, 16px); padding-right: var(--mobile-right, 16px); }

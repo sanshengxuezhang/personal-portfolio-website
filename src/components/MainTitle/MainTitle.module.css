@@ -28,3 +28,8 @@
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+.mobileTitle { top: 42%; height: auto; padding: 0 20px; text-align: center; }
+.mobileTitle > span { font: 400 clamp(36px, 12.4vw, 84px)/1 Arial, sans-serif; letter-spacing: -.07em; }
+.mobileTitle > p { margin-top: 18px; font-size: 10px; letter-spacing: .18em; color: #ffffffa0; }
+@media (max-height: 500px) and (max-width: 1024px) { .mobileTitle > span { font-size: 54px; } }

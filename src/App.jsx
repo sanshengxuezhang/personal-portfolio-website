@@ -1,6 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
-import ProjectShowcase from './components/ProjectShowcase/ProjectShowcase'
+const ProjectShowcase = lazy(() => import('./components/ProjectShowcase/ProjectShowcase'))
+const MobileProjects = lazy(() => import('./components/MobileProjects/MobileProjects'))
+import MobileHeader from './components/MobileHeader/MobileHeader'
+import useMobileLayout from './hooks/useMobileLayout'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 const AboutPage = lazy(() => import('./components/AboutPage/AboutPage'))
@@ -47,6 +50,7 @@ async function waitForPageReady(selector, timeoutMs = 8000) {
 }
 
 function App() {
+  const isMobile = useMobileLayout()
   const videoRef = useRef(null)
   const audioRef = useRef(null)
   const [phase, setPhase] = useState('intro')
@@ -96,7 +100,7 @@ function App() {
     return () => document.removeEventListener('mouseover', onOver)
   }, [phase])
   useEffect(() => {
-    if (!introReady) return
+    if (!introReady || isMobile) return
     import('./components/ProjectShowcase/gl/scene.js').catch(() => {})
     const images = PROJECTS.map(p => {
       const img = new Image()
@@ -105,7 +109,7 @@ function App() {
       return img
     })
     return () => { images.length = 0 }
-  }, [introReady])
+  }, [introReady, isMobile])
   const audioOnRef = useRef(audioOn) // 最新开关状态，供首次交互解锁时读取，避免闭包捕获旧值
   audioOnRef.current = audioOn
 
@@ -119,9 +123,9 @@ function App() {
     introKey,
   )
 
-  // 进入主界面后立即卸载 hero 以释放视频资源（直接进入，不做渐隐过渡）。
+  // 离开开场后卸载视频；手机导航也可以从开场直接进入其他页面。
   useEffect(() => {
-    if (phase !== 'showcase') return
+    if (phase === 'intro') return
     setHeroGone(true)
   }, [phase])
 
@@ -209,6 +213,14 @@ function App() {
   // CONTACT 例外：不再进入占位页，改为切换 3D 工牌下落/收起。
   const openMenuSection = (item) => {
     if (item === 'CONTACT') {
+      if (phase === 'intro') {
+        runTransition(() => {
+          setPhase('showcase')
+          setBadgeMounted(true)
+          setBadgeVisible(true)
+        }, { waitFor: '[data-page="showcase"]' })
+        return
+      }
       setBadgeMounted(true)
       setBadgeVisible((v) => !v)
       return
@@ -251,14 +263,25 @@ function App() {
   return (
     <ContactActiveContext.Provider value={badgeVisible}>
     <div
+      className={isMobile ? styles.mobile : undefined}
+      data-mobile-layout={isMobile ? '' : undefined}
       style={{
         position: 'relative',
         width: '100%',
-        height: '100vh',
+        height: '100dvh',
         background: '#000',
         overflow: 'hidden',
       }}
     >
+      {isMobile && (phase !== 'intro' || introReady) && <MobileHeader
+        activeItem={phase === 'section' ? menuSection : 'WORK'}
+        onHome={goHome}
+        onBack={phase === 'detail' ? closeProject : phase === 'section' ? closeSection : undefined}
+        onWork={() => phase !== 'showcase' && runTransition(() => { setMenuSection(null); setPhase('showcase') }, { waitFor: '[data-page="showcase"]' })}
+        onNavigate={openMenuSection}
+        audioOn={audioOn}
+        onToggleAudio={toggleAudio}
+      />}
       {!heroGone && (
         <div
           style={{
@@ -280,7 +303,11 @@ function App() {
             opacity: 1,
           }}
         >
-          <ProjectShowcase initialIndex={lastCardIndex} onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <Suspense fallback={<div className={styles.loading} role="status">正在加载作品…</div>}>
+            {isMobile
+              ? <MobileProjects initialIndex={lastCardIndex} onOpenProject={openProject} />
+              : <ProjectShowcase initialIndex={lastCardIndex} onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />}
+          </Suspense>
         </div>
       )}
 
