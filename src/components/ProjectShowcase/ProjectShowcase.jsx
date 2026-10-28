@@ -3,25 +3,35 @@ import TextOverlay from './TextOverlay'
 import { PROJECTS } from '../../data/projects'
 import styles from './ProjectShowcase.module.css'
 
-export default function ProjectShowcase({ initialIndex = null, onOpenProject, onBack, onNavigate, audioOn, onToggleAudio }) {
+export default function ProjectShowcase({ variant = 'desktop', initialIndex = null, onOpenProject, onBack, onNavigate, audioOn, onToggleAudio }) {
+  const isMobile = variant === 'mobile'
   const canvasRef = useRef(null)
   const carouselRef = useRef(null) // { focusCard, dispose }
   const [activeIndex, setActiveIndex] = useState(initialIndex ?? 0)
   const [webglFailed, setWebglFailed] = useState(false)
-  const pageTurnAudioRef = useRef(null)
+  const pageTurnPoolRef = useRef([])
   const lastPageTurnRef = useRef(0)
+
+  // 单个 <audio> 复用会在播放过一次后再点就没有声音（元素停在结尾/被上一次播放占住）。
+  // 用一个 3 个元素的小池子轮换，每次取当前暂停的那个，短促连播也不会互相打断。
+  const playTurnSound = useCallback(() => {
+    const pool = pageTurnPoolRef.current
+    if (!pool.length) return
+    const audio = pool.find((a) => a.paused || a.ended) || pool[0]
+    try {
+      audio.currentTime = 0
+    } catch {
+      /* 还没加载到可 seek 的状态 */
+    }
+    audio.play().catch(() => {})
+  }, [])
 
   // 按延迟数组（毫秒，相对触发时刻）依次播放翻页音效。无论背景音乐开关都生效。
   const schedulePageTurns = useCallback((delays) => {
     for (const delay of delays) {
-      setTimeout(() => {
-        const a = pageTurnAudioRef.current
-        if (!a) return
-        a.currentTime = 0
-        a.play().catch(() => {})
-      }, delay)
+      setTimeout(playTurnSound, delay)
     }
-  }, [])
+  }, [playTurnSound])
 
   // 等间隔（120ms）连播 times 次：点击项目名、滚轮滑动时用。
   const playPageTurns = useCallback(
@@ -43,6 +53,9 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
         if (cancelled) return
         carouselRef.current = createCarousel(canvasRef.current, {
           initialIndex,
+          // 手机端简介压在卡片上：只缩小卡片本身（等比），镜头距离保持原样，
+          // 这样透视和倾斜跟桌面一致，不会被拉平成一块。
+          cardScale: isMobile ? 0.72 : 1,
           onActiveChange: (index) => setActiveIndex(index % PROJECTS.length),
           onCardClick: (slot) => {
             const i = slot % PROJECTS.length
@@ -93,7 +106,7 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
       carouselRef.current?.dispose()
       carouselRef.current = null
     }
-  }, [])
+  }, [isMobile])
 
   // 点击左下角项目名 → 对应卡片旋转到中间；按跨越的卡片数快速播放翻页音效。
   const focusProject = (index) => {
@@ -105,20 +118,27 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
     playPageTurns(distance)
   }
 
-  // 翻页音效对象：入场螺旋、点击项目名、滚轮滑动时播放，与背景音乐开关无关。
+  // 翻页音效对象池：入场螺旋、点击项目名、滚轮/手指滑动时播放，与背景音乐开关无关。
+  // （手机端只关了背景音乐，翻页声保留。）
   useEffect(() => {
-    const audio = new Audio('/music/翻页声.mp3')
-    audio.preload = 'auto'
-    pageTurnAudioRef.current = audio
+    const pool = Array.from({ length: 3 }, () => {
+      const audio = new Audio('/music/翻页声.mp3')
+      audio.preload = 'auto'
+      return audio
+    })
+    pageTurnPoolRef.current = pool
     return () => {
-      audio.pause()
-      audio.src = ''
-      pageTurnAudioRef.current = null
+      pool.forEach((audio) => {
+        audio.pause()
+        audio.src = ''
+      })
+      pageTurnPoolRef.current = []
     }
   }, [])
 
   // 滚轮滑动 → 播放一次翻页音效（节流 150ms，避免连续滚动刷屏）。
   useEffect(() => {
+    if (isMobile) return
     const onWheel = () => {
       const now = performance.now()
       if (now - lastPageTurnRef.current < 150) return
@@ -127,13 +147,61 @@ export default function ProjectShowcase({ initialIndex = null, onOpenProject, on
     }
     window.addEventListener('wheel', onWheel, { passive: true })
     return () => window.removeEventListener('wheel', onWheel)
-  }, [playPageTurns])
+  }, [playPageTurns, isMobile])
+
+  // 手机端：手指滑完（位移足够）播放一次翻页音效；轻点不算翻页。
+  useEffect(() => {
+    if (!isMobile) return
+    const canvas = canvasRef.current
+    if (!canvas) return
+    let startX = 0
+    let startY = 0
+    let tracking = false
+    const onDown = (e) => { tracking = true; startX = e.clientX; startY = e.clientY }
+    const onUp = (e) => {
+      if (!tracking) return
+      tracking = false
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) < 30) return
+      const now = performance.now()
+      if (now - lastPageTurnRef.current < 150) return
+      lastPageTurnRef.current = now
+      playPageTurns(1)
+    }
+    canvas.addEventListener('pointerdown', onDown)
+    canvas.addEventListener('pointerup', onUp)
+    return () => {
+      canvas.removeEventListener('pointerdown', onDown)
+      canvas.removeEventListener('pointerup', onUp)
+    }
+  }, [isMobile, playPageTurns])
+
+  const project = PROJECTS[activeIndex]
 
   return (
-    <section className={styles.container} data-page="showcase">
-      <canvas ref={canvasRef} className={styles.canvas} data-showcase-canvas="" />
+    <section
+      className={`${styles.container} ${isMobile ? styles.mobile : ''}`}
+      data-page="showcase"
+      data-mobile-work={isMobile ? '' : undefined}
+    >
+      {isMobile ? (
+        <div className={styles.stage}>
+          <canvas ref={canvasRef} className={styles.canvas} data-showcase-canvas="" />
+          <span className={styles.mobileIndex}>
+            {String(activeIndex + 1).padStart(2, '0')}
+            <em>/{String(PROJECTS.length).padStart(2, '0')}</em>
+          </span>
+        </div>
+      ) : (
+        <canvas ref={canvasRef} className={styles.canvas} data-showcase-canvas="" />
+      )}
       {webglFailed ? (
         <div className={styles.fallback}>当前浏览器不支持 WebGL，无法显示作品轮播。</div>
+      ) : isMobile ? (
+        <div className={styles.mobileInfo} key={project.id}>
+          <h1 className={styles.mobileTitle}>{project.title}</h1>
+          <span className={styles.mobileDivider} aria-hidden="true" />
+          <p className={styles.mobileDesc}>{project.description}</p>
+        </div>
       ) : (
         <TextOverlay
           projects={PROJECTS}

@@ -45,6 +45,7 @@ export function createScrollController(element, config) {
 
   let dragging = false;
   let lastPointerY = 0;
+  let lastPointerX = 0;
   // Ignore input for a short window after creation so the gesture that ended
   // the intro video doesn't leak into the carousel and abort its entry spin.
   const createdAt = performance.now();
@@ -81,14 +82,19 @@ export function createScrollController(element, config) {
     if (inputLocked()) return;
     dragging = true;
     interrupt();
+    lastPointerX = e.clientX;
     lastPointerY = e.clientY;
     element.setPointerCapture?.(e.pointerId);
   };
 
   const onPointerMove = (e) => {
     if (!dragging) return;
-    const delta = e.clientY - lastPointerY;
+    const dx = e.clientX - lastPointerX;
+    const dy = e.clientY - lastPointerY;
+    lastPointerX = e.clientX;
     lastPointerY = e.clientY;
+    // 手机端横滑和竖滑都能翻页：取位移更大的方向，横向以明显优势才算横滑。
+    const delta = Math.abs(dx) > Math.abs(dy) * 1.3 ? dx : dy;
     state.target -= delta * config.dragStrength;
     interrupt();
   };

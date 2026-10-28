@@ -20,6 +20,105 @@
   touch-action: none;
 }
 
+/* ===== 手机端：螺旋卡片铺满整屏，简介直接压在卡片上方 ===== */
+.mobile {
+  container-type: normal;
+}
+
+.mobile .stage {
+  position: absolute;
+  inset: var(--mobile-top, 60px) 0 0;
+}
+
+.mobile .canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mobileIndex {
+  position: absolute;
+  top: 164px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
+  font-size: 70px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  pointer-events: none;
+}
+
+.mobileIndex em {
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.mobileInfo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 24px 24px calc(126px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  pointer-events: none; /* 文字压在卡片上，滑动仍然交给画布 */
+  /* 不铺底色，只用轻微投影保证压在亮部上也读得清 */
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
+  animation: mobileInfoIn 260ms ease both;
+}
+
+@keyframes mobileInfoIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.mobileTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.mobileDivider {
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 10px auto;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.mobileDesc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileInfo { animation: none; }
+}
+
+/* 矮屏（小尺寸手机 / 横屏）：再压一点 */
+@media (max-height: 700px) {
+  .mobileTitle { font-size: 19px; }
+  .mobileDivider { margin: 8px auto; }
+  .mobileDesc { font-size: 11px; line-height: 1.7; }
+  .mobileInfo { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+
 .overlay {
   position: absolute;
   inset: 0;

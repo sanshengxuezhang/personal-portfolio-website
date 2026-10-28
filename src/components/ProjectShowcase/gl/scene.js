@@ -68,7 +68,7 @@ function entrySoundDelays() {
   );
 }
 
-export function createCarousel(canvas, { onActiveChange, onCardClick, initialIndex, onEntryStart } = {}) {
+export function createCarousel(canvas, { onActiveChange, onCardClick, initialIndex, onEntryStart, scale = 1, cardScale = 1 } = {}) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,
@@ -77,8 +77,9 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
+  // scale < 1 把镜头拉远，整条螺旋连同卡片一起变小（手机端简介压在卡片上时用）。
   const camera = new THREE.PerspectiveCamera(config.fov, 1, 0.1, 100);
-  camera.position.z = config.cameraZ;
+  camera.position.z = config.cameraZ / scale;
 
   // The scene pass works in linear light, the composite writes straight to the
   // framebuffer in display space. Same colour, kept in both forms.
@@ -101,7 +102,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     // Height segments are there purely for the horizontal bend — its falloff
     // runs down the card, so with one segment uv.y is only ever 0 or 1 and the
     // card shifts bodily instead of bowing.
-    return new THREE.PlaneGeometry(config.cardWidth, config.cardHeight, 48, 24);
+    return new THREE.PlaneGeometry(config.cardWidth * cardScale, config.cardHeight * cardScale, 48, 24);
   }
 
   function coverRatio(texture) {
@@ -123,8 +124,8 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
         uImageRatio: { value: new THREE.Vector2(1, 1) },
         uBackground: { value: backgroundLinear },
         uBackfaceFade: { value: config.backfaceFade },
-        uFogNear: { value: config.fogNear },
-        uFogFar: { value: config.fogFar },
+        uFogNear: { value: config.fogNear / scale },
+        uFogFar: { value: config.fogFar / scale },
         uFogStrength: { value: config.fogStrength },
         uProgress: { value: 0 },
         uIndex: { value: index },
@@ -303,13 +304,17 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     locked = -1;
   };
 
-  const onPointerMove = (event) => {
+  const updatePointer = (event) => {
     const rect = canvas.getBoundingClientRect();
     pointer.x = (event.clientX - rect.left) / rect.width;
     // Flipped: readRenderTargetPixels measures from the bottom.
     pointer.y = 1 - (event.clientY - rect.top) / rect.height;
     pointer.inside =
       pointer.x >= 0 && pointer.x <= 1 && pointer.y >= 0 && pointer.y <= 1;
+  };
+
+  const onPointerMove = (event) => {
+    updatePointer(event);
 
     if (lastClient) {
       travel += Math.hypot(
@@ -353,6 +358,9 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   const press = { x: 0, y: 0 };
 
   const onPointerDown = (event) => {
+    // 手机轻点不一定带 pointermove，按下时就更新指针位置，
+    // 否则 hovered 一直是 -1，点卡片不会跳转。
+    updatePointer(event);
     press.x = event.clientX;
     press.y = event.clientY;
     // A press is a decision, so stop holding hover back. Otherwise a click at
@@ -363,6 +371,12 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   };
 
   const onPointerUp = (event) => {
+    // 极快的轻点可能在下一帧拾取前就抬起，这里补一次命中测试。
+    if (hovered < 0 && pointer.inside && locked < 0) {
+      cardBuffer.render(camera);
+      const hit = cardBuffer.pick(pointer.x, pointer.y);
+      if (hit >= 0) hovered = hit;
+    }
     if (!config.clickToFocus || hovered < 0) return;
     // A drag that happens to end over a card isn't a click on it, so only count
     // it if the pointer barely moved.
@@ -525,8 +539,8 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
       u.uBendVertical.value = BEND_WEIGHTS[config.bendMode][0];
       u.uBendHorizontal.value = BEND_WEIGHTS[config.bendMode][1];
       u.uBackfaceFade.value = config.backfaceFade;
-      u.uFogNear.value = config.fogNear;
-      u.uFogFar.value = config.fogFar;
+      u.uFogNear.value = config.fogNear / scale;
+      u.uFogFar.value = config.fogFar / scale;
       u.uFogStrength.value = config.fogStrength;
     }
 

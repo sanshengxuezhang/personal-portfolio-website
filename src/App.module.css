@@ -64,7 +64,7 @@
   transform: translate3d(0, 100%, 0); /* 降回视口下方：黑场从上往下退去 */
 }
 
-.mobile { --mobile-top: calc(112px + env(safe-area-inset-top, 0px)); --mobile-left: max(16px, env(safe-area-inset-left, 0px)); --mobile-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mobile { --mobile-top: calc(60px + env(safe-area-inset-top, 0px)); --mobile-left: max(16px, env(safe-area-inset-left, 0px)); --mobile-right: max(16px, env(safe-area-inset-right, 0px)); }
 .mobile [data-desktop-header], .mobile [data-site-nav] { display: none; }
 .mobile [data-mobile-header] [data-site-nav] { display: flex; }
 .mobile [data-page], .mobile [data-page] * { scrollbar-color: #444 #000; scrollbar-width: thin; }

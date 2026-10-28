@@ -1,7 +1,7 @@
 {
-  "publicFiles": 1428,
-  "includedFiles": 965,
-  "excludedFiles": 463,
+  "publicFiles": 1430,
+  "includedFiles": 966,
+  "excludedFiles": 464,
   "publicMiB": 2912.13,
   "includedMiB": 904.91,
   "excludedMiB": 2007.22,
@@ -3713,6 +3713,10 @@
       "bytes": 329327
     },
     {
+      "url": "/三生logo-手机.webp",
+      "bytes": 1690
+    },
+    {
       "url": "/三生logo.svg",
       "bytes": 630
     },
@@ -5701,6 +5705,10 @@
     {
       "url": "/about/previews/icon-7.54f5eb6db7d2-192.webp",
       "bytes": 3626
+    },
+    {
+      "url": "/三生logo-手机.png",
+      "bytes": 3528
     },
     {
       "url": "/timeline-line.svg",

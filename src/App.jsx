@@ -1,7 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 const ProjectShowcase = lazy(() => import('./components/ProjectShowcase/ProjectShowcase'))
-const MobileProjects = lazy(() => import('./components/MobileProjects/MobileProjects'))
 import MobileHeader from './components/MobileHeader/MobileHeader'
 import useMobileLayout from './hooks/useMobileLayout'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
@@ -37,7 +36,10 @@ async function waitForPageReady(selector, timeoutMs = 8000) {
     const pendingImages = [...root.querySelectorAll('img')].filter((img) => {
       const rect = img.getBoundingClientRect()
       const nearViewport = rect.bottom > -200 && rect.top < window.innerHeight + 200
-      return nearViewport && (!img.complete || img.naturalWidth === 0)
+      // 还没开始取的懒加载图片（currentSrc 为空、没有布局高度）不参与等待：
+      // 它们会在滚动到时才加载，否则详情页几十张图会让每次切页都等满超时。
+      const started = img.complete || img.currentSrc !== ''
+      return nearViewport && started && (!img.complete || img.naturalWidth === 0)
     })
     const showcase = root.querySelector('[data-showcase-canvas]')
     const showcaseReady = !showcase || showcase.dataset.showcaseReady === '1'
@@ -131,7 +133,12 @@ function App() {
 
   // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
   // 浏览器禁止带声音的自动播放，故先用静音自动播放，首次交互时解除静音出声。
+  // 手机端不播放背景音乐（顶部已没有音乐开关），直接不创建音频对象。
   useEffect(() => {
+    if (isMobile) {
+      audioRef.current = null
+      return
+    }
     const audio = new Audio()
     audio.preload = 'none'
     audioRef.current = audio
@@ -161,10 +168,11 @@ function App() {
       audio.src = ''
       events.forEach((e) => window.removeEventListener(e, unlock))
     }
-  }, [])
+  }, [isMobile])
 
-  // 跟随开关状态播放 / 暂停。
+  // 跟随开关状态播放 / 暂停（手机端没有音乐开关，也不播放）。
   useEffect(() => {
+    if (isMobile) return
     const audio = audioRef.current
     if (!audio) return
     if (audioOn && audio.volume > 0) {
@@ -172,7 +180,7 @@ function App() {
       audio.play().catch(() => {})
     }
     else audio.pause()
-  }, [audioOn])
+  }, [audioOn, isMobile])
 
   // 背景音乐开关。
   const toggleAudio = () => setAudioOn((v) => !v)
@@ -279,8 +287,6 @@ function App() {
         onBack={phase === 'detail' ? closeProject : phase === 'section' ? closeSection : undefined}
         onWork={() => phase !== 'showcase' && runTransition(() => { setMenuSection(null); setPhase('showcase') }, { waitFor: '[data-page="showcase"]' })}
         onNavigate={openMenuSection}
-        audioOn={audioOn}
-        onToggleAudio={toggleAudio}
       />}
       {!heroGone && (
         <div
@@ -304,9 +310,15 @@ function App() {
           }}
         >
           <Suspense fallback={<div className={styles.loading} role="status">正在加载作品…</div>}>
-            {isMobile
-              ? <MobileProjects initialIndex={lastCardIndex} onOpenProject={openProject} />
-              : <ProjectShowcase initialIndex={lastCardIndex} onOpenProject={openProject} onBack={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />}
+            <ProjectShowcase
+              variant={isMobile ? 'mobile' : 'desktop'}
+              initialIndex={lastCardIndex}
+              onOpenProject={openProject}
+              onBack={goHome}
+              onNavigate={openMenuSection}
+              audioOn={audioOn}
+              onToggleAudio={toggleAudio}
+            />
           </Suspense>
         </div>
       )}
