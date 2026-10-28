@@ -27,7 +27,8 @@
 
 .mobile .stage {
   position: absolute;
-  inset: var(--mobile-top, 60px) 0 0;
+  /* 整体上移 50px：上下边界一起抬，画布尺寸不变，只是螺旋的构图往上走 */
+  inset: calc(var(--mobile-top, 60px) - 50px) 0 50px;
 }
 
 .mobile .canvas {

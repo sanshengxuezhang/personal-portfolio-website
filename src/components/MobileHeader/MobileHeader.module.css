@@ -53,6 +53,30 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 右侧：音乐开关 +（子页面）返回，与中间 logo 同一条水平中线 */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audio {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.audio[aria-pressed='false'] {
+  color: rgba(255, 255, 255, 0.55);
+}
+
 .lines {
   position: relative;
   display: block;
@@ -105,8 +129,6 @@
 }
 
 .back { font-size: 20px; line-height: 1; }
-
-.spacer { width: 44px; height: 44px; }
 
 /* ===== 展开后的菜单：浮在当前页面上，页面仍然可见 ===== */
 .sheet {

@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 const ProjectShowcase = lazy(() => import('./components/ProjectShowcase/ProjectShowcase'))
 import MobileHeader from './components/MobileHeader/MobileHeader'
-import useMobileLayout from './hooks/useMobileLayout'
+import useMobileLayout, { MOBILE_QUERY } from './hooks/useMobileLayout'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 const AboutPage = lazy(() => import('./components/AboutPage/AboutPage'))
@@ -59,7 +59,8 @@ function App() {
   const [heroGone, setHeroGone] = useState(false)
   const [selectedProjectId, setSelectedProjectId] = useState(null)
   const [lastCardIndex, setLastCardIndex] = useState(null) // 返回主界面时恢复到该卡片
-  const [audioOn, setAudioOn] = useState(true)
+  // 手机端默认不播放背景音乐（需要时用顶栏开关打开），桌面端保持原本的默认开启。
+  const [audioOn, setAudioOn] = useState(() => !window.matchMedia(MOBILE_QUERY).matches)
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
   const [badgeVisible, setBadgeVisible] = useState(false) // 3D 工牌是否下落（单击 CONTACT 切换）
@@ -133,12 +134,8 @@ function App() {
 
   // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
   // 浏览器禁止带声音的自动播放，故先用静音自动播放，首次交互时解除静音出声。
-  // 手机端不播放背景音乐（顶部已没有音乐开关），直接不创建音频对象。
+  // 手机端默认开关是关的，只有用户点开顶栏音乐开关才会出声。
   useEffect(() => {
-    if (isMobile) {
-      audioRef.current = null
-      return
-    }
     const audio = new Audio()
     audio.preload = 'none'
     audioRef.current = audio
@@ -146,7 +143,7 @@ function App() {
     audio.volume = 0.6 // 正常背景音量；页面音乐开关及视频联动继续控制播放。
     audio.muted = true // 静音状态下先自动播放，绕过浏览器自动播放限制
 
-    if (audio.volume > 0) {
+    if (audioOnRef.current && audio.volume > 0) {
       if (!audio.src) audio.src = '/bgm-hq-f482aab3a43e.mp3'
       audio.play().catch(() => {})
     }
@@ -170,9 +167,8 @@ function App() {
     }
   }, [isMobile])
 
-  // 跟随开关状态播放 / 暂停（手机端没有音乐开关，也不播放）。
+  // 跟随开关状态播放 / 暂停。
   useEffect(() => {
-    if (isMobile) return
     const audio = audioRef.current
     if (!audio) return
     if (audioOn && audio.volume > 0) {
@@ -287,6 +283,8 @@ function App() {
         onBack={phase === 'detail' ? closeProject : phase === 'section' ? closeSection : undefined}
         onWork={() => phase !== 'showcase' && runTransition(() => { setMenuSection(null); setPhase('showcase') }, { waitFor: '[data-page="showcase"]' })}
         onNavigate={openMenuSection}
+        audioOn={audioOn}
+        onToggleAudio={toggleAudio}
       />}
       {!heroGone && (
         <div
