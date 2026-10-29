@@ -16,10 +16,13 @@
 - 本机 **GitHub 直连被阻断**：DNS 能解析，但 443 端口连接超时。本机 7897 端口有代理（Clash Verge 默认混合端口），用一次性参数推送成功：
   `git -c http.proxy=http://127.0.0.1:7897 push origin feature/project-showcase`
 - 若想省掉每次加参数：`git config --global http.proxy http://127.0.0.1:7897`（未执行，等你确认）。
+- **2026-10-29 补充**：代理链路下 schannel 后端会报 `SSL/TLS handshake failed`，改用 openssl 后端可正常 `ls-remote`／`fetch`：
+  `git -c http.proxy=http://127.0.0.1:7897 -c http.sslBackend=openssl pull`
 - 本轮推送后本地/远端同为 `b9cae1f`，已用同样带代理的 `git fetch` 双向核实。
 
 ### 未验证 / 下一步
-- **真机未验收**：iPhone Safari / 安卓的触摸手感、翻页音效、刘海安全区、低端机 FPS 都没实测；翻页音效的「重复滑动无声」只是按元素池方案改过，真机未确认。
+- **翻页音效已在真机确认**（2026-10-29 用户实测通过，元素池方案有效）。具体机型/浏览器未记录。
+- **真机其余项仍未验收**：触摸手感、刘海安全区、低端机 FPS 没实测；iPhone Safari 未单独验证。
 - 桌面未做逐像素回归；手机 320×568、390×844、430×932 三个尺寸跑过截图检查。
 - 约 1.6GB 未跟踪素材（`public/视频/`、Playground 新增素材、`public/projects/K1-1.png` 原图）仍只在本机与 OSS，不进 Git。
 
