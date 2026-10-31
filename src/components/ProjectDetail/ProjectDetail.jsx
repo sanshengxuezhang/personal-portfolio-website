@@ -14,7 +14,8 @@ const CREDITS = [
   ['摄影师:', '星星   三生'],
 ]
 
-export default function ProjectDetail({ project, onBack, onHome, audioOn, onToggleAudio, onSetAudio, onNavigate }) {
+export default function ProjectDetail({ project, onBack, onHome, audioOn, onToggleAudio, onSetAudio, onNavigate, activeItem = 'WORK', mobileBackLabel }) {
+  const credits = project?.credits ?? CREDITS
   const scrollRef = useRef(null)
   const railRef = useRef(null) // 缩略图轨道
   const stripRef = useRef(null) // 缩略图列
@@ -28,7 +29,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
   onSetAudioRef.current = onSetAudio
 
   // 详情长图路径 → 缩略图小图路径（01.webp → 01.thumb.webp）
-  const thumbOf = (src) => src.replace(/\.webp$/, '.thumb.webp')
+  const thumbOf = (src) => project?.detailThumbnails?.[src] || src.replace(/\.webp$/, '.thumb.webp')
 
   // 优先加载详情页首屏长图：不等兄弟图片排队，进入详情立刻预取前两张。
   useEffect(() => {
@@ -180,7 +181,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
       {/* 顶部栏：与主页面一致（返回键 + 音乐开关 + 邮箱）+ 左侧菜单 */}
       <header className={styles.header} data-desktop-header="">
         <BackButton className={styles.back} onClick={onBack} />
-        <NavMenu className={styles.nav} onNavigate={onNavigate} onWork={onBack} />
+        <NavMenu className={styles.nav} activeItem={activeItem} onNavigate={onNavigate} onWork={activeItem === 'WORK' ? onBack : () => onNavigate?.('WORK')} />
         {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
         <CardSwap
           className={styles.card}
@@ -219,10 +220,10 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
           <div className={styles.thumbIndicator} ref={indicatorRef} />
         </aside>
         {/* 左侧职责标签：职责板块左侧，顶部对齐、右边缘对齐卡片右边 */}
-        <span className={styles.roleLabel}>Role</span>
+        {credits.length > 0 && <span className={styles.roleLabel}>Role</span>}
         {/* 左侧项目分工（菜单栏下方） */}
         <div className={styles.credits}>
-          {CREDITS.map(([role, name]) => (
+          {credits.map(([role, name]) => (
             <p key={role} className={styles.creditsRow}>
               <span className={styles.creditsRole}>{role}</span>
               <span className={styles.creditsName}>{name}</span>
@@ -241,13 +242,14 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
 
       <main className={styles.body}>
         <section className={styles.mobileIntro}>
-          <p>{project.subtitle} / {project.date}</p>
+          {mobileBackLabel && <button type="button" className={styles.mobileBack} onClick={onBack}>← {mobileBackLabel}</button>}
+          <p>{project.subtitle}{project.date && ` / ${project.date}`}</p>
           <h1>{project.name}</h1>
-          <details className={styles.mobileCredits}>
+          {credits.length > 0 && <details className={styles.mobileCredits}>
             <summary>项目分工与说明</summary>
-            <dl>{CREDITS.map(([role, name]) => <div key={role}><dt>{role}</dt><dd>{name}</dd></div>)}</dl>
+            <dl>{credits.map(([role, name]) => <div key={role}><dt>{role}</dt><dd>{name}</dd></div>)}</dl>
             <p>此处作品仅用于展示交流分享，所有视觉呈现以线上版本为准。</p>
-          </details>
+          </details>}
         </section>
         {project.video && (
           <div className={styles.videoCoverWrap} onClick={openVideo}>

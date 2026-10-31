@@ -7,7 +7,7 @@ export const PROJECTS = [
     name: 'K1蓝牙K歌音响',
     title: 'K1蓝牙K歌音响项目',
     subtitle: '详情全案设计',
-    date: '2023-03-13',
+    date: '2026-04-10',
     description:
       '新一代炫彩智能K歌音响，不仅是一台蓝牙音箱，更是一套便携式家庭K歌娱乐的解决方案。打造一套具有品牌识别度的详情视觉体系，通过生活场景构建用户代入感，以科技语言建立产品信任，最终提升产品价值感与购买转化率。',
     image: '/projects/k1-1.webp',
@@ -249,4 +249,38 @@ export const PROJECTS = [
       '/projects/h22/detail/26.webp',
     ], // H22 详情长图（26 段，从上到下）
   },
+  {
+    id: 6,
+    name: '泛歌品牌VI系统',
+    title: '泛歌品牌VI系统',
+    subtitle: '品牌视觉设计',
+    date: '2022-03-05',
+    description:
+      '以「让声音有形」为核心，将声音的流动、节奏与情绪转化为视觉语言。围绕泛歌品牌标志，建立清透的色彩、富有韵律的辅助图形与统一的版式系统，并延展至耳机包装与品牌传播，以科技的精确感与生活的亲近感，构建轻盈、细腻而鲜明的品牌形象。',
+    image: '/projects/泛歌品牌VI系统.webp',
+    video: '/projects/泛歌品牌/泛歌logo动态.mp4',
+    videoCover: '/projects/泛歌品牌VI系统.webp',
+    detailImages: [
+      '/projects/泛歌品牌/泛歌 (1).webp',
+      '/projects/泛歌品牌/泛歌 (2).webp',
+      '/projects/泛歌品牌/泛歌 (3).webp',
+      '/projects/泛歌品牌/泛歌 (4).webp',
+      '/projects/泛歌品牌/泛歌 (5).webp',
+      '/projects/泛歌品牌/泛歌 (6).webp',
+      '/projects/泛歌品牌/泛歌 (7).webp',
+      '/projects/泛歌品牌/泛歌 (8).webp',
+      '/projects/泛歌品牌/泛歌 (9).webp',
+      '/projects/泛歌品牌/泛歌 (10).webp',
+      '/projects/泛歌品牌/泛歌 (11).webp',
+      '/projects/泛歌品牌/泛歌 (12).webp',
+      '/projects/泛歌品牌/泛歌 (13).webp',
+      '/projects/泛歌品牌/泛歌 (14).webp',
+      '/projects/泛歌品牌/泛歌 (15).webp',
+      '/projects/泛歌品牌/泛歌 (16).webp',
+      '/projects/泛歌品牌/泛歌 (17).webp',
+      '/projects/泛歌品牌/泛歌 (18).webp',
+      '/projects/泛歌品牌/泛歌 (19).webp',
+    ],
+  },
+
 ]

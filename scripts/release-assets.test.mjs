@@ -56,3 +56,17 @@ test('excluded source videos still exist; the ECS video is the only asset above 
     ['/Playground/TVC短视频/F1耳机.mp4', '/视频/web/H32-1.mp4'].sort(),
   )
 })
+
+
+test('other project covers and complete details are publishable', () => {
+  const projects = read('src/components/PlaygroundPage/otherProjects.json')
+  for (const project of projects) {
+    assert.ok(included.has(project.image), project.title + ' cover')
+    assert.ok(project.detailImages.length > 0, project.title + ' has no details')
+    for (const image of project.detailImages) {
+      assert.ok(included.has(image.src), image.src)
+      assert.ok(included.has(image.thumbnail), image.thumbnail)
+      assert.ok(image.width > 0 && image.height > 0, image.src + ' missing dimensions')
+    }
+  }
+})

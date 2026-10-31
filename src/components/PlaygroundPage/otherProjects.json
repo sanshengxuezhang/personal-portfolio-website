@@ -1,0 +1,856 @@
+[
+  {
+    "id": 1,
+    "title": "泛歌APP",
+    "subtitle": "UI设计",
+    "image": "/Playground/other-projects/fange-app/cover-27a9df964664.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/fange-app/01-27a9df964664.webp",
+        "width": 1570,
+        "height": 1544,
+        "thumbnail": "/Playground/other-projects/fange-app/01-27a9df964664.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/fange-app/02-0b0480e0dca9.webp",
+        "width": 1570,
+        "height": 2177,
+        "thumbnail": "/Playground/other-projects/fange-app/02-0b0480e0dca9.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.webp",
+        "width": 1570,
+        "height": 2275,
+        "thumbnail": "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "益蕴普洱",
+    "subtitle": "包装设计",
+    "image": "/Playground/other-projects/yiyun/cover-6dbf6995c8e8.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/yiyun/01-6dbf6995c8e8.webp",
+        "width": 1280,
+        "height": 2441,
+        "thumbnail": "/Playground/other-projects/yiyun/01-6dbf6995c8e8.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/02-3eb9fd5d1799.webp",
+        "width": 1280,
+        "height": 1714,
+        "thumbnail": "/Playground/other-projects/yiyun/02-3eb9fd5d1799.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/03-3bd4a64330c0.webp",
+        "width": 1280,
+        "height": 1786,
+        "thumbnail": "/Playground/other-projects/yiyun/03-3bd4a64330c0.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/04-9cfd1a5283b7.webp",
+        "width": 1280,
+        "height": 1889,
+        "thumbnail": "/Playground/other-projects/yiyun/04-9cfd1a5283b7.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/05-ba2c1f0a6d83.webp",
+        "width": 1280,
+        "height": 1561,
+        "thumbnail": "/Playground/other-projects/yiyun/05-ba2c1f0a6d83.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/06-10183ff74514.webp",
+        "width": 1280,
+        "height": 2092,
+        "thumbnail": "/Playground/other-projects/yiyun/06-10183ff74514.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/07-b8d6a052ba2a.webp",
+        "width": 1280,
+        "height": 1695,
+        "thumbnail": "/Playground/other-projects/yiyun/07-b8d6a052ba2a.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/08-4e3ef2b214b8.webp",
+        "width": 1280,
+        "height": 1707,
+        "thumbnail": "/Playground/other-projects/yiyun/08-4e3ef2b214b8.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/yiyun/09-ca1accda05fa.webp",
+        "width": 1280,
+        "height": 2053,
+        "thumbnail": "/Playground/other-projects/yiyun/09-ca1accda05fa.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "觅格棠",
+    "subtitle": "包装设计",
+    "image": "/Playground/other-projects/migetang/cover-d4304344b89a.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/migetang/01-d4304344b89a.webp",
+        "width": 1220,
+        "height": 2372,
+        "thumbnail": "/Playground/other-projects/migetang/01-d4304344b89a.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/02-20cf6f9be4a1.webp",
+        "width": 1220,
+        "height": 2295,
+        "thumbnail": "/Playground/other-projects/migetang/02-20cf6f9be4a1.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/03-ff85b54b4ab9.webp",
+        "width": 1220,
+        "height": 1804,
+        "thumbnail": "/Playground/other-projects/migetang/03-ff85b54b4ab9.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/04-bc9f9b6861f7.webp",
+        "width": 1220,
+        "height": 1372,
+        "thumbnail": "/Playground/other-projects/migetang/04-bc9f9b6861f7.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/05-e5f6337314ee.webp",
+        "width": 1220,
+        "height": 1372,
+        "thumbnail": "/Playground/other-projects/migetang/05-e5f6337314ee.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/06-38e154502021.webp",
+        "width": 1220,
+        "height": 1372,
+        "thumbnail": "/Playground/other-projects/migetang/06-38e154502021.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/07-3c75b79cfe0b.webp",
+        "width": 1220,
+        "height": 2313,
+        "thumbnail": "/Playground/other-projects/migetang/07-3c75b79cfe0b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/08-d857e4748758.webp",
+        "width": 1220,
+        "height": 2058,
+        "thumbnail": "/Playground/other-projects/migetang/08-d857e4748758.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/09-a96d9a79559c.webp",
+        "width": 1220,
+        "height": 1484,
+        "thumbnail": "/Playground/other-projects/migetang/09-a96d9a79559c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/10-4a2397af6454.webp",
+        "width": 1220,
+        "height": 1372,
+        "thumbnail": "/Playground/other-projects/migetang/10-4a2397af6454.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/11-6c2c6c8de060.webp",
+        "width": 1220,
+        "height": 2058,
+        "thumbnail": "/Playground/other-projects/migetang/11-6c2c6c8de060.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/12-08543a2bcb18.webp",
+        "width": 1220,
+        "height": 1601,
+        "thumbnail": "/Playground/other-projects/migetang/12-08543a2bcb18.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/migetang/13-07b52c6fff35.webp",
+        "width": 1220,
+        "height": 1025,
+        "thumbnail": "/Playground/other-projects/migetang/13-07b52c6fff35.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "H32详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/h32/cover-a0c6522b71e2.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/h32/01-a0c6522b71e2.webp",
+        "width": 1440,
+        "height": 2727,
+        "thumbnail": "/Playground/other-projects/h32/01-a0c6522b71e2.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/02-0b04fa8ff53c.webp",
+        "width": 1440,
+        "height": 2647,
+        "thumbnail": "/Playground/other-projects/h32/02-0b04fa8ff53c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/03-a407c116a293.webp",
+        "width": 1440,
+        "height": 2214,
+        "thumbnail": "/Playground/other-projects/h32/03-a407c116a293.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/04-c8b10bf3becb.webp",
+        "width": 1440,
+        "height": 2276,
+        "thumbnail": "/Playground/other-projects/h32/04-c8b10bf3becb.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/05-70b9a5da2c0c.webp",
+        "width": 1440,
+        "height": 2676,
+        "thumbnail": "/Playground/other-projects/h32/05-70b9a5da2c0c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/06-cd5f79e6721c.webp",
+        "width": 1440,
+        "height": 2454,
+        "thumbnail": "/Playground/other-projects/h32/06-cd5f79e6721c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/07-88a3e3d0e7b8.webp",
+        "width": 1440,
+        "height": 3151,
+        "thumbnail": "/Playground/other-projects/h32/07-88a3e3d0e7b8.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/08-37f085b303e3.webp",
+        "width": 1440,
+        "height": 2518,
+        "thumbnail": "/Playground/other-projects/h32/08-37f085b303e3.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/09-a3b40a7d408e.webp",
+        "width": 1440,
+        "height": 3123,
+        "thumbnail": "/Playground/other-projects/h32/09-a3b40a7d408e.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/10-c8688538188c.webp",
+        "width": 1440,
+        "height": 2539,
+        "thumbnail": "/Playground/other-projects/h32/10-c8688538188c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/11-274da061c37b.webp",
+        "width": 1440,
+        "height": 2313,
+        "thumbnail": "/Playground/other-projects/h32/11-274da061c37b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/12-2723e7ca969d.webp",
+        "width": 1440,
+        "height": 2400,
+        "thumbnail": "/Playground/other-projects/h32/12-2723e7ca969d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/13-1daab42d35f0.webp",
+        "width": 1440,
+        "height": 2939,
+        "thumbnail": "/Playground/other-projects/h32/13-1daab42d35f0.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h32/14-d3fee264141d.webp",
+        "width": 1440,
+        "height": 2006,
+        "thumbnail": "/Playground/other-projects/h32/14-d3fee264141d.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "H23详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/h23/cover-a7738744f06a.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/h23/01-a7738744f06a.webp",
+        "width": 1080,
+        "height": 2090,
+        "thumbnail": "/Playground/other-projects/h23/01-a7738744f06a.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/02-9422835178a4.webp",
+        "width": 1080,
+        "height": 1684,
+        "thumbnail": "/Playground/other-projects/h23/02-9422835178a4.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/03-70f7454a3141.webp",
+        "width": 1080,
+        "height": 1654,
+        "thumbnail": "/Playground/other-projects/h23/03-70f7454a3141.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/04-81bcab53ae73.webp",
+        "width": 1080,
+        "height": 1860,
+        "thumbnail": "/Playground/other-projects/h23/04-81bcab53ae73.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/05-7ad5fab6c258.webp",
+        "width": 1080,
+        "height": 2141,
+        "thumbnail": "/Playground/other-projects/h23/05-7ad5fab6c258.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/06-6744028796e3.webp",
+        "width": 1080,
+        "height": 1624,
+        "thumbnail": "/Playground/other-projects/h23/06-6744028796e3.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/07-52598107fb8f.webp",
+        "width": 1080,
+        "height": 1439,
+        "thumbnail": "/Playground/other-projects/h23/07-52598107fb8f.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/08-69488452f961.webp",
+        "width": 1080,
+        "height": 1687,
+        "thumbnail": "/Playground/other-projects/h23/08-69488452f961.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/09-5964d92c8e1b.webp",
+        "width": 1080,
+        "height": 1997,
+        "thumbnail": "/Playground/other-projects/h23/09-5964d92c8e1b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/10-d0274aa80740.webp",
+        "width": 1080,
+        "height": 1600,
+        "thumbnail": "/Playground/other-projects/h23/10-d0274aa80740.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/11-032e09463f3e.webp",
+        "width": 1080,
+        "height": 1920,
+        "thumbnail": "/Playground/other-projects/h23/11-032e09463f3e.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/12-68548ca2aa94.webp",
+        "width": 1080,
+        "height": 2166,
+        "thumbnail": "/Playground/other-projects/h23/12-68548ca2aa94.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/13-73d8958ffaa7.webp",
+        "width": 1080,
+        "height": 1920,
+        "thumbnail": "/Playground/other-projects/h23/13-73d8958ffaa7.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/14-697c036f8096.webp",
+        "width": 1080,
+        "height": 1500,
+        "thumbnail": "/Playground/other-projects/h23/14-697c036f8096.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h23/15-d097c3a550d3.webp",
+        "width": 1080,
+        "height": 1789,
+        "thumbnail": "/Playground/other-projects/h23/15-d097c3a550d3.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "H35详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/h35/cover-c76a56c8226b.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/h35/01-c76a56c8226b.webp",
+        "width": 1440,
+        "height": 3279,
+        "thumbnail": "/Playground/other-projects/h35/01-c76a56c8226b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/02-63e6b5e9fdbe.webp",
+        "width": 1440,
+        "height": 2932,
+        "thumbnail": "/Playground/other-projects/h35/02-63e6b5e9fdbe.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/03-26deda80a97e.webp",
+        "width": 1440,
+        "height": 2946,
+        "thumbnail": "/Playground/other-projects/h35/03-26deda80a97e.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/04-fc9b4dca57e5.webp",
+        "width": 1440,
+        "height": 2815,
+        "thumbnail": "/Playground/other-projects/h35/04-fc9b4dca57e5.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/05-e81f62384f4b.webp",
+        "width": 1440,
+        "height": 3004,
+        "thumbnail": "/Playground/other-projects/h35/05-e81f62384f4b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/06-3c8324a2f7bf.webp",
+        "width": 1440,
+        "height": 2938,
+        "thumbnail": "/Playground/other-projects/h35/06-3c8324a2f7bf.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/07-6cf120806615.webp",
+        "width": 1440,
+        "height": 2571,
+        "thumbnail": "/Playground/other-projects/h35/07-6cf120806615.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/08-4a5794dc2671.webp",
+        "width": 1440,
+        "height": 2487,
+        "thumbnail": "/Playground/other-projects/h35/08-4a5794dc2671.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/09-9f895d499734.webp",
+        "width": 1440,
+        "height": 2583,
+        "thumbnail": "/Playground/other-projects/h35/09-9f895d499734.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/10-438c4420b922.webp",
+        "width": 1440,
+        "height": 2748,
+        "thumbnail": "/Playground/other-projects/h35/10-438c4420b922.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/11-532277cd0610.webp",
+        "width": 1440,
+        "height": 2938,
+        "thumbnail": "/Playground/other-projects/h35/11-532277cd0610.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/12-6b6c3a68c967.webp",
+        "width": 1440,
+        "height": 2446,
+        "thumbnail": "/Playground/other-projects/h35/12-6b6c3a68c967.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/13-55db671460bc.webp",
+        "width": 1440,
+        "height": 2735,
+        "thumbnail": "/Playground/other-projects/h35/13-55db671460bc.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/14-0acc0315c2ba.webp",
+        "width": 1440,
+        "height": 2748,
+        "thumbnail": "/Playground/other-projects/h35/14-0acc0315c2ba.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/15-8169d5fb28ad.webp",
+        "width": 1440,
+        "height": 2930,
+        "thumbnail": "/Playground/other-projects/h35/15-8169d5fb28ad.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h35/16-7f11be40ad2c.webp",
+        "width": 1440,
+        "height": 2600,
+        "thumbnail": "/Playground/other-projects/h35/16-7f11be40ad2c.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "H33详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/h33-26-05-09/cover-0242dc28dde4.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/01-0242dc28dde4.webp",
+        "width": 1200,
+        "height": 3070,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/01-0242dc28dde4.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/02-bc45b0f0cd9a.webp",
+        "width": 1200,
+        "height": 2532,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/02-bc45b0f0cd9a.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/03-49776ae695cb.webp",
+        "width": 1200,
+        "height": 2342,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/03-49776ae695cb.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/04-0fc1f52c1ba9.webp",
+        "width": 1200,
+        "height": 2796,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/04-0fc1f52c1ba9.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/05-6b9d6e7e05d4.webp",
+        "width": 1200,
+        "height": 2051,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/05-6b9d6e7e05d4.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/06-ca3532aa590d.webp",
+        "width": 1200,
+        "height": 1915,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/06-ca3532aa590d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/07-819c4735e8a3.webp",
+        "width": 1200,
+        "height": 2084,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/07-819c4735e8a3.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/08-0f2ac3c6af63.webp",
+        "width": 1200,
+        "height": 2669,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/08-0f2ac3c6af63.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/09-1e986ece894e.webp",
+        "width": 1200,
+        "height": 2583,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/09-1e986ece894e.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/10-8b7b724c1533.webp",
+        "width": 1200,
+        "height": 2197,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/10-8b7b724c1533.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/11-6f2dc97e1476.webp",
+        "width": 1200,
+        "height": 1929,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/11-6f2dc97e1476.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/12-c9c6e0ef558f.webp",
+        "width": 1200,
+        "height": 1955,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/12-c9c6e0ef558f.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/13-5a7176aa6d56.webp",
+        "width": 1200,
+        "height": 3230,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/13-5a7176aa6d56.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/14-68c59342d71b.webp",
+        "width": 1200,
+        "height": 2200,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/14-68c59342d71b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/15-36df34b795dd.webp",
+        "width": 1200,
+        "height": 2201,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/15-36df34b795dd.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/h33-26-05-09/16-62242373f799.webp",
+        "width": 1200,
+        "height": 2168,
+        "thumbnail": "/Playground/other-projects/h33-26-05-09/16-62242373f799.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "E32详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/e32/cover-c49621c30eb3.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/e32/01-c49621c30eb3.webp",
+        "width": 1080,
+        "height": 1561,
+        "thumbnail": "/Playground/other-projects/e32/01-c49621c30eb3.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/02-15fb54cba486.webp",
+        "width": 1080,
+        "height": 1581,
+        "thumbnail": "/Playground/other-projects/e32/02-15fb54cba486.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/03-76cab5e742dc.webp",
+        "width": 1080,
+        "height": 1438,
+        "thumbnail": "/Playground/other-projects/e32/03-76cab5e742dc.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/04-5b0d72c77049.webp",
+        "width": 1080,
+        "height": 1408,
+        "thumbnail": "/Playground/other-projects/e32/04-5b0d72c77049.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/05-dad8d4445b8d.webp",
+        "width": 1080,
+        "height": 1075,
+        "thumbnail": "/Playground/other-projects/e32/05-dad8d4445b8d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/06-909f77bf2dd1.webp",
+        "width": 1080,
+        "height": 1450,
+        "thumbnail": "/Playground/other-projects/e32/06-909f77bf2dd1.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/07-eb983d5b3ba0.webp",
+        "width": 1080,
+        "height": 2355,
+        "thumbnail": "/Playground/other-projects/e32/07-eb983d5b3ba0.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/08-0902e44265c8.webp",
+        "width": 1080,
+        "height": 1312,
+        "thumbnail": "/Playground/other-projects/e32/08-0902e44265c8.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/09-890253726594.webp",
+        "width": 1080,
+        "height": 1341,
+        "thumbnail": "/Playground/other-projects/e32/09-890253726594.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/10-efecdb170228.webp",
+        "width": 1080,
+        "height": 1893,
+        "thumbnail": "/Playground/other-projects/e32/10-efecdb170228.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/11-58edfff250fa.webp",
+        "width": 1080,
+        "height": 1529,
+        "thumbnail": "/Playground/other-projects/e32/11-58edfff250fa.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/12-42e0ef5c37c7.webp",
+        "width": 1080,
+        "height": 1814,
+        "thumbnail": "/Playground/other-projects/e32/12-42e0ef5c37c7.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/13-5b26a149c94b.webp",
+        "width": 1080,
+        "height": 1533,
+        "thumbnail": "/Playground/other-projects/e32/13-5b26a149c94b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/14-89394b0481e7.webp",
+        "width": 1080,
+        "height": 1589,
+        "thumbnail": "/Playground/other-projects/e32/14-89394b0481e7.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/15-6de6982f7c85.webp",
+        "width": 1080,
+        "height": 1301,
+        "thumbnail": "/Playground/other-projects/e32/15-6de6982f7c85.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/16-8f54a2a12612.webp",
+        "width": 1080,
+        "height": 1454,
+        "thumbnail": "/Playground/other-projects/e32/16-8f54a2a12612.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/e32/17-0ea15904f992.webp",
+        "width": 1080,
+        "height": 1375,
+        "thumbnail": "/Playground/other-projects/e32/17-0ea15904f992.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "F5详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/f5/cover-c40d5a04058b.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/f5/01-c40d5a04058b.webp",
+        "width": 1080,
+        "height": 1956,
+        "thumbnail": "/Playground/other-projects/f5/01-c40d5a04058b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/02-4a14bf2b0f4b.webp",
+        "width": 1080,
+        "height": 2529,
+        "thumbnail": "/Playground/other-projects/f5/02-4a14bf2b0f4b.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/03-f18016ea2613.webp",
+        "width": 1080,
+        "height": 2303,
+        "thumbnail": "/Playground/other-projects/f5/03-f18016ea2613.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/04-ed1836e4dd3c.webp",
+        "width": 1080,
+        "height": 1871,
+        "thumbnail": "/Playground/other-projects/f5/04-ed1836e4dd3c.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/05-af5919bca0f6.webp",
+        "width": 1080,
+        "height": 2718,
+        "thumbnail": "/Playground/other-projects/f5/05-af5919bca0f6.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/06-bfc8a32a4ec8.webp",
+        "width": 1080,
+        "height": 2286,
+        "thumbnail": "/Playground/other-projects/f5/06-bfc8a32a4ec8.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/07-a39642e0f325.webp",
+        "width": 1080,
+        "height": 1787,
+        "thumbnail": "/Playground/other-projects/f5/07-a39642e0f325.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/08-a973e601b3f4.webp",
+        "width": 1080,
+        "height": 2049,
+        "thumbnail": "/Playground/other-projects/f5/08-a973e601b3f4.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/09-ecb19287e70d.webp",
+        "width": 1080,
+        "height": 1905,
+        "thumbnail": "/Playground/other-projects/f5/09-ecb19287e70d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/10-9505b4d07d81.webp",
+        "width": 1080,
+        "height": 2067,
+        "thumbnail": "/Playground/other-projects/f5/10-9505b4d07d81.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/11-3509200793e1.webp",
+        "width": 1080,
+        "height": 1593,
+        "thumbnail": "/Playground/other-projects/f5/11-3509200793e1.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/f5/12-2df59d2e1e8f.webp",
+        "width": 1080,
+        "height": 1893,
+        "thumbnail": "/Playground/other-projects/f5/12-2df59d2e1e8f.thumb.webp"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "K2详情",
+    "subtitle": "详情设计",
+    "image": "/Playground/other-projects/k2/cover-9ebcc83321b6.webp",
+    "detailImages": [
+      {
+        "src": "/Playground/other-projects/k2/01-9ebcc83321b6.webp",
+        "width": 1080,
+        "height": 2124,
+        "thumbnail": "/Playground/other-projects/k2/01-9ebcc83321b6.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/02-3d7a39c7b39e.webp",
+        "width": 1080,
+        "height": 1791,
+        "thumbnail": "/Playground/other-projects/k2/02-3d7a39c7b39e.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/03-00cc2a19bb1a.webp",
+        "width": 1080,
+        "height": 1711,
+        "thumbnail": "/Playground/other-projects/k2/03-00cc2a19bb1a.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/04-781633b27aae.webp",
+        "width": 1080,
+        "height": 1762,
+        "thumbnail": "/Playground/other-projects/k2/04-781633b27aae.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/05-efde997cc728.webp",
+        "width": 1080,
+        "height": 1915,
+        "thumbnail": "/Playground/other-projects/k2/05-efde997cc728.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/06-ded71fa9c22f.webp",
+        "width": 1080,
+        "height": 1781,
+        "thumbnail": "/Playground/other-projects/k2/06-ded71fa9c22f.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/07-3298f8c2e9bc.webp",
+        "width": 1080,
+        "height": 2536,
+        "thumbnail": "/Playground/other-projects/k2/07-3298f8c2e9bc.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/08-c408669d838d.webp",
+        "width": 1080,
+        "height": 1666,
+        "thumbnail": "/Playground/other-projects/k2/08-c408669d838d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/09-d7220904f873.webp",
+        "width": 1080,
+        "height": 1789,
+        "thumbnail": "/Playground/other-projects/k2/09-d7220904f873.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/10-b5021267fb3d.webp",
+        "width": 1080,
+        "height": 1596,
+        "thumbnail": "/Playground/other-projects/k2/10-b5021267fb3d.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/11-eaf74a622f8f.webp",
+        "width": 1080,
+        "height": 1801,
+        "thumbnail": "/Playground/other-projects/k2/11-eaf74a622f8f.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/12-a060ee88ced2.webp",
+        "width": 1080,
+        "height": 2005,
+        "thumbnail": "/Playground/other-projects/k2/12-a060ee88ced2.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/13-fa4ac7b7ce8f.webp",
+        "width": 1080,
+        "height": 2212,
+        "thumbnail": "/Playground/other-projects/k2/13-fa4ac7b7ce8f.thumb.webp"
+      },
+      {
+        "src": "/Playground/other-projects/k2/14-12942bef32b7.webp",
+        "width": 1080,
+        "height": 1688,
+        "thumbnail": "/Playground/other-projects/k2/14-12942bef32b7.thumb.webp"
+      }
+    ]
+  }
+]

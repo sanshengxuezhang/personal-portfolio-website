@@ -331,3 +331,9 @@
 .mobile .categoryEnter { animation: none; }
 .mobileToolbar { left: var(--mobile-left, 16px); right: var(--mobile-right, 16px); }
 .mobileContent, .mobile .videoPage { padding-left: var(--mobile-left, 16px); padding-right: var(--mobile-right, 16px); }
+
+.otherProjectsPage { position: absolute; left: calc(32.6% - 190px); right: 20px; top: 60px; bottom: 24px; z-index: 1; }
+.collectionLoading { color: #999; padding: 36px; font-size: 14px; }
+.mobile .otherProjectsPage { inset: calc(var(--mobile-top, 60px) + 64px) 0 0; }
+
+.otherDetailHost { position: absolute; inset: 0; z-index: 20; }

@@ -9,12 +9,15 @@ import PhotoWall from '../PhotoWall/PhotoWall'
 import MorphGallery from '../ui/morph-gallery.tsx'
 import categoryImages from '../PhotoWall/categoryImages.json'
 import galleryCovers from './covers.json'
+import otherProjects from './otherProjects.json'
 import f1Planning from './f1Planning.json'
 import styles from './PlaygroundPage.module.css'
 import detailStyles from '../ProjectDetail/ProjectDetail.module.css'
 import useMobileLayout from '../../hooks/useMobileLayout'
 
 const SplineScene = lazy(() => import('../SplineScene/SplineScene'))
+const CollectionSurfer = lazy(() => import('../ui/collection-surfer.tsx'))
+const ProjectDetail = lazy(() => import('../ProjectDetail/ProjectDetail'))
 
 const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
 const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, thumb: item.thumbnail || item.img, alt: item.alt }))
@@ -48,7 +51,30 @@ const TVC_ITEMS = TVC_WORKS.map((work) => ({
 export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
   const isMobile = useMobileLayout()
   const pageRef = useRef(null)
+  const otherGalleryRef = useRef(null)
   const [category, setCategory] = useState(null)
+  const [otherProjectId, setOtherProjectId] = useState(null)
+  const otherProject = otherProjects.find(item => item.id === otherProjectId) || null
+  useEffect(() => { if (!active || category !== '其他项目') setOtherProjectId(null) }, [active, category])
+  useLayoutEffect(() => {
+    if (!active || isMobile || category !== '其他项目' || otherProject) return
+    const page = pageRef.current
+    const gallery = otherGalleryRef.current
+    const nav = page?.querySelector('nav[data-site-nav]')
+    const audio = page?.querySelector('button[title="开启音乐"], button[title="关闭音乐"]')
+    if (!gallery || !nav || !audio) return
+    const alignHeading = () => {
+      const bounds = page.getBoundingClientRect()
+      page.style.setProperty('--collection-heading-left', (nav.getBoundingClientRect().left - bounds.left) + 'px')
+      page.style.setProperty('--collection-heading-top', (bounds.height * 0.395) + 'px')
+      page.style.setProperty('--collection-heading-offset', '0%')
+    }
+    alignHeading()
+    const observer = new ResizeObserver(alignHeading)
+    for (const element of [page, gallery, nav, audio]) observer.observe(element)
+    window.addEventListener('resize', alignHeading)
+    return () => { observer.disconnect(); window.removeEventListener('resize', alignHeading) }
+  }, [active, isMobile, category, otherProject])
   const [videoOpen, setVideoOpen] = useState(false)
   const [tvcWork, setTvcWork] = useState(null) // 有详情页的作品（目前只有 F1）
   const [tvcPlaying, setTvcPlaying] = useState(null) // 圆环上直接播放的作品（不进详情页）
@@ -68,7 +94,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
   }, [active, tvcWork, isMobile])
   useEffect(() => { if (!active) setCategory(null) }, [active])
   useEffect(() => {
-    if (!active || category !== 'TVC/短视频') {
+    if (!active || category !== '视频制作') {
       setVideoOpen(false)
       setTvcWork(null)
       setTvcPlaying(null)
@@ -91,7 +117,8 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
     setVideoOpen(false)
     setTvcPlaying(null)
   }
-  const categoryBack = videoOpen && tvcPlaying ? closeVideo
+  const categoryBack = otherProject ? () => setOtherProjectId(null)
+    : videoOpen && tvcPlaying ? closeVideo
     : tvcWork ? () => { setVideoOpen(false); setTvcWork(null) }
       : () => setCategory(null)
   const handleNavigate = (item) => {
@@ -101,7 +128,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
 
   return (
     <section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
-      {!isMobile && active && category === 'TVC/短视频' && (
+      {!isMobile && active && category === '视频制作' && (
         <div className={styles.starfield} aria-hidden="true">
           <Particles
             particleColors={['#ffffff']}
@@ -125,9 +152,10 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
         </Suspense>
       </div>}
-      <SectionTopBar
+      {!otherProject && <SectionTopBar
         onBack={
-          videoOpen && tvcPlaying ? closeVideo
+          otherProject ? () => setOtherProjectId(null)
+            : videoOpen && tvcPlaying ? closeVideo
             : tvcWork ? () => { setVideoOpen(false); setTvcWork(null) }
               : category ? () => setCategory(null)
                 : onBack
@@ -135,12 +163,12 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
-        leftLabel={category === 'TVC/短视频' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
-      />
-      {isMobile && category && (
+        leftLabel={category === '视频制作' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
+      />}
+      {isMobile && category && !otherProject && (
         <div className={styles.mobileToolbar}>
           <button type="button" className={styles.categoryBack} onClick={categoryBack}>
-            <span aria-hidden="true">←</span> {tvcWork || tvcPlaying ? '返回视频列表' : '返回分类'}
+            <span aria-hidden="true">←</span> {otherProject ? '返回其他项目' : tvcWork || tvcPlaying ? '返回视频列表' : '返回分类'}
           </button>
           {(category === '摄影' || category === '插画') && (
             <div className={styles.mobileCategories} role="group" aria-label="作品分类">
@@ -164,14 +192,14 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           />
         </div>
       )}
-      <NavMenu className={styles.nav} activeItem="PLAYGROUND" onNavigate={handleNavigate} onWork={onBack} />
+      {!otherProject && <NavMenu className={styles.nav} activeItem="PLAYGROUND" onNavigate={handleNavigate} onWork={onBack} />}
       {category === '插画' ? (
         <main className={`${styles.illustrationPage} ${styles.categoryEnter}`}>
           <MorphGallery items={ILLUSTRATIONS} height="100%" />
         </main>
       ) : category === '工作图片' ? <PhotoWall key={category} className={styles.categoryEnter} /> : categoryImages[category] ? (
         <PhotoWall key={category} className={styles.categoryEnter} items={categoryImages[category]} showIntro={false} />
-      ) : category === 'TVC/短视频' && !tvcWork ? (
+      ) : category === '视频制作' && !tvcWork ? (
         isMobile ? (
           <main className={styles.mobileContent}>
             <header className={styles.mobileTvcIntro}>
@@ -226,7 +254,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           </div>
         </main>
         </>
-      ) : category === 'TVC/短视频' && tvcCurrent ? (
+      ) : category === '视频制作' && tvcCurrent ? (
         <main key={category} className={`${styles.videoPage} ${detailStyles.body} ${styles.categoryEnter}`}>
           <figure className={styles.videoWork}>
             <button type="button" className={`${detailStyles.videoCoverWrap} ${styles.videoCoverButton}`} onClick={() => setVideoOpen(true)} aria-label={`播放 ${tvcCurrent.title} 视频`}>
@@ -244,6 +272,30 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
             </div>
           )}
         </main>
+      ) : category === '其他项目' ? (
+        <>
+          <main ref={otherGalleryRef} className={styles.otherProjectsPage} aria-hidden={!!otherProject} inert={!!otherProject}
+            style={{ visibility: otherProject ? 'hidden' : undefined }}>
+            <Suspense fallback={<p className={styles.collectionLoading}>正在载入画廊…</p>}>
+              <CollectionSurfer items={otherProjects} variant="magnetic" compact={isMobile} onSelect={item => setOtherProjectId(item.id)} />
+            </Suspense>
+          </main>
+          {otherProject && (
+            <div className={styles.otherDetailHost}>
+              <Suspense fallback={<p className={styles.collectionLoading}>正在载入详情…</p>}>
+                <ProjectDetail key={otherProject.id} project={{
+                  ...otherProject,
+                  name: otherProject.title,
+                  credits: [],
+                  detailImages: otherProject.detailImages.map(image => image.src),
+                  detailThumbnails: Object.fromEntries(otherProject.detailImages.map(image => [image.src, image.thumbnail])),
+                }} activeItem="PLAYGROUND" mobileBackLabel="返回其他项目"
+                  onBack={() => setOtherProjectId(null)} onHome={onHome} onNavigate={handleNavigate}
+                  audioOn={audioOn} onToggleAudio={onToggleAudio} />
+              </Suspense>
+            </div>
+          )}
+        </>
       ) : category ? (
         <main key={category} className={`${styles.categoryPage} ${styles.categoryEnter}`}><h1>{category}</h1></main>
       ) : isMobile ? (
@@ -251,7 +303,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           <h1>PLAYGROUND</h1>
           <div className={styles.mobileCards}>
             {ITEMS.map((item) => (
-              <button key={item.label} type="button" className={styles.mobileCard} onClick={() => setCategory(item.label)}>
+              <button key={item.label} type="button" className={styles.mobileCard} onClick={() => setCategory(item.category || item.label)}>
                 <span className={styles.mobileCover}><img src={item.image} srcSet={item.srcSet} sizes="(max-width: 768px) calc(100vw - 32px), 640px" alt="" loading="lazy" decoding="async" /></span>
                 <span className={styles.mobileCaption}>{item.label}{item.description && <span>{item.description}</span>}</span>
               </button>
@@ -260,10 +312,10 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         </main>
       ) : <div className={styles.scroll}>
         <div className={styles.gallery}>
-          <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active && revealed} tilt={0} height={540} onItemClick={(item) => setCategory(item.label)} />
+          <AccordionGallery items={ITEMS} defaultIndex={0} expandRatio={0.52} trigger="hover" grayscale={false} entranceActive={active && revealed} tilt={0} height={540} onItemClick={(item) => setCategory(item.category || item.label)} />
         </div>
       </div>}
-      {videoOpen && active && category === 'TVC/短视频' && tvcPlayingWork && (
+      {videoOpen && active && category === '视频制作' && tvcPlayingWork && (
         <div className={detailStyles.videoOverlay} role="dialog" aria-modal="true" aria-label={`${tvcPlayingWork.title}视频播放`}>
           <div className={detailStyles.videoBackdrop} onClick={closeVideo} aria-hidden="true" />
           <div className={detailStyles.videoStage}>
