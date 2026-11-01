@@ -34,7 +34,10 @@ async function addAsset(value) {
     throw new Error(`Unresolved dynamic public path: ${value}`)
   }
   for (const candidate of value.split(/,\s+(?=\/)/)) {
-    const url = decodeURI(candidate.replace(/\s+\d+(?:w|x)$/, '').split(/[?#]/)[0])
+    const rawUrl = candidate.replace(/\s+\d+(?:w|x)$/, '').split(/[?#]/)[0]
+    // JSX delimiters can look like quoted paths; only decode asset candidates.
+    if (!/\.(webp|png|jpe?g|gif|svg|mp4|mp3|glb|gltf|woff2?|wasm|splinecode|css)$/i.test(rawUrl)) continue
+    const url = decodeURI(rawUrl)
     if (!/\.(webp|png|jpe?g|gif|svg|mp4|mp3|glb|gltf|woff2?|wasm|splinecode|css)$/i.test(url)) continue
     if (!available.has(url)) throw new Error(`Referenced public asset missing: ${url}`)
     if (keep.has(url)) continue
@@ -71,6 +74,9 @@ async function visit(file) {
 }
 await collectText(await fs.readFile(path.join(root, 'index.html'), 'utf8'))
 await visit(path.join(root, 'src/main.jsx'))
+// Independent interactive App demonstration is a second production entry.
+await collectText(await fs.readFile(path.join(root, 'app-demo.html'), 'utf8'))
+await visit(path.join(root, 'src/app-demo/main.jsx'))
 // Explicit derived paths and binary-scene resources that text scanning cannot infer.
 for (const project of PROJECTS) for (const image of project.detailImages || []) await addAsset(image.replace(/\.webp$/, '.thumb.webp'))
 for (const url of available.keys()) if (url.startsWith('/robot/')) keep.add(url)

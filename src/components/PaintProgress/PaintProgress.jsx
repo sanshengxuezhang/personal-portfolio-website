@@ -1,125 +1,62 @@
 import { useEffect, useRef, useState } from 'react'
-import { createOrangesEngine } from './paintEngine'
 import styles from './PaintProgress.module.css'
+import portrait from './portraitPaths.json'
 
-// p5 和 p5.brush 自托管在 public/paint/（不走 jsDelivr，国内加载 jsDelivr 不稳）。
-// 两个脚本只需要加载一次，加载后缓存住 Promise。
-let p5Promise = null
-const injectedScripts = []
-
-function injectScript(src) {
-  return new Promise((resolve, reject) => {
-    const el = document.createElement('script')
-    el.src = src
-    el.async = false
-    el.onload = () => resolve()
-    el.onerror = () => reject(new Error(`加载失败：${src}`))
-    document.head.appendChild(el)
-    injectedScripts.push(el)
-  })
-}
-
-function loadP5() {
-  if (p5Promise) return p5Promise
-  p5Promise = injectScript('/paint/p5.min.js')
-    .then(() => {
-      if (!window.p5) throw new Error('p5 未初始化')
-      return injectScript('/paint/p5.brush.js')
-    })
-    .then(() => window.p5)
-    .catch((error) => {
-      // 加载失败后清掉缓存与残留脚本，下次挂载重新尝试，
-      // 避免一次网络抖动就让这次会话里再没有水彩。
-      p5Promise = null
-      for (const el of injectedScripts.splice(0)) el.remove()
-      window.p5 = undefined
-      throw error
-    })
-  return p5Promise
-}
-
-// p5 的 instance.remove() 会把 createCanvas/background/random 这些全局 API 从 window 上删掉，
-// 而之后重新 new p5() 只会重建实例、不会把这些全局函数装回来——setup 里就会抛
-// 「createCanvas is not defined」，开屏只剩一块空白纸片（第二次进入首页时必现）。
-// 所以移除实例后把脚本标签一并卸掉，下次挂载重新注入，p5 会重新安装全局 API。
-function unloadP5() {
-  p5Promise = null
-  for (const el of injectedScripts.splice(0)) el.remove()
-  // 注意：p5.min.js 里的 `var p5` 是不可 delete 的全局属性，这里只能重新赋值。
-  window.p5 = undefined
-}
-
-/**
- * 开屏加载提示：一张米色纸片上的水彩画，随真实加载进度一笔一笔画出来。
- * progress：0–100，或 null（还不知道进度，画面自己慢慢往前爬）。
- */
+const PORTRAIT = '/卡片/卡片.webp'
 export default function PaintProgress({ progress, failed, onDone }) {
-  const mountRef = useRef(null)
-  const engineRef = useRef(null)
-  const onDoneRef = useRef(onDone)
-  onDoneRef.current = onDone
+  const canvasRef = useRef(null)
+  const progressRef = useRef(progress)
+  const doneRef = useRef(onDone)
+  progressRef.current = progress
+  doneRef.current = onDone
   const [ready, setReady] = useState(false)
-
   useEffect(() => {
-    let cancelled = false
-    const engine = createOrangesEngine({
-      mountEl: mountRef.current,
-      onDone: () => { if (!cancelled) onDoneRef.current?.() },
-      onReady: () => { if (!cancelled) setReady(true) },
-    })
-    engineRef.current = engine
-
-    // 顺序很关键：两个脚本都加载完之后才挂 window.setup 并手动建实例。
-    // 提前挂的话 p5 会在 p5.brush 还没就绪时自动起实例，setup 里就取不到 brush。
-    loadP5()
-      .then((P5) => {
-        if (cancelled || !P5) return
-        window.setup = () => engine.setup()
-        window.draw = () => engine.draw()
-        if (!P5.instance) new P5()
-      })
-      .catch((error) => {
-        if (!cancelled) console.warn('[paint-progress]', error.message)
-      })
-
-    return () => {
-      cancelled = true
-      const hadInstance = Boolean(window.p5?.instance)
-      try {
-        if (hadInstance) window.p5.instance.remove()
-      } catch {
-        /* p5 可能已经销毁 */
+    let cancelled = false, frame = 0
+    const image = new Image()
+    image.src = PORTRAIT
+    image.onload = () => {
+      if (cancelled) return
+      const canvas = canvasRef.current
+      const {width,height,regions}=portrait
+      canvas.width=width*2;canvas.height=height*2
+      const ctx=canvas.getContext('2d');ctx.scale(2,2)
+      const shapes=regions.map(region=>{const path=new Path2D();for(const points of region.paths){path.moveTo(...points[0]);for(const p of points.slice(1))path.lineTo(...p);path.closePath()}return {...region,path}})
+      const outlines=shapes.filter(s=>s.area>70)
+      const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+      setReady(true)
+      function pencil(shape,amount){
+        ctx.strokeStyle='#9b9488';ctx.lineWidth=.65;ctx.lineCap='round'
+        const count=shape.paths.reduce((sum,p)=>sum+p.length,0);let left=count*amount
+        for(const points of shape.paths){ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length&&left>0;i++,left--)ctx.lineTo(...points[i]);ctx.stroke();if(left<=0)break}
       }
-      delete window.setup
-      delete window.draw
-      engine.dispose()
-      engineRef.current = null
-      if (hadInstance) unloadP5()
+      function color(shape,amount){
+        if(amount<=0)return
+        ctx.save();ctx.clip(shape.path,'evenodd');ctx.strokeStyle=shape.color;ctx.lineWidth=7;ctx.lineCap='round'
+        const [x,y,x2,y2]=shape.bounds,rows=Math.ceil((y2-y)/4)+1,drawn=rows*amount
+        for(let row=0;row<drawn;row++){const part=Math.min(1,drawn-row),reverse=row%2,from=reverse?x2+3:x-3,to=reverse?x-3:x2+3;ctx.beginPath();ctx.moveTo(from,y+row*4);ctx.lineTo(from+(to-from)*part,y+row*4+1);ctx.stroke()}
+        ctx.restore()
+      }
+      const draw=now=>{
+        if(cancelled)return
+        const elapsed=now-start,target=typeof progressRef.current==='number'?Math.max(0,Math.min(1,progressRef.current/100)):Math.min(.9,elapsed/12000)
+        const shown=Math.min(target,reduced?1:elapsed/3600)
+        ctx.clearRect(0,0,width,height);ctx.fillStyle='#080808';ctx.fillRect(0,0,width,height)
+        const sketch=Math.min(1,shown/.25)*outlines.length
+        outlines.forEach((shape,i)=>{if(i<sketch)pencil(shape,Math.min(1,sketch-i))})
+        const painted=Math.max(0,Math.min(1,(shown-.25)/.68))*shapes.length
+        shapes.forEach((shape,i)=>{if(i<painted)color(shape,Math.min(1,painted-i))})
+        // The final glaze restores the original anti-aliased linework and exact colors.
+        if(shown>.93){ctx.globalAlpha=(shown-.93)/.07;ctx.drawImage(image,0,0,width,height);ctx.globalAlpha=1}
+        if(shown>=1){doneRef.current?.();return}
+        frame=requestAnimationFrame(draw)
+      }
+      frame=requestAnimationFrame(draw)
     }
-  }, [])
-
-  useEffect(() => {
-    if (!ready) return
-    const value = typeof progress === 'number' ? progress / 100 : null
-    engineRef.current?.setProgress(failed ? null : value)
-  }, [ready, progress, failed])
-
-  return (
-    <div className={styles.wrap}>
-      {/* 画布就绪前先不显示纸片：万一 p5 没起来，也不会留下一块白色方块 */}
-      <div className={`${styles.sheet} ${ready ? styles.sheetReady : ''}`}>
-        <div ref={mountRef} className={styles.host} />
-      </div>
-      <span
-        className={styles.label}
-        role="progressbar"
-        aria-label="首页视频加载进度"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={progress ?? undefined}
-      >
-        {failed ? '视频加载失败，可直接进入作品' : progress === null ? '正在缓冲视频' : `${progress}%`}
-      </span>
-    </div>
-  )
+    image.onerror=()=>{if(!cancelled)doneRef.current?.()}
+    return()=>{cancelled=true;cancelAnimationFrame(frame);image.onload=null;image.onerror=null}
+  },[])
+  return <div className={styles.wrap}>
+    <div className={`${styles.sheet} ${ready?styles.sheetReady:''}`}><div className={styles.host}><canvas ref={canvasRef} aria-label="人物卡片逐笔绘制" role="img"/></div></div>
+    <span className={styles.label} role="progressbar" aria-label="首页视频加载进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress??undefined}>{failed?'视频加载失败，可直接进入作品':progress===null?'正在缓冲视频':`${progress}%`}</span>
+  </div>
 }

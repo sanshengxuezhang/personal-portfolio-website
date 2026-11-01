@@ -376,3 +376,8 @@
 }
 
 .mobileBack { display: block; min-height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 6px; background: #ffffff08; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.appDemo{width:min(100%,1080px);flex-shrink:0;margin:0 0 32px;background:#101115;border:1px solid #292a30;border-radius:16px;overflow:hidden}
+.appDemoHeading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;color:#eee}
+.appDemoHeading h2{margin:0;font-size:18px;font-weight:500}.appDemoHeading a{color:#aaa;font-size:12px;text-decoration:none}
+.appDemo iframe{display:block;width:100%;height:min(900px,85svh);min-height:480px;border:0;background:#101115}
+@media(max-width:700px){.appDemoHeading{padding:16px}.appDemoHeading h2{font-size:15px}.appDemoHeading a{font-size:11px}.appDemo iframe{height:78svh;min-height:420px}}

@@ -1,0 +1,80 @@
+{
+  "38:1350": {
+    "img1": "/app-demo/38-1350-img1.webp",
+    "img202581211": "/app-demo/38-1350-img202581211.webp",
+    "imgH22R1": "/app-demo/38-1350-imgH22R1.webp",
+    "imgH22L1": "/app-demo/38-1350-imgH22L1.webp",
+    "imgRightSide": "/app-demo/38-1350-imgRightSide.svg"
+  },
+  "18:238": {
+    "imgRiSettingsLine": "/app-demo/18-238-imgRiSettingsLine.svg",
+    "imgGroup": "/app-demo/18-238-imgGroup.svg",
+    "imgFluentSoundWaveCircle24Regular": "/app-demo/18-238-imgFluentSoundWaveCircle24Regular.svg",
+    "imgGroup1": "/app-demo/18-238-imgGroup1.svg",
+    "imgEntypoLightUp": "/app-demo/18-238-imgEntypoLightUp.svg",
+    "imgGroup2": "/app-demo/18-238-imgGroup2.svg",
+    "img202581211": "/app-demo/18-238-img202581211.webp",
+    "imgRightSide": "/app-demo/18-238-imgRightSide.svg",
+    "imgEntypoLightUp1": "/app-demo/18-238-imgEntypoLightUp1.svg"
+  },
+  "518:388": {
+    "imgProperty1Default": "/app-demo/518-388-imgProperty1Default.svg",
+    "imgEntypoLightUp": "/app-demo/518-388-imgEntypoLightUp.svg",
+    "img3F72Cbfcf13975299135E697178894B9Compress": "/app-demo/518-388-img3F72Cbfcf13975299135E697178894B9Compress.webp",
+    "imgRightSide": "/app-demo/518-388-imgRightSide.svg"
+  },
+  "23:571": {
+    "imgProperty19": "/app-demo/23-571-imgProperty19.svg",
+    "imgLogo21": "/app-demo/23-571-imgLogo21.webp",
+    "imgH26": "/app-demo/23-571-imgH26.webp",
+    "imgRightSide": "/app-demo/23-571-imgRightSide.svg"
+  },
+  "icons": {
+    "back": "/app-demo/icons-back.svg",
+    "settings": "/app-demo/icons-settings.svg",
+    "chevron": "/app-demo/icons-chevron.svg",
+    "edit": "/app-demo/icons-edit.svg",
+    "delete": "/app-demo/icons-delete.svg",
+    "reset": "/app-demo/icons-reset.svg"
+  },
+  "eq": {
+    "imgFrame49": "/app-demo/eq-imgFrame49.webp",
+    "imgFrame50": "/app-demo/eq-imgFrame50.webp",
+    "imgFrame51": "/app-demo/eq-imgFrame51.webp",
+    "imgFrame52": "/app-demo/eq-imgFrame52.webp"
+  },
+  "found": {
+    "img202581211": "/app-demo/found-img202581211.webp"
+  },
+  "mic": {
+    "imgGroup": "/app-demo/mic-imgGroup.svg",
+    "imgRectangle5": "/app-demo/mic-imgRectangle5.svg",
+    "imgAkarIconsSoundOn": "/app-demo/mic-imgAkarIconsSoundOn.svg",
+    "imgProperty1Default": "/app-demo/mic-imgProperty1Default.svg",
+    "imgGroup1": "/app-demo/mic-imgGroup1.svg",
+    "imgRightSide": "/app-demo/mic-imgRightSide.svg"
+  },
+  "nature": {
+    "imgFrame111": "/app-demo/nature-imgFrame111.webp",
+    "imgFrame112": "/app-demo/nature-imgFrame112.webp",
+    "imgFrame113": "/app-demo/nature-imgFrame113.webp",
+    "imgFrame114": "/app-demo/nature-imgFrame114.webp",
+    "imgFrame115": "/app-demo/nature-imgFrame115.webp",
+    "imgFrame116": "/app-demo/nature-imgFrame116.webp",
+    "img": "/app-demo/nature-img.svg"
+  },
+  "splash": {
+    "imgLogo8001": "/app-demo/splash-imgLogo8001.webp",
+    "imgEllipse1": "/app-demo/splash-imgEllipse1.svg",
+    "imgEllipse2": "/app-demo/splash-imgEllipse2.svg",
+    "imgRightSide": "/app-demo/splash-imgRightSide.svg"
+  },
+  "player": {
+    "imgEllipse17": "/app-demo/player-imgEllipse17.webp",
+    "img1": "/app-demo/player-img1.webp",
+    "imgEllipse15": "/app-demo/player-imgEllipse15.svg",
+    "pause": "/app-demo/player-pause.svg",
+    "clock": "/app-demo/player-clock.svg",
+    "headphones": "/app-demo/player-headphones.svg"
+  }
+}

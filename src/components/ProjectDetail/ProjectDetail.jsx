@@ -25,8 +25,31 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
   const [videoOpen, setVideoOpen] = useState(false)
   const [zoomSrc, setZoomSrc] = useState(null) // 当前放大的单图（null = 未放大）
   const wasAudioOnRef = useRef(false)
+  const demoFrameRef = useRef(null)
+  const demoRestoreRef = useRef(false)
+  const audioStateRef = useRef(audioOn)
+  audioStateRef.current = audioOn
   const onSetAudioRef = useRef(onSetAudio)
   onSetAudioRef.current = onSetAudio
+  useEffect(() => {
+    const restore = () => {
+      if (demoRestoreRef.current) {
+        demoRestoreRef.current = false
+        onSetAudioRef.current?.(true)
+      }
+    }
+    const receive = event => {
+      if (event.origin !== window.location.origin || event.source !== demoFrameRef.current?.contentWindow || event.data?.type !== 'portfolio:nature-audio') return
+      if (event.data.playing === true) {
+        if (audioStateRef.current) {
+          demoRestoreRef.current = true
+          onSetAudioRef.current?.(false)
+        }
+      } else if (event.data.playing === false) restore()
+    }
+    window.addEventListener('message', receive)
+    return () => { window.removeEventListener('message', receive); restore() }
+  }, [])
 
   // 详情长图路径 → 缩略图小图路径（01.webp → 01.thumb.webp）
   const thumbOf = (src) => project?.detailThumbnails?.[src] || src.replace(/\.webp$/, '.thumb.webp')
@@ -251,6 +274,11 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
             <p>此处作品仅用于展示交流分享，所有视觉呈现以线上版本为准。</p>
           </details>}
         </section>
+        {project.demoUrl && (
+          <section className={styles.appDemo} aria-label="泛歌 App 交互演示">
+            <iframe ref={demoFrameRef} src={`${project.demoUrl}?showcase=1`} title="泛歌 App 可交互演示" allow="autoplay" />
+          </section>
+        )}
         {project.video && (
           <div className={styles.videoCoverWrap} onClick={openVideo}>
             <img

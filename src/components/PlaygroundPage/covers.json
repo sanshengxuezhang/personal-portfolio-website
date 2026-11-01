@@ -27,12 +27,12 @@
     "description": "AI唱歌/AI歌曲MV/AI搞笑段子"
   },
   {
-    "img": "/projects/其他项目.webp",
+    "img": "/projects/other-projects-cover.webp",
     "label": "其他项目",
     "description": "包装/UI/详情",
     "link": "#",
-    "thumbnail": "/projects/其他项目.webp",
-    "srcSet": "/projects/其他项目.webp 1600w",
+    "thumbnail": "/projects/other-projects-cover.webp",
+    "srcSet": "/projects/other-projects-cover.webp 1600w",
     "ratio": 0.5
   },
   {

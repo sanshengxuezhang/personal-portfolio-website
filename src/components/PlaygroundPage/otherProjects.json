@@ -1,31 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "泛歌APP",
-    "subtitle": "UI设计",
-    "image": "/Playground/other-projects/fange-app/cover-27a9df964664.webp",
-    "detailImages": [
-      {
-        "src": "/Playground/other-projects/fange-app/01-27a9df964664.webp",
-        "width": 1570,
-        "height": 1544,
-        "thumbnail": "/Playground/other-projects/fange-app/01-27a9df964664.thumb.webp"
-      },
-      {
-        "src": "/Playground/other-projects/fange-app/02-0b0480e0dca9.webp",
-        "width": 1570,
-        "height": 2177,
-        "thumbnail": "/Playground/other-projects/fange-app/02-0b0480e0dca9.thumb.webp"
-      },
-      {
-        "src": "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.webp",
-        "width": 1570,
-        "height": 2275,
-        "thumbnail": "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.thumb.webp"
-      }
-    ]
-  },
-  {
     "id": 2,
     "title": "益蕴普洱",
     "subtitle": "包装设计",

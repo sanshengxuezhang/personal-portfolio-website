@@ -283,4 +283,24 @@ export const PROJECTS = [
     ],
   },
 
+{
+  "id": 7,
+  "name": "泛歌APP",
+  "title": "泛歌APP项目",
+  "subtitle": "UI设计",
+  "description": "泛歌音响 App 界面设计与交互演示，涵盖设备连接、EQ调节、灯效控制、话筒音效与自然音源。",
+  "image": "/projects/fange-app-cover.webp",
+  "demoUrl": "/app-demo.html",
+  "credits": [],
+  "detailImages": [
+    "/Playground/other-projects/fange-app/01-27a9df964664.webp",
+    "/Playground/other-projects/fange-app/02-0b0480e0dca9.webp",
+    "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.webp"
+  ],
+  "detailThumbnails": {
+    "/Playground/other-projects/fange-app/01-27a9df964664.webp": "/Playground/other-projects/fange-app/01-27a9df964664.thumb.webp",
+    "/Playground/other-projects/fange-app/02-0b0480e0dca9.webp": "/Playground/other-projects/fange-app/02-0b0480e0dca9.thumb.webp",
+    "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.webp": "/Playground/other-projects/fange-app/03-f8b2da7f7ed5.thumb.webp"
+  }
+},
 ]

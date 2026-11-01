@@ -23,14 +23,6 @@
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
 }
 
-.starfield {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: #000;
-}
-
 .robot {
   position: absolute;
   left: calc(32.6% - 190px);

@@ -356,7 +356,7 @@ function App() {
       {(robotWarm || playgroundActive) && (
         <div inert={!playgroundActive} aria-hidden={!playgroundActive} style={{ position: 'absolute', inset: 0, visibility: playgroundActive ? 'visible' : 'hidden' }}>
           {/* revealed：幕布完全退去后才让页面内的入场动画开始，避免动画藏在黑场后面 */}
-          <PlaygroundPage active={playgroundActive} sceneActive={playgroundActive && pageVisible} revealed={veilPhase === 'idle'} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
+          <PlaygroundPage onSetAudio={setAudio} active={playgroundActive} sceneActive={playgroundActive && pageVisible} revealed={veilPhase === 'idle'} onBack={closeSection} onHome={goHome} onNavigate={openMenuSection} audioOn={audioOn} onToggleAudio={toggleAudio} />
         </div>
       )}
 

@@ -4,7 +4,6 @@ import NavMenu from '../NavMenu/NavMenu'
 import AccordionGallery from '../AccordionGallery/AccordionGallery'
 import CircularCarousel from '../CircularCarousel/CircularCarousel'
 import JellyRadio from '../JellyRadio/JellyRadio'
-import Particles from '../Particles/Particles'
 import PhotoWall from '../PhotoWall/PhotoWall'
 import MorphGallery from '../ui/morph-gallery.tsx'
 import categoryImages from '../PhotoWall/categoryImages.json'
@@ -48,7 +47,7 @@ const TVC_ITEMS = TVC_WORKS.map((work) => ({
 }))
 
 // revealed：黑场幕布已完全退去。入场动画要等这一刻再触发，否则整段动画都藏在黑场后面。
-export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio }) {
+export default function PlaygroundPage({ active = true, sceneActive = active, revealed = true, onBack, onHome, onNavigate, audioOn, onToggleAudio, onSetAudio }) {
   const isMobile = useMobileLayout()
   const pageRef = useRef(null)
   const otherGalleryRef = useRef(null)
@@ -128,25 +127,6 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
 
   return (
     <section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
-      {!isMobile && active && category === '视频制作' && (
-        <div className={styles.starfield} aria-hidden="true">
-          <Particles
-            particleColors={['#ffffff']}
-            particleCount={560}
-            particleSpread={10.5}
-            speed={1}
-            particleBaseSize={40}
-            glow={0.1}
-            twinkle={0.55}
-            moveParticlesOnHover
-            hoverEffect="parallax"
-            particleHoverFactor={0.4}
-            cameraDistance={35}
-            offsetX={150}
-            paused={videoOpen}
-          />
-        </div>
-      )}
       {!isMobile && <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
         <Suspense fallback={null}>
           <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
@@ -240,6 +220,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
               tilt={-6}
               aspectRatio={4 / 3}
               speed={5}
+              pauseOnHover={false}
               depthFade={0.75}
               captions
               film
@@ -291,7 +272,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
                   detailThumbnails: Object.fromEntries(otherProject.detailImages.map(image => [image.src, image.thumbnail])),
                 }} activeItem="PLAYGROUND" mobileBackLabel="返回其他项目"
                   onBack={() => setOtherProjectId(null)} onHome={onHome} onNavigate={handleNavigate}
-                  audioOn={audioOn} onToggleAudio={onToggleAudio} />
+                  audioOn={audioOn} onToggleAudio={onToggleAudio} onSetAudio={onSetAudio} />
               </Suspense>
             </div>
           )}

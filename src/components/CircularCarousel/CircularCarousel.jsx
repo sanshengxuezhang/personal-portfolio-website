@@ -284,9 +284,9 @@ const CircularCarousel = ({
     intro: null,
     introDone: false,
     holdUntil: 0,
+    lastWheelAt: -Infinity,
     stepAt: 0,
     suppressClick: false,
-    wheelTimer: 0,
     fit: 1,
     shift: 0,
     drop: 0,
@@ -653,20 +653,22 @@ const CircularCarousel = ({
 
     const onWheel = event => {
       const s = settingsRef.current;
-      if (!s.draggable) return;
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
+      if (!s.draggable || event.ctrlKey || state.drag) return;
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
       if (!delta) return;
       event.preventDefault();
-      const perPixel = 180 / (Math.PI * s.radius * state.fit);
-      state.target = null;
-      state.angle -= delta * perPixel * (s.layout.inward ? -1 : 1);
-      state.velocity = -delta * perPixel * (s.layout.inward ? -1 : 1) * 30;
-      state.holdUntil = performance.now() + 1600;
-      clearTimeout(state.wheelTimer);
-      state.wheelTimer = setTimeout(() => {
-        if (settingsRef.current.snap) state.target = nearest(state.angle + state.velocity * 0.12);
+      const now = performance.now();
+      const sameGesture = now - state.lastWheelAt < 220;
+      state.lastWheelAt = now;
+      state.holdUntil = now + 3000;
+      // Mouse wheels and trackpad inertia can emit many events for one gesture.
+      if (sameGesture) {
         wake();
-      }, 140);
+        return;
+      }
+      const base = state.target ?? nearest(state.angle);
+      state.target = base - Math.sign(delta) * s.step * (s.layout.inward ? -1 : 1);
+      state.velocity = 0;
       wake();
     };
     root.addEventListener('wheel', onWheel, { passive: false });
@@ -680,7 +682,6 @@ const CircularCarousel = ({
       cancelAnimationFrame(raf);
       resize.disconnect();
       io.disconnect();
-      clearTimeout(state.wheelTimer);
       root.removeEventListener('wheel', onWheel);
       document.removeEventListener('visibilitychange', onVisibility);
     };
@@ -701,7 +702,7 @@ const CircularCarousel = ({
     let target = -index * s.step;
     target += 360 * Math.round((state.angle - target) / 360);
     state.target = target;
-    state.holdUntil = performance.now() + 2800;
+    state.holdUntil = performance.now() + 3000;
     wakeRef.current();
   }, []);
 
@@ -710,7 +711,8 @@ const CircularCarousel = ({
     const s = settingsRef.current;
     const base = state.target ?? Math.round(state.angle / s.step) * s.step;
     state.target = base - delta * s.step * (s.layout.inward ? -1 : 1);
-    state.holdUntil = performance.now() + 2800;
+    state.velocity = 0;
+    state.holdUntil = performance.now() + 3000;
     wakeRef.current();
   }, []);
 
@@ -794,8 +796,8 @@ const CircularCarousel = ({
     const velocity = span > 0.008 ? clamp((last.angle - first.angle) / span, -1400, 1400) : 0;
     state.velocity = velocity;
     if (Math.abs(velocity) > 60) state.dir = Math.sign(velocity);
-    const coasting = s.autoplay === 'drift' && !(s.pauseOnHover && state.hover && event.pointerType === 'mouse');
-    if (s.snap && !coasting) {
+    state.holdUntil = performance.now() + 3000;
+    if (s.snap) {
       const tau = 0.18 + s.momentum * 1.5;
       state.target = Math.round((state.angle + velocity * tau * 0.55) / s.step) * s.step;
     }

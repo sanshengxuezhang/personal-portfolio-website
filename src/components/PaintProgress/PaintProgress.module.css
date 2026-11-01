@@ -48,3 +48,5 @@
     padding: 6px;
   }
 }
+.sheet{width:clamp(65px,7.5vw,95px);aspect-ratio:104 / 245;padding:0;background:#080808;border:1px solid #aaa;box-shadow:none}
+@media(max-width:700px){.sheet{width:clamp(55px,16vw,80px);padding:0}}

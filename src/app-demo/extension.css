@@ -1,0 +1,65 @@
+.phone.iphone-pro{padding:7px;background:linear-gradient(110deg,#aaa9a5,#454645 18%,#1b1c1d 48%,#757570);border:1px solid #bab9b4;border-radius:62px;box-shadow:0 35px 85px #000a,inset 0 0 0 2px #656663,0 0 0 2px #171819}
+.iphone-pro .phone-screen{border-radius:54px;box-shadow:0 0 0 5px #090a0c}
+.dynamic-island{position:absolute;z-index:20;left:50%;transform:translateX(-50%);top:13px;width:126px;height:36px;border-radius:24px;background:#060709;pointer-events:none}
+.dynamic-island i{position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1e354e,#080c17 55%,#020304);box-shadow:0 0 0 2px #0c0d10}
+.home-indicator{position:absolute;z-index:20;bottom:10px;left:50%;transform:translateX(-50%);width:145px;height:5px;background:#111;border-radius:8px;pointer-events:none}
+.phone-action,.phone-volume,.phone-power{position:absolute;background:linear-gradient(90deg,#424341,#aaa9a4,#424341);width:4px;border-radius:3px;left:-4px;top:110px;height:27px}
+.phone-volume{top:165px;height:90px}.phone-power{left:auto;right:-4px;top:185px;height:76px}
+.iphone-pro .status{top:20px;color:#212121}.iphone-pro .status img{filter:brightness(0)}
+.iphone-pro .back{top:65px}.iphone-pro .page-title{top:70px}.iphone-pro .avatar{top:72px}.iphone-pro .home-settings{top:77px}.iphone-pro .device-settings{top:70px}.iphone-pro .device-hero{top:96px}
+.demo-intro nav{margin-top:20px}.demo-intro nav button{padding:10px 0}
+.mic-controls{position:absolute;inset:126px 26px auto}.mic-card{background:white;border-radius:10px;padding:20px;margin-bottom:18px}.mic-toggle{display:flex;align-items:center;gap:12px;height:68px}.mic-card img{max-width:25px;max-height:25px;object-fit:contain}.mic-card h3{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;margin-bottom:20px}.mic-card output{margin-left:auto;font-size:13px;color:#7b7b7b}.mic-card input{width:100%;accent-color:#00a6e9;height:40px;cursor:pointer}.mic-presets{margin-top:38px}.mic-presets>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.mic-presets button{background:#f5f5f5;color:#212121;height:40px;border-radius:5px;font-size:14px}.mic-presets button[aria-pressed=true]{background:#00a6e9;color:white}.control-caption{font-size:12px;color:#888;text-align:center;margin-top:30px}
+
+/* Figma splash and nature screens, at the original 440 x 956 design size. */
+.launch-screen{position:absolute;inset:0;z-index:15;overflow:hidden;background:#f5f5f5;color:#000}
+.launch-glow{position:absolute;pointer-events:none}.launch-glow-top{left:123px;top:-280px}.launch-glow-bottom{left:-229px;top:454px}
+.launch-logo{position:absolute;left:168px;top:375px;width:103px;height:103px;padding:0;background:none}.launch-logo img{display:block;width:103px;height:103px;object-fit:cover}
+.launch-screen>p{position:absolute;top:861px;left:0;right:2px;text-align:center;font-size:16px;font-weight:600;line-height:24px}
+.iphone-pro .launch-screen .status,.iphone-pro .nature-player-screen .status{color:white;z-index:3}.iphone-pro .launch-screen .status img,.iphone-pro .nature-player-screen .status img{filter:none}
+.showing-launch .home-indicator{background:#111}.showing-player .home-indicator{background:white}
+.nature-library{position:absolute;top:128px;left:28px;width:384px;height:771px;overflow-y:auto;scrollbar-width:none}
+.nature-grid{display:grid;grid-template-columns:repeat(2,183px);gap:15px 18px}
+.nature-grid>button{background:none;padding:0;color:#111;text-align:left}
+.nature-grid>button>div{position:relative;width:183px;height:208px;border-radius:15px;overflow:hidden}
+.nature-cover{width:100%;height:100%;object-fit:cover}.nature-play-icon{position:absolute;bottom:10px;right:12px;width:30px;height:30px}
+.nature-grid small{position:absolute;left:14px;bottom:10px;font-size:14px;line-height:22px;color:white}
+.nature-count{position:absolute;left:14px;top:10px;display:flex;align-items:center;gap:5px;color:white;font-size:14px;line-height:22px}.nature-count>img{display:block}
+.nature-grid strong{display:block;font-size:16px;font-weight:600;line-height:24px;margin-top:10px}
+.player-background{position:absolute;width:748px;height:993px;left:-192px;top:-5px;object-fit:cover;filter:blur(15px);pointer-events:none}
+.nature-player-screen{overflow:hidden;background:#fff}.nature-player-screen .back{z-index:3}.nature-player-screen .back img{filter:brightness(0) invert(1)}
+.player-disc{position:absolute;left:120px;top:314px;width:200px;height:200px}
+.disc-ring{position:absolute;inset:0}.disc-cover{position:absolute;left:10px;top:10px;width:180px;height:180px;border-radius:50%;object-fit:cover}
+.disc-cover{animation:disc-clockwise 20s linear infinite;animation-play-state:paused}
+.player-disc.is-playing .disc-cover{animation-play-state:running}
+@keyframes disc-clockwise{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc-cover{animation:none}}
+.player-disc button{position:absolute;left:80px;top:80px;width:40px;height:40px;padding:0;background:none;display:grid;place-items:center;border-radius:50%}
+.player-disc button img{display:block}.player-timer{position:absolute;left:153px;top:838px;width:126px;height:40px;border-radius:999px;background:#ffffff33;display:flex;align-items:center;gap:25px;padding:0 10px;color:white;font-size:14px;line-height:22px}.player-timer img{flex-shrink:0}.player-error{position:absolute;left:40px;right:40px;bottom:110px;text-align:center;color:white;font-size:13px}
+.preview-volume{display:block;margin-top:24px;font-size:11px;color:#aaa}.preview-volume input{display:block;margin-top:12px;width:100%;accent-color:#00a6e9}
+.iphone-pro .app-screen[aria-label="自然音源"] .status{top:16px;color:white}.iphone-pro .app-screen[aria-label="自然音源"] .status img{filter:none}.iphone-pro .app-screen[aria-label="自然音源"] .back{top:53px}.iphone-pro .app-screen[aria-label="自然音源"] .page-title{top:58px}.iphone-pro .launch-screen .status{top:16px}
+/* Reference scan: fixed outer disc, one outward wave each second. */
+.radar-art{animation:none;transform:none;opacity:1}
+.radar-wave{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(0,166,233,.08) 28%,rgba(0,166,233,.22) 72%,rgba(0,166,233,.32) 96%,rgba(0,166,233,0) 100%);animation:scan-expand 1s linear infinite;transform-origin:center;pointer-events:none}
+@keyframes scan-expand{0%{transform:scale(.284);opacity:1}85%{transform:scale(.9);opacity:1}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.radar-wave{animation:none;transform:scale(1);opacity:.3}}
+.demo-stage.is-embedded{padding:18px;gap:0}.is-embedded .demo-intro,.is-embedded .demo-notes,.is-embedded .demo-brand{display:none}
+/* Full presentation inside the portfolio project, including both side panels. */
+.is-showcase.demo-stage{padding:36px 24px;gap:clamp(32px,5vw,60px)}
+.is-showcase .demo-brand{display:none}
+.is-showcase .demo-intro{display:block;width:190px;flex-shrink:0}
+.is-showcase .demo-intro h1{font-size:29px}
+.is-showcase .demo-notes{display:block;width:170px;flex-shrink:0}
+.is-showcase .demo-intro nav button{gap:12px}
+@media(max-width:850px){.is-showcase.demo-stage{gap:16px;padding:28px 16px}.is-showcase .demo-intro{width:150px}.is-showcase .demo-notes{width:140px}.is-showcase .demo-intro h1{font-size:24px}.is-showcase .demo-intro p,.is-showcase .demo-notes p{font-size:11px}.is-showcase .phone-space{zoom:.8}}
+@media(max-width:620px){.is-showcase.demo-stage{flex-wrap:wrap}.is-showcase .demo-intro{width:100%;order:1}.is-showcase .phone-space{order:2;zoom:1}.is-showcase .demo-notes{width:100%;order:3}.is-showcase .demo-intro h1{margin:10px 0;font-size:24px}.is-showcase .demo-intro h1 br,.is-showcase .demo-intro p,.is-showcase .demo-intro small{display:none}.is-showcase .demo-intro nav{flex-direction:row;flex-wrap:wrap;margin:12px 0;gap:8px}.is-showcase .demo-intro nav button{padding:7px;gap:6px;border:1px solid #292a30;border-radius:6px}.is-showcase .demo-intro nav button span{display:none}.is-showcase .demo-notes h2{margin:10px 0}.is-showcase .note-line,.is-showcase .demo-disclaimer{display:none}}
+.demo-notes .showcase-title{display:none}.is-showcase .demo-notes .showcase-title{display:block;font-size:18px;line-height:1.5;margin:0 0 32px;font-weight:500;color:#efefee}
+.is-showcase.demo-stage{position:relative}.is-showcase .demo-notes .showcase-title{position:absolute;top:var(--intro-top);left:var(--notes-left);font-size:29px;line-height:1.5;margin:0;max-width:190px}
+@media(max-width:850px){.is-showcase .demo-notes .showcase-title{font-size:24px}}
+@media(max-width:620px){.is-showcase .demo-notes .showcase-title{position:static;max-width:none;margin-bottom:20px}}
+.is-showcase .demo-notes{transform:translateY(40px)}@media(max-width:620px){.is-showcase .demo-notes{transform:none}}
+.is-showcase .demo-notes{position:relative}.is-showcase .demo-notes .showcase-title{left:0}@media(max-width:620px){.is-showcase .demo-notes .showcase-title{position:static}}
+/* Use one track/thumb geometry for both toggle states. */
+.switch,.switch.on{width:40px;height:24px;min-width:40px;flex-shrink:0;border-radius:12px;background:#bfbfbf}
+.switch.on{background:#00a6e9}.switch>img{display:none}
+.switch>span,.switch.on>span{display:block;position:absolute;top:3px;left:3px;right:auto;width:18px;height:18px;background:#fff;border-radius:50%;transform:translateX(0);transition:transform .18s ease}
+.switch.on>span{transform:translateX(16px)}
