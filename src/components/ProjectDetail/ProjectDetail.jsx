@@ -8,10 +8,11 @@ import styles from './ProjectDetail.module.css'
 // 左侧项目分工信息（角色 + 人员）
 const CREDITS = [
   ['项目监制:', '三生'],
-  ['前期策划:', '三生'],
-  ['后期执行:', '三生'],
-  ['项目渲染:', '三生'],
-  ['摄影师:', '星星   三生'],
+  ['前期策划:', '三生/高峰'],
+  ['后期执行:', '三生/老梁'],
+  ['项目渲染:', '三生/婷婷/XinXin'],
+  ['摄影执行:', '三生/星星/杨恒'],
+  ['项目总结:', '三生'],
 ]
 
 export default function ProjectDetail({ project, onBack, onHome, audioOn, onToggleAudio, onSetAudio, onNavigate, activeItem = 'WORK', mobileBackLabel }) {
@@ -205,11 +206,11 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
       <header className={styles.header} data-desktop-header="">
         <BackButton className={styles.back} onClick={onBack} />
         <NavMenu className={styles.nav} activeItem={activeItem} onNavigate={onNavigate} onWork={activeItem === 'WORK' ? onBack : () => onNavigate?.('WORK')} />
-        {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
+        {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切黄色、单击返回 hero */}
         <CardSwap
           className={styles.card}
-          cards={['/卡片/卡片.webp', '/卡片/卡片-1.webp']}
-          hoverCards={['/卡片/卡片-人物-蓝.webp', '/卡片/卡片-文字-蓝.webp']}
+          cards={['/卡片/卡片-新/卡片.674817649d.webp', '/卡片/卡片-新/卡片-1 (2).841ada46c6.webp']}
+          hoverCards={['/卡片/卡片-新/卡片-人物-黄.5f5685e303.webp', '/卡片/卡片-新/卡片-文字-黄.01ed17e48a.webp']}
           onClick={onHome}
         />
         <TopBarControls

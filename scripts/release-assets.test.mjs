@@ -40,7 +40,7 @@ test('3D scenes, textures, shader masks, About icons and font licenses remain', 
   for (const url of urls) assert.ok(included.has(url), url)
 })
 
-test('excluded source videos still exist; the ECS video is the only asset above the former Pages budget', () => {
+test('excluded originals stay local; approved video works may exceed the former Pages budget', () => {
   for (const url of ['/10月3日(8)-smooth.mp4', '/projects/k1/video/K1-7.12(2).mp4', '/projects/v3/viede/V3 video_x264.mp4']) {
     assert.ok(!included.has(url), url)
     assert.ok(fs.existsSync('public' + url), 'Original must stay: ' + url)
@@ -49,11 +49,12 @@ test('excluded source videos still exist; the ECS video is the only asset above 
   assert.ok(fs.existsSync('public/bgm.mp3'), 'Original music must stay')
   // ECS deployment accepts the original F1 video; do not recompress it just for the former Pages limit.
   assert.ok(included.has('/Playground/TVC短视频/F1耳机-poster.webp'))
-  // 超过 25MiB 的运行素材有两个：F1 原片，以及 2026-10-26 接入的 TVC 网页版 H32-1（34.9MB）。
-  // 两者都保留原分辨率与时长，未获授权不压缩，这里如实记录而不是缩小上限。
+  // 原片按用户要求保画质接入；25 MiB为历史Pages限制，不是当前OSS限制。
+  const aiLarge = read('src/components/PlaygroundPage/aiVideos.json').map(item => item.video)
+    .filter(url => fs.statSync('public' + url).size > 25 * 1024 * 1024)
   assert.deepEqual(
     report.over25MiB.map(item => item.url).sort(),
-    ['/Playground/TVC短视频/F1耳机.mp4', '/视频/web/H32-1.mp4'].sort(),
+    ['/Playground/TVC短视频/F1耳机.mp4', '/视频/web/H32-1.mp4', ...aiLarge].sort(),
   )
 })
 
@@ -68,5 +69,11 @@ test('other project covers and complete details are publishable', () => {
       assert.ok(included.has(image.thumbnail), image.thumbnail)
       assert.ok(image.width > 0 && image.height > 0, image.src + ' missing dimensions')
     }
+  }
+})
+
+test('AI video works retain their video, full poster and lightweight thumbnail', () => {
+  for (const item of read('src/components/PlaygroundPage/aiVideos.json')) {
+    for (const url of [item.video, item.poster, item.thumbnail]) assert.ok(included.has(url), url)
   }
 })

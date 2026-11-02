@@ -19,7 +19,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
   const { progress, ready, failed } = useIntroVideo(videoRef)
   const [minSplashDone, setMinSplashDone] = useState(false)
   const [splashHidden, setSplashHidden] = useState(false) // 画面淡出结束后才真正移除
-  const [paintDone, setPaintDone] = useState(false) // 水彩画画满（或超时兜底）
+  const [paintDone, setPaintDone] = useState(false) // 卡片帧播放完毕（或超时兜底）
   const [scrollOffset, setScrollOffset] = useState(0)
   const [titleScaleDone, setTitleScaleDone] = useState(false)
   const canvasRef = useRef(null)
@@ -37,10 +37,10 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
     return () => clearTimeout(timer)
   }, [])
 
-  // 加载完成后再等水彩画画满，然后才开始淡出，避免最后几笔被切掉
+  // 加载完成后等待卡片序列播完，避免末帧被提前切掉
   const splashCanFade = failed || (ready && minSplashDone && paintDone)
 
-  // 画满信号的兜底：p5 加载失败或进度卡住时，最多多等 4 秒
+  // 动画完成信号的兜底：帧加载失败或进度卡住时，最多多等 4 秒
   useEffect(() => {
     if (!(ready && minSplashDone) || paintDone) return
     const timer = setTimeout(() => setPaintDone(true), 4000)
@@ -153,7 +153,7 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
         </div>
         {!splashHidden && (
           <div className={`${styles.loading} ${splashCanFade ? styles.loadingComplete : ''}`}>
-            {/* 水彩画随真实加载进度一笔一笔画出来，画满即加载完成 */}
+            {/* 逐帧上色跟随真实加载进度，末帧展示后进入首页 */}
             <PaintProgress progress={progress} failed={failed} onDone={() => setPaintDone(true)} />
           </div>
         )}

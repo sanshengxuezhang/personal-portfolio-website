@@ -52,9 +52,10 @@ if (-not $DryRun) {
   & $Ossutil @syncArgs
   if ($LASTEXITCODE -ne 0) { throw "ossutil sync 失败" }
   # sync 默认只比较大小；index.html 每次构建长度相同但内容会变，强制覆盖一次。
-  $index = Join-Path $distPath "index.html"
-  if (Test-Path $index) {
-    & $Ossutil cp $index "oss://$Bucket/index.html" -f --meta "Cache-Control:no-cache, no-store, must-revalidate"
+  $htmlEntries = Get-ChildItem -LiteralPath $distPath -Filter *.html -File
+  foreach ($htmlEntry in $htmlEntries) {
+    $index = $htmlEntry.FullName
+    & $Ossutil cp $index "oss://$Bucket/$($htmlEntry.Name)" -f --meta "Cache-Control:no-cache, no-store, must-revalidate"
     if ($LASTEXITCODE -ne 0) { throw "index.html 覆盖失败" }
   }
 }

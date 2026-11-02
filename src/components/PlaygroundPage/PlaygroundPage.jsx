@@ -17,6 +17,7 @@ import useMobileLayout from '../../hooks/useMobileLayout'
 const SplineScene = lazy(() => import('../SplineScene/SplineScene'))
 const CollectionSurfer = lazy(() => import('../ui/collection-surfer.tsx'))
 const ProjectDetail = lazy(() => import('../ProjectDetail/ProjectDetail'))
+const AiVideoGallery = lazy(() => import('../AiVideoGallery/AiVideoGallery'))
 
 const ITEMS = galleryCovers.map((item) => ({ ...item, image: item.thumbnail || item.img }))
 const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, thumb: item.thumbnail || item.img, alt: item.alt }))
@@ -253,6 +254,10 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
             </div>
           )}
         </main>
+      ) : category === 'AI视频' ? (
+        <Suspense fallback={<p className={styles.collectionLoading}>正在载入视频…</p>}>
+          <AiVideoGallery active={active} audioOn={audioOn} onSetAudio={onSetAudio} />
+        </Suspense>
       ) : category === '其他项目' ? (
         <>
           <main ref={otherGalleryRef} className={styles.otherProjectsPage} aria-hidden={!!otherProject} inert={!!otherProject}

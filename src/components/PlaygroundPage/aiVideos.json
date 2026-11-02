@@ -1,0 +1,83 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "id": "01-1c50808131",
+    "title": "0-花香mv-1",
+    "video": "/Playground/ai-videos/online/01-1c50808131.mp4",
+    "poster": "/Playground/ai-videos/online/01-1c50808131.webp",
+    "thumbnail": "/Playground/ai-videos/online/01-1c50808131.thumb.webp"
+  },
+  {
+    "width": 834,
+    "height": 1112,
+    "id": "02-931788af57",
+    "title": "1-1-我怀念的MV",
+    "video": "/Playground/ai-videos/online/02-931788af57.mp4",
+    "poster": "/Playground/ai-videos/online/02-931788af57.webp",
+    "thumbnail": "/Playground/ai-videos/online/02-931788af57.thumb.webp"
+  },
+  {
+    "width": 720,
+    "height": 1280,
+    "id": "03-38f4338d71",
+    "title": "2-人生路漫漫-TC-2",
+    "video": "/Playground/ai-videos/online/03-38f4338d71.mp4",
+    "poster": "/Playground/ai-videos/online/03-38f4338d71.webp",
+    "thumbnail": "/Playground/ai-videos/online/03-38f4338d71.thumb.webp"
+  },
+  {
+    "width": 720,
+    "height": 1280,
+    "id": "04-1fb09be980",
+    "title": "3-只为你着迷-TC(1)",
+    "video": "/Playground/ai-videos/online/04-1fb09be980.mp4",
+    "poster": "/Playground/ai-videos/online/04-1fb09be980.webp",
+    "thumbnail": "/Playground/ai-videos/online/04-1fb09be980.thumb.webp"
+  },
+  {
+    "width": 1080,
+    "height": 1920,
+    "id": "05-ea35f0ff44",
+    "title": "4-玫瑰花的葬礼(2)",
+    "video": "/Playground/ai-videos/online/05-ea35f0ff44.mp4",
+    "poster": "/Playground/ai-videos/online/05-ea35f0ff44.webp",
+    "thumbnail": "/Playground/ai-videos/online/05-ea35f0ff44.thumb.webp"
+  },
+  {
+    "width": 1920,
+    "height": 3414,
+    "id": "06-249829b31c",
+    "title": "6-AI翻唱-第一次",
+    "video": "/Playground/ai-videos/online/06-249829b31c.mp4",
+    "poster": "/Playground/ai-videos/online/06-249829b31c.webp",
+    "thumbnail": "/Playground/ai-videos/online/06-249829b31c.thumb.webp"
+  },
+  {
+    "width": 720,
+    "height": 1280,
+    "id": "07-a758daf66e",
+    "title": "7-video",
+    "video": "/Playground/ai-videos/online/07-a758daf66e.mp4",
+    "poster": "/Playground/ai-videos/online/07-a758daf66e.webp",
+    "thumbnail": "/Playground/ai-videos/online/07-a758daf66e.thumb.webp"
+  },
+  {
+    "width": 496,
+    "height": 864,
+    "id": "08-dd75ef5da4",
+    "title": "8-video(1)",
+    "video": "/Playground/ai-videos/online/08-dd75ef5da4.mp4",
+    "poster": "/Playground/ai-videos/online/08-dd75ef5da4.webp",
+    "thumbnail": "/Playground/ai-videos/online/08-dd75ef5da4.thumb.webp"
+  },
+  {
+    "width": 496,
+    "height": 864,
+    "id": "09-5705138a77",
+    "title": "9-video(2)",
+    "video": "/Playground/ai-videos/online/09-5705138a77.mp4",
+    "poster": "/Playground/ai-videos/online/09-5705138a77.webp",
+    "thumbnail": "/Playground/ai-videos/online/09-5705138a77.thumb.webp"
+  }
+]

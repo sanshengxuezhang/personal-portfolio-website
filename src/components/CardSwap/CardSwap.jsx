@@ -54,7 +54,7 @@ export default function CardSwap({ cards = [], hoverCards = [], onClick, classNa
   }, [])
 
   // 相邻面交替人物/文字：人物↔文字↔人物↔文字，任何转角处都是一面文字 + 一面人物。
-  // 悬浮时整体切换为蓝色版本（人物蓝 / 文字蓝），悬浮 + 滚轮时同样生效。
+  // 悬浮时整体切换为黄色版本（人物黄 / 文字黄），悬浮 + 滚轮时同样生效。
   const srcs = hovered && hoverCards.length ? hoverCards : cards
   const faces =
     srcs.length >= FACES

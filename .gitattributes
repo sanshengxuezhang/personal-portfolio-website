@@ -13,3 +13,4 @@
 *.mp4 binary
 *.mp3 binary
 *.glb binary
+public/Playground/ai-videos/online/06-249829b31c.mp4 filter=lfs diff=lfs merge=lfs -text

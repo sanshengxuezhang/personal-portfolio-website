@@ -21,11 +21,11 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
       {/* 左侧导航（返回键下方） */}
       <NavMenu className={styles.nav} onNavigate={onNavigate} />
 
-      {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切蓝色、单击返回 hero */}
+      {/* 左上角卡片：滚轮驱动两卡（人物卡 + 竖排标题）3D 循环换位；悬浮切黄色、单击返回 hero */}
       <CardSwap
         className={styles.card}
-        cards={['/卡片/卡片.webp', '/卡片/卡片-1.webp']}
-        hoverCards={['/卡片/卡片-人物-蓝.webp', '/卡片/卡片-文字-蓝.webp']}
+        cards={['/卡片/卡片-新/卡片.674817649d.webp', '/卡片/卡片-新/卡片-1 (2).841ada46c6.webp']}
+        hoverCards={['/卡片/卡片-新/卡片-人物-黄.5f5685e303.webp', '/卡片/卡片-新/卡片-文字-黄.01ed17e48a.webp']}
         onClick={onBack}
       />
 
