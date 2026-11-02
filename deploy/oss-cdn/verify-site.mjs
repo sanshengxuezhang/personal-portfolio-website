@@ -22,7 +22,7 @@ const samples = {
   woff2: find(/\.woff2$/i) || '/fonts/ibm-plex-mono-v20/latin-500.woff2',
   glb: find(/\.glb$/i) || '/card.glb',
   video: find(/scrub-gop4\.mp4$/i) || '/10月3日(8)-scrub-gop4.mp4',
-  js: find(/^\/assets\/index-.*\.js$/i) || '/assets/index.js',
+  js: find(/^\/assets\/(?:index|main)-.*\.js$/i) || '/assets/index.js',
   spline: find(/\.splinecode$/i) || '/robot/scene.splinecode',
   missing: '/__oss-verify-missing__.' + Date.now() + '.webp',
 }
@@ -58,7 +58,7 @@ let liveJs = null
 try {
   const { res, ms, buf } = await req(base + '/')
   const html = buf.toString('utf8')
-  const scriptMatch = html.match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)
+  const scriptMatch = html.match(/src="([^"]*\/assets\/(?:index|main)-[^"]+\.js)"/)
   liveJs = scriptMatch ? scriptMatch[1] : null
   let hasIcp = html.includes('湘ICP备2026048639号-1') || html.includes('beian.miit.gov.cn')
   let icpSource = hasIcp ? '静态 HTML' : ''
