@@ -125,5 +125,8 @@ if (prune) {
   for (const file of removals) await fs.unlink(file).catch(error => { if (error.code !== 'ENOENT') throw error })
   await fs.writeFile(path.join(distRoot, 'runtime-assets.json'), JSON.stringify({ included }, null, 2))
 }
-await fs.writeFile(path.join(root, 'docs/runtime-assets-report.json'), JSON.stringify(report, null, 2) + '\n')
+// Replace atomically so a failed write cannot leave a partial release report.
+const reportPath = path.join(root, 'docs/runtime-assets-report.json')
+await fs.writeFile(reportPath + '.tmp', JSON.stringify(report, null, 2) + '\n')
+await fs.rename(reportPath + '.tmp', reportPath)
 console.log(JSON.stringify({ ...report, included: undefined, excluded: undefined, mode: prune ? 'dist-pruned' : 'report-only' }, null, 2))

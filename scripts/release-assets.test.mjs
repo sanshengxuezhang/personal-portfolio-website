@@ -32,7 +32,7 @@ test('every photo original, responsive preview and gallery cover is retained', (
 })
 
 test('3D scenes, textures, shader masks, About icons and font licenses remain', () => {
-  const urls = ['/card.glb', '/lanyard-1.webp', '/card-base-dark-4.webp', '/profile-card-front.webp',
+  const urls = ['/card.glb', '/lanyard-1.webp', '/card-base-dark-4.webp', '/工牌/工牌-1.c308beb4f83f.webp',
     '/profile-card-logo-pattern.svg', '/profile-card-grain.webp', '/robot/scene.splinecode', '/robot/sansheng-logo.webp',
     '/hero-first-frame.webp', '/10月3日(8)-scrub-gop4.mp4', '/about-背景图.webp', '/bgm-hq-f482aab3a43e.mp3',
     '/fonts/fonts.css', '/fonts/README.md', '/fonts/MiSans-license.md', '/fonts/IBM-Plex-OFL.txt',

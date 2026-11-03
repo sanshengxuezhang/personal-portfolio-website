@@ -144,7 +144,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
         onHome={onHome}
         audioOn={audioOn}
         onToggleAudio={onToggleAudio}
-        leftLabel={category === '视频制作' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
+        leftLabel={category === 'AI视频' ? 'AI Video' : category === '视频制作' && !tvcWork ? 'TVC/SHORT VIDEO' : category ? '' : 'PLAYGROUND'}
       />}
       {isMobile && category && !otherProject && (
         <div className={styles.mobileToolbar}>

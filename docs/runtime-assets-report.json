@@ -1,10 +1,10 @@
 {
-  "publicFiles": 1942,
-  "includedFiles": 1368,
-  "excludedFiles": 574,
-  "publicMiB": 4146.07,
-  "includedMiB": 1536.03,
-  "excludedMiB": 2610.04,
+  "publicFiles": 1955,
+  "includedFiles": 1370,
+  "excludedFiles": 585,
+  "publicMiB": 4153.54,
+  "includedMiB": 1537.22,
+  "excludedMiB": 2616.32,
   "over25MiB": [
     {
       "url": "/Playground/ai-videos/online/01-1c50808131.mp4",
@@ -1119,6 +1119,14 @@
     {
       "url": "/Playground/covers/previews/H26 (11).1f42f42ad9d2-640.webp",
       "bytes": 363738
+    },
+    {
+      "url": "/Playground/covers/previews/other-projects-cover.8766778150dc-1280.webp",
+      "bytes": 612734
+    },
+    {
+      "url": "/Playground/covers/previews/other-projects-cover.8766778150dc-640.webp",
+      "bytes": 153486
     },
     {
       "url": "/Playground/covers/previews/摄影.d550ad31dc62-640.webp",
@@ -3677,10 +3685,6 @@
       "bytes": 3407220
     },
     {
-      "url": "/profile-card-front.webp",
-      "bytes": 215106
-    },
-    {
       "url": "/profile-card-grain.webp",
       "bytes": 8718
     },
@@ -5361,6 +5365,10 @@
       "bytes": 44194
     },
     {
+      "url": "/工牌/工牌-1.c308beb4f83f.webp",
+      "bytes": 701388
+    },
+    {
       "url": "/爱好插图/卡片/数位板-1.webp",
       "bytes": 69026
     },
@@ -6223,12 +6231,24 @@
       "bytes": 1191360
     },
     {
+      "url": "/工牌/工牌-2.png",
+      "bytes": 1182663
+    },
+    {
       "url": "/Playground/ai-videos/01-e381359a70.webp",
       "bytes": 1178414
     },
     {
       "url": "/Playground/渲染拍摄/TG01-5-video-rgb-q95.webp",
       "bytes": 1159580
+    },
+    {
+      "url": "/工牌/工牌-1.png",
+      "bytes": 1154050
+    },
+    {
+      "url": "/工牌/工牌.png",
+      "bytes": 1153740
     },
     {
       "url": "/Playground/渲染拍摄/TG01-5-video-q95.webp",
@@ -6367,6 +6387,10 @@
       "bytes": 722064
     },
     {
+      "url": "/Playground/视频-2.png",
+      "bytes": 716125
+    },
+    {
       "url": "/projects/其他项目.webp",
       "bytes": 704890
     },
@@ -6389,6 +6413,10 @@
     {
       "url": "/Playground/collection-examples/07.webp",
       "bytes": 638572
+    },
+    {
+      "url": "/Playground/视频-1.png",
+      "bytes": 633496
     },
     {
       "url": "/Playground/collection-examples/10.webp",
@@ -6523,6 +6551,10 @@
       "bytes": 467744
     },
     {
+      "url": "/Playground/视频-2.945a071a26da.webp",
+      "bytes": 460210
+    },
+    {
       "url": "/Playground/ai-videos/04-25e1017f9d.webp",
       "bytes": 457704
     },
@@ -6539,6 +6571,10 @@
       "bytes": 409921
     },
     {
+      "url": "/Playground/视频-1.9cee8eb0787d.webp",
+      "bytes": 405362
+    },
+    {
       "url": "/Playground/渲染拍摄/previews/H12 (1).0cb1938a7317-1280.webp",
       "bytes": 403900
     },
@@ -6549,6 +6585,10 @@
     {
       "url": "/Playground/collection-examples/12.webp",
       "bytes": 399712
+    },
+    {
+      "url": "/Playground/image 395.png",
+      "bytes": 393604
     },
     {
       "url": "/Playground/摄影/f44b68886ba7749da5aaa88eda2d194f.jpg",
@@ -6707,6 +6747,10 @@
       "bytes": 215478
     },
     {
+      "url": "/profile-card-front.webp",
+      "bytes": 215106
+    },
+    {
       "url": "/Playground/渲染拍摄/previews/H13-8 1.592f8bd5f760-1280.webp",
       "bytes": 213376
     },
@@ -6729,6 +6773,10 @@
     {
       "url": "/Playground/collection-examples/04.webp",
       "bytes": 200078
+    },
+    {
+      "url": "/Playground/covers/previews/视频.93c9af90ed6f.719a9f29a4a4-1280.webp",
+      "bytes": 199628
     },
     {
       "url": "/宇航员-5.webp",
@@ -7049,6 +7097,10 @@
     {
       "url": "/Playground/渲染拍摄/previews/S1 (8).b6cc221cd4fe-1280.webp",
       "bytes": 67850
+    },
+    {
+      "url": "/Playground/covers/previews/视频.93c9af90ed6f.719a9f29a4a4-640.webp",
+      "bytes": 67484
     },
     {
       "url": "/Playground/渲染拍摄/previews/S1 (3).c230b6ce4670-1280.webp",

@@ -51,6 +51,15 @@
   pointer-events: auto;
 }
 
+/* 左右等宽留白，让机器人与画廊整体按窗口居中，保持原宽度。 */
+@media (min-width: 701px) {
+  .gallery,
+  .robot {
+    left: calc(16.3% - 85px);
+    right: calc(16.3% - 85px);
+  }
+}
+
 @media (max-width: 520px) {
   .gallery,
   .robot {

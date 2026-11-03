@@ -456,7 +456,7 @@ function BadgeRig({ isMobile, visible, surfaceRef, onHidden, onReady }) {
                 <ProfileCard
                   name="三生"
                   title="视觉设计师"
-                  avatarUrl="/profile-card-front.webp"
+                  avatarUrl="/工牌/工牌-1.c308beb4f83f.webp"
                   iconUrl={PROFILE_PATTERN}
                   grainUrl="/profile-card-grain.webp"
                   showUserInfo={false}

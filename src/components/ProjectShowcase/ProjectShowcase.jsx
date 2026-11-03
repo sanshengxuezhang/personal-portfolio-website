@@ -192,7 +192,9 @@ export default function ProjectShowcase({ variant = 'desktop', initialIndex = nu
           </span>
         </div>
       ) : (
-        <canvas ref={canvasRef} className={styles.canvas} data-showcase-canvas="" />
+        <div className={styles.desktopStage}>
+          <canvas ref={canvasRef} className={styles.canvas} data-showcase-canvas="" />
+        </div>
       )}
       {webglFailed ? (
         <div className={styles.fallback}>当前浏览器不支持 WebGL，无法显示作品轮播。</div>

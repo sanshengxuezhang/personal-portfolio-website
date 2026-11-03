@@ -31,8 +31,8 @@
     "label": "其他项目",
     "description": "包装/UI/详情",
     "link": "#",
-    "thumbnail": "/projects/other-projects-cover.webp",
-    "srcSet": "/projects/other-projects-cover.webp 1600w",
+    "thumbnail": "/Playground/covers/previews/other-projects-cover.8766778150dc-640.webp",
+    "srcSet": "/Playground/covers/previews/other-projects-cover.8766778150dc-640.webp 640w, /Playground/covers/previews/other-projects-cover.8766778150dc-1280.webp 1280w, /projects/other-projects-cover.webp 1600w",
     "ratio": 0.5
   },
   {

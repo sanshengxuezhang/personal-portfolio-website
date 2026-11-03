@@ -9,6 +9,16 @@
   overflow: hidden;
   container-type: inline-size;
   pointer-events: auto;
+  --work-safe: clamp(24px, 2.8vw, 64px);
+  --work-info-width: max(240px, 20vw);
+  --work-column-gap: clamp(24px, 2.2vw, 48px);
+}
+
+/* 大屏增加右侧留白，让信息栏靠近作品；小屏沿用已验证的安全边界。 */
+@media (min-width: 1441px) {
+  .container {
+    --work-safe: clamp(40px, calc(12vw - 132px), 160px);
+  }
 }
 
 .canvas {
@@ -120,7 +130,19 @@
   .mobileInfo { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
 
+.desktopStage {
+  position: absolute;
+  /* 左右等宽留白，让镜头中线与窗口中线重合。 */
+  inset: 0 clamp(220px, 20vw, 400px);
+}
+
 .overlay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--work-info-width);
+  grid-template-rows: [controls] 40px [heading] minmax(54px, 1fr) [info] auto [space] minmax(40px, 1fr) [number] auto;
+  column-gap: var(--work-column-gap);
+  padding: clamp(24px, 3.8vh, 48px) var(--work-safe) clamp(40px, 8vh, 88px);
+  box-sizing: border-box;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -160,10 +182,14 @@
 }
 
 .email {
-  position: absolute;
-  right: calc(15.4% - 240px); /* 整体右移 50px */
-  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
-  transform: translateY(-50%);
+  grid-column: 2;
+  grid-row: controls;
+  justify-self: end;
+  align-self: start;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  overflow-wrap: anywhere;
   font-size: 0.56cqw;
 }
 
@@ -193,15 +219,16 @@
 
 /* ===== 右上 Cases ===== */
 .casesTitle {
-  position: absolute;
-  right: calc(15.4% - 240px); /* 整体右移 50px */
-  top: calc(13.75% - 65px); /* 统一上移 65px（原 -35px，再整体上移 30px） */
+  grid-column: 2;
+  grid-row: heading;
+  justify-self: end;
+  align-self: start;
+  margin: 0;
   font-size: 3.5cqw;
   font-weight: 400;
   color: #fff;
   line-height: 1;
   text-align: right;
-  white-space: nowrap;
   user-select: none;
 }
 
@@ -228,9 +255,9 @@
 
 /* ===== 右下大序号 ===== */
 .index {
-  position: absolute;
-  right: calc(15.4% - 240px); /* 移到右下，右边缘与邮箱、Cases、项目详情对齐 */
-  top: calc(79% + 30px); /* 与左侧项目名称底部对齐后，整体下移 30px */
+  grid-column: 2;
+  grid-row: number;
+  justify-self: end;
   font-size: 6.2cqw;
   font-weight: 400;
   color: #fff;
@@ -241,14 +268,17 @@
 /* ===== 右侧项目详情 ===== */
 .projectInfo {
   position: absolute;
-  right: calc(15.4% - 240px); /* 右边缘与邮箱、Cases、作品列表对齐 */
-  top: 41.1%;
-  width: 19%;
+  top: 50%;
+  right: var(--work-safe);
+  width: var(--work-info-width);
+  transform: translateY(-50%);
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-end; /* 文字右对齐 */
+  align-items: flex-end;
   gap: 0.7cqw;
-  text-align: right; /* 文字右对齐 */
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .projectSubtitle {
@@ -272,6 +302,11 @@
 }
 
 .projectDescription {
+  width: 100%;
+  margin: 0;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: normal;
   font-size: 0.5cqw;
   font-weight: 300;
   color: rgba(255, 255, 255, 0.6); /* 正文灰：与 About 正文同档 */

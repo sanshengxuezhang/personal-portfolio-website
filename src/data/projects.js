@@ -334,9 +334,10 @@ export const PROJECTS = [
 {
   "id": 7,
   "name": "泛歌APP",
+  "date": "2026-03-25",
   "title": "泛歌APP项目",
   "subtitle": "UI设计",
-  "description": "泛歌音响 App 界面设计与交互演示，涵盖设备连接、EQ调节、灯效控制、话筒音效与自然音源。",
+  "description": "面向真无线耳机、便携音箱与K歌设备，以「设备连接—个性调节—场景体验」串联核心操作。通过清晰的设备管理、音效与灯光控制及自然音源，将硬件功能转化为直观的日常体验；延续品牌蓝色与轻盈布局，统一多品类产品的数字体验。",
   "image": "/projects/fange-app-cover.webp",
   "demoUrl": "/app-demo.html",
   "credits": [

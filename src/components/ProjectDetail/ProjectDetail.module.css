@@ -194,7 +194,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5cqw;
-  font-size: 0.8cqw;
+  font-size: 0.64cqw;
   pointer-events: none;
   user-select: none;
 }

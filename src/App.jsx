@@ -7,7 +7,7 @@ const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetai
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 const AboutPage = lazy(() => import('./components/AboutPage/AboutPage'))
 const PlaygroundPage = lazy(() => import('./components/PlaygroundPage/PlaygroundPage'))
-import { ContactActiveContext } from './components/NavMenu/NavMenu'
+import { ContactActiveContext, NavTransitionContext } from './components/NavMenu/NavMenu'
 import { preserveCardSwapOrientation } from './components/CardSwap/CardSwap'
 import useVideoScroll from './hooks/useVideoScroll'
 import usePageVisible from './hooks/usePageVisible'
@@ -73,10 +73,13 @@ function App() {
   // 黑场过渡：幕布从下方升起 500ms 盖满 → 应用页面切换 → 等待新页面就绪
   // → 停留 150ms → 幕布从上往下降回去 500ms，露出已就绪的新页面。
   const [veilPhase, setVeilPhase] = useState('idle') // idle | cover | reveal
+  const [transitionNavItem, setTransitionNavItem] = useState(null)
   const transitioningRef = useRef(false)
-  const runTransition = useCallback(async (apply, { waitReady = true, waitFor = null } = {}) => {
+  const runTransition = useCallback(async (apply, { waitReady = true, waitFor = null, navTarget = null } = {}) => {
     if (transitioningRef.current) return
     transitioningRef.current = true
+    // 幕布盖满前仍是旧页面，导航先锁定目标项，避免清除悬停后高亮回跳。
+    setTransitionNavItem(navTarget)
     // 先让幕布完全盖住再换页面，避免中途瞥见新旧交替。
     setVeilPhase('cover')
     await wait(VEIL_MS)
@@ -87,6 +90,7 @@ function App() {
     await wait(VEIL_MS)
     setVeilPhase('idle') // 停在视口下方（与 reveal 终点同一位置），不会跳变
     await wait(60)
+    setTransitionNavItem(null)
     transitioningRef.current = false
   }, [])
 
@@ -210,7 +214,7 @@ function App() {
     runTransition(() => {
       setSelectedProjectId(null)
       setPhase('showcase')
-    }, { waitFor: '[data-page="showcase"]' })
+    }, { waitFor: '[data-page="showcase"]', navTarget: 'WORK' })
   }
 
   // 左侧菜单：单击进入新界面（新界面暂未实现，先占位）。
@@ -222,7 +226,7 @@ function App() {
           setPhase('showcase')
           setBadgeMounted(true)
           setBadgeVisible(true)
-        }, { waitFor: '[data-page="showcase"]' })
+        }, { waitFor: '[data-page="showcase"]', navTarget: 'CONTACT' })
         return
       }
       setBadgeMounted(true)
@@ -235,13 +239,13 @@ function App() {
         setRobotWarm(true)
         setMenuSection(item)
         setPhase('section')
-      }, { waitFor: '[data-page="playground"]' })
+      }, { waitFor: '[data-page="playground"]', navTarget: item })
       return
     }
     runTransition(() => {
       setMenuSection(item)
       setPhase('section')
-    }, { waitFor: item === 'ABOUT' ? '[data-page="about"]' : '[data-page="section"]' })
+    }, { waitFor: item === 'ABOUT' ? '[data-page="about"]' : '[data-page="section"]', navTarget: item })
   }
 
   // 工牌下落可见时，点击工牌以外的区域（除 CONTACT 菜单外）收起工牌
@@ -261,11 +265,12 @@ function App() {
     runTransition(() => {
       setMenuSection(null)
       setPhase('showcase')
-    }, { waitFor: '[data-page="showcase"]' })
+    }, { waitFor: '[data-page="showcase"]', navTarget: 'WORK' })
   }
 
   return (
     <ContactActiveContext.Provider value={badgeVisible}>
+    <NavTransitionContext.Provider value={transitionNavItem}>
     <div
       className={isMobile ? styles.mobile : undefined}
       data-mobile-layout={isMobile ? '' : undefined}
@@ -281,7 +286,7 @@ function App() {
         activeItem={phase === 'section' ? menuSection : 'WORK'}
         onHome={goHome}
         onBack={phase === 'detail' ? closeProject : phase === 'section' ? closeSection : undefined}
-        onWork={() => phase !== 'showcase' && runTransition(() => { setMenuSection(null); setPhase('showcase') }, { waitFor: '[data-page="showcase"]' })}
+        onWork={() => phase !== 'showcase' && runTransition(() => { setMenuSection(null); setPhase('showcase') }, { waitFor: '[data-page="showcase"]', navTarget: 'WORK' })}
         onNavigate={openMenuSection}
         audioOn={audioOn}
         onToggleAudio={toggleAudio}
@@ -376,6 +381,7 @@ function App() {
         aria-hidden="true"
       />
     </div>
+    </NavTransitionContext.Provider>
     </ContactActiveContext.Provider>
   )
 }
