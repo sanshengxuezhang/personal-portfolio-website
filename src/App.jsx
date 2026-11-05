@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import HeroPage from './components/HeroPage/HeroPage'
 const ProjectShowcase = lazy(() => import('./components/ProjectShowcase/ProjectShowcase'))
 import MobileHeader from './components/MobileHeader/MobileHeader'
-import useMobileLayout, { MOBILE_QUERY } from './hooks/useMobileLayout'
+import useMobileLayout from './hooks/useMobileLayout'
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'))
 import SectionPlaceholder from './components/SectionPlaceholder/SectionPlaceholder'
 const AboutPage = lazy(() => import('./components/AboutPage/AboutPage'))
@@ -59,8 +59,8 @@ function App() {
   const [heroGone, setHeroGone] = useState(false)
   const [selectedProjectId, setSelectedProjectId] = useState(null)
   const [lastCardIndex, setLastCardIndex] = useState(null) // 返回主界面时恢复到该卡片
-  // 手机端默认不播放背景音乐（需要时用顶栏开关打开），桌面端保持原本的默认开启。
-  const [audioOn, setAudioOn] = useState(() => !window.matchMedia(MOBILE_QUERY).matches)
+  // 手机与桌面均默认开启；浏览器限制下由首次交互解锁出声。
+  const [audioOn, setAudioOn] = useState(true)
   const [introKey, setIntroKey] = useState(0)
   const [menuSection, setMenuSection] = useState(null) // 左侧菜单进入的新界面（暂未实现）
   const [badgeVisible, setBadgeVisible] = useState(false) // 3D 工牌是否下落（单击 CONTACT 切换）
@@ -138,7 +138,7 @@ function App() {
 
   // 背景音乐：网站打开即自动播放（用于开场背景视频页）。
   // 浏览器禁止带声音的自动播放，故先用静音自动播放，首次交互时解除静音出声。
-  // 手机端默认开关是关的，只有用户点开顶栏音乐开关才会出声。
+  // 手机与桌面共用默认开启、首次交互解锁及手动关闭逻辑。
   useEffect(() => {
     const audio = new Audio()
     audio.preload = 'none'
