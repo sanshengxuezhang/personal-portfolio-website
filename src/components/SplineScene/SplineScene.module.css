@@ -1,4 +1,5 @@
 .scene {
+  position: relative;
   width: 100%;
   height: 100%;
 }
@@ -25,3 +26,19 @@
 .retry:hover {
   background: rgba(255, 255, 255, 0.16);
 }
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-top: clamp(60px, 10vh, 140px);
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+}
+.renderer { width: 100%; height: 100%; }
+.renderer canvas { opacity: 0; }
+.rendererReady canvas { opacity: 1; }
+.scene .status { position: absolute; inset: 0; z-index: 1; }

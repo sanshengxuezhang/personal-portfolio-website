@@ -4,7 +4,29 @@
   overflow: hidden;
   background: #000;
   container-type: inline-size;
+  --section-email-right: max(24px, calc(15.4% - 240px));
   pointer-events: auto;
+}
+
+.directorIntro {
+  position: absolute;
+  right: var(--section-email-right);
+  top: clamp(100px, 18vh, 220px);
+  width: max-content;
+  margin: 0;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'MiSans', Arial, sans-serif;
+  font-size: clamp(14px, 0.75cqw, 20px);
+  line-height: 1.9;
+  text-align: right;
+  white-space: nowrap;
+}
+
+ .directorIntro span { display: block; }
+
+@media (max-height: 800px) {
+  .directorIntro { top: 90px; line-height: 1.6; }
 }
 
 @keyframes sectionFadeIn {

@@ -1,5 +1,30 @@
 # 作品集进度交接
 
+## 11月5日收工同步与发布准备（最终范围）
+- 本轮包含PLAYGROUND右侧四行专业简介及邮箱右对齐、橙黄色机器人透明WebP加载占位（3D绘制后移除，取消加载文字）、K1/TG01/H26/V3/V1/H22项目验收。TG01按用户最终要求，改为TG01-1_slices内31张完整新图，按命名自然排序，第二张本身含验收，不再额外插入验收图；其余五项目在首图后插入验收图。主页面TG01卡片封面不在该详情切图目录内，本轮保留。
+- 所有新增详情由源PNG按原分辨率真正无损WebP转换，RGBA逐像素核验一致，160px导航缩略图亦为无损。源图保留外部原目录，不混入提交；新增运行素材73个（含机器人图），对应RobotPlaceholder.jsx一并提交。旧TG01素材保留仓库，发布包仅收集当前引用。
+- npm run build成功（日志.git/tg01-update-build.log）；19项Node测试、入口封面预览--check、git diff --check通过；TG01 31张原图及31张缩略图、其余验收图本地HTTP核对通过。发布清单1539文件/1578.09MiB。未新增依赖。未做本轮全页面浏览器/真机/低端GPU/强制慢网专项，历史GPU警告不宣称已修复。
+- 提交前fetch确认HEAD与远程分支一致；仅暂存本轮代码、交接和实际运行素材，未暂存密钥、环境变量、原始PNG、输出截图、临时日志或其他未使用素材。下一步按现有sansheng-site OSS+CDN流程部署，不删除旧对象，不修改DNS/ECS/证书；完成后补记正式站校验结果。
+
+
+## 六个项目验收图接入（2026-11-05，本地）
+- 按J:/作品集/泛歌项目/项目验收的名称，将K1、TG01、H26、V3、V1、H22六张PNG转换为原尺寸无损WebP，保留外部源图；Sharp lossless/quality100/alphaQuality100，六张RGBA逐像素核对一致。运行文件为各项目detail/acceptance.<源文件哈希>.webp，另生成160px无损.thumb.webp用于现有导航。
+- 仅在对应detailImages的01.webp之后插入验收图，原详情顺序后移；复用桌面/手机详情、右侧缩略导航与点击放大。其他项目不变。
+- npm run build、项目数据测试、git diff --check通过；六个原图及六个缩略图本地HTTP均200，程序核对六张均为第二张详情图。未做浏览器逐页视觉/真机验收；未提交、推送或上线。
+
+
+## PLAYGROUND机器人透明图加载占位（2026-11-05，本地）
+- 用内置imagegen对用户橙黄色机器人图做背景移除，原生成PNG保留source-images/robot/robot-loading-cutout.png（忽略目录）；1254×1254无损WebP接入public/robot/robot-loading.4bc43860ff59.webp（343728字节），alpha透明像素1321793，可见RGB及alpha逐像素一致。透明像素隐藏RGB由编码器归一化，首次全RGBA比对因此失败，改按可见像素及alpha核验通过；不声称生成抠图与源机器人逐像素不变。
+- 新共享RobotPlaceholder用于Playground外层懒加载fallback及SplineScene未ready覆盖层。WASM/JS/场景加载阶段显示图片，移除“正在加载机器人…”文字；onLoad后等待canvas可见/非零尺寸并requestRender+两帧后移除图片、显示3D画布。帧任务卸载取消，重试/scene变更重置ready，失败保留图片与重试按钮。保持原黑色3D机器人。
+- 构建、6项发布资源测试及git diff --check通过；浏览器正常加载完成状态ready=1、canvas opacity=1、无占位图，截图.git/robot-loaded-preview.png仅本机。未做强制慢网/失败重试/真机专项，冷加载图片与模型尺寸衔接尚需用户审阅。未提交/推送/上线。
+
+
+## PLAYGROUND右侧简介（2026-11-05，本地待审核）
+- 用户提供专业版视觉总监简介，加入桌面入口页右侧，仅无分类时显示。字号放大为clamp(14px,0.75cqw,20px)，四个span固定断行，最终按用户截图：第一行止于“摄影”，第二行止于“执行”，第三行止于“为”，第四行“产品传播与营销转化提供视觉支持。”。
+- 页面定义--section-email-right:max(24px,calc(15.4% - 240px))，简介与公共SectionTopBar邮箱使用同一右边界；其他页面沿用原邮箱位置。用户未要求手机改版，此段仅桌面入口显示。
+- 浏览器2611px实测简介与邮箱右边缘均2448.90625px，四行排版与截图一致；保留机器人及卡片整体居中。npm run build与git diff --check通过。截图.git/playground-intro-reference.png仅本机，不提交。未提交/推送/上线。
+
+
 ## 收工同步与正式站部署完成（2026-11-03，本节优先）
 - 本轮已按用户授权完成代码/3个新增运行WebP/交接提交推送，并部署到既有OSS sansheng-site+CDN。应用提交14439fe；本次补记仅记录发布验收。下方本轮过程条目中的“未提交/未上线/待发布”为历史状态，以本节为准。
 - 最终发布1517文件/1,622,057,328字节（1546.91MiB）；主入口/assets/main-DFlWs52m.js，App演示仍/assets/appDemo-DrrkgenJ.js。ossutil同步上传150文件、跳过1367文件，再强制覆盖index.html/app-demo.html并设不缓存；未使用--delete，旧哈希对象保留，未改DNS/ECS/证书。

@@ -31,7 +31,7 @@
 /* 邮箱：右上，与主页面一致 */
 .email {
   position: absolute;
-  right: calc(15.4% - 240px);
+  right: var(--section-email-right, calc(15.4% - 240px));
   top: calc(5.8% - 30px + 0.787cqw);
   transform: translateY(-50%);
   font-size: 0.56cqw;

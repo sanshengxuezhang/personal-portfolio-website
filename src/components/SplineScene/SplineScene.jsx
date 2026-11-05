@@ -1,4 +1,5 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import RobotPlaceholder from './RobotPlaceholder'
 import { attachRobotLogo } from './robotLogo'
 import styles from './SplineScene.module.css'
 
@@ -29,6 +30,7 @@ async function preloadAsset(url) {
 class SceneBoundary extends Component {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onError?.() }
   render() {
     if (!this.state.failed) return this.props.children
     return (
@@ -45,6 +47,7 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
   const appRef = useRef(null)
   const startedAt = useRef(performance.now())
   const [app, setApp] = useState(null)
+  const [sceneReady, setSceneReady] = useState(false)
   const [assetsReady, setAssetsReady] = useState(false)
   const [assetsFailed, setAssetsFailed] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
@@ -52,6 +55,9 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
   // Preload the wasm the runtime will ask for; retry transient failures.
   useEffect(() => {
     let cancelled = false
+    setSceneReady(false)
+    setApp(null)
+    startedAt.current = performance.now()
     setAssetsReady(false)
     setAssetsFailed(false)
     Promise.all(SPLINE_WASM.map(preloadAsset)).then((results) => {
@@ -60,7 +66,7 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
       else setAssetsFailed(true)
     })
     return () => { cancelled = true }
-  }, [reloadKey])
+  }, [reloadKey, scene])
 
   useEffect(() => {
     if (!app || app.disposed) return
@@ -83,10 +89,32 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
     return () => { activeLogo = false; dispose?.() }
   }, [app])
 
+  // onLoad resolves scene data; wait for its canvas to be visible and painted.
+  useEffect(() => {
+    if (!app || !active || app.disposed) return
+    let frame
+    const reveal = () => {
+      if (app.disposed) return
+      if (app.canvas.style.display === 'none' || !app.canvas.width || !app.canvas.height) {
+        frame = requestAnimationFrame(reveal)
+        return
+      }
+      app.requestRender()
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (!app.disposed) setSceneReady(true)
+        })
+      })
+    }
+    frame = requestAnimationFrame(reveal)
+    return () => cancelAnimationFrame(frame)
+  }, [app, active])
+
   const retry = useCallback(() => setReloadKey((value) => value + 1), [])
 
   return (
-    <div className={`${styles.scene} ${className || ''}`} data-spline-active={active ? '1' : '0'}>
+    <div className={`${styles.scene} ${className || ''}`} data-spline-active={active ? '1' : '0'} data-scene-ready={sceneReady ? '1' : '0'}>
+      {!sceneReady && <RobotPlaceholder />}
       {assetsFailed ? (
         <div className={styles.status} role="status">
           <button type="button" className={styles.retry} onClick={retry}>
@@ -94,10 +122,11 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
           </button>
         </div>
       ) : !assetsReady ? (
-        <div className={styles.status} role="status">正在加载机器人…</div>
+        null
       ) : (
-        <SceneBoundary key={reloadKey} onRetry={retry}>
-          <Suspense fallback={<div className={styles.status} role="status">正在加载机器人…</div>}>
+        <div className={`${styles.renderer} ${sceneReady ? styles.rendererReady : ''}`}>
+        <SceneBoundary key={reloadKey} onRetry={retry} onError={() => setSceneReady(false)}>
+          <Suspense fallback={null}>
             <Spline
               scene={scene}
               wasmPath="/spline-runtime"
@@ -113,6 +142,7 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
             />
           </Suspense>
         </SceneBoundary>
+        </div>
       )}
     </div>
   )

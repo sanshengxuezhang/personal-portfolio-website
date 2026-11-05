@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import RobotPlaceholder from '../SplineScene/RobotPlaceholder'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
 import AccordionGallery from '../AccordionGallery/AccordionGallery'
@@ -129,10 +130,18 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
   return (
     <section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
       {!isMobile && <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<RobotPlaceholder />}>
           <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
         </Suspense>
       </div>}
+      {!isMobile && !category && (
+        <p className={styles.directorIntro}>
+          <span>以品牌策略与商业目标为导向，统筹创意策划、三维渲染、摄影</span>
+          <span>摄像、视频制作及AI内容创作。兼顾视觉方向、团队协作与执行</span>
+          <span>标准，推动跨媒介内容从概念到交付，建立统一的品牌表达，为</span>
+          <span>产品传播与营销转化提供视觉支持。</span>
+        </p>
+      )}
       {!otherProject && <SectionTopBar
         onBack={
           otherProject ? () => setOtherProjectId(null)
