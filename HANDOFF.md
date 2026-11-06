@@ -1,5 +1,13 @@
 # 作品集进度交接
 
+## PLAYGROUND浅色介绍修正已上线（2026-11-06，本节为最终状态）
+- 应用提交8c59bfc已推送origin/feature/project-showcase。浅色PLAYGROUND标题/介绍/技能文字纯黑；工作图片、视频制作、其他项目与嵌套详情的相关文本覆盖桌面及手机，Other Projects底色随主题#ECECEC，深色原颜色及图片上白色标识保持。正文文案、字号、布局和素材未改。
+- 已部署OSS sansheng-site：1554文件/1,729,176,942字节（1649.07MiB）；本次上传148文件、跳过1406文件，另外强制覆盖两个HTML并设不缓存。不删除旧对象，不改DNS/ECS/证书。双域6个CDN刷新对象全部Complete/100%。
+- 正式站独立Chromium390×844按实际首页→WORK→浅色→菜单PLAYGROUND进入工作图片/视频制作/其他项目，三组标题与正文均rgb(0,0,0)，各页切回深色标题恢复白色，全部通过。双域verify-site各13/13；双域全部构建JS/CSS、两个HTML及黄色favicon共290项SHA256匹配本地dist，另双根HTML完全一致，黄色标签图标保留。
+- 最终npm run build、19项Node测试、git diff --check通过；本地390/1440/2560共21项颜色检查通过，含深色回归、其他项目详情及AI Video标题。未做真实iPhone/Safari/低端GPU专项。夹具、截图、日志和发布校验记录在本机output/与.git/oss-release，不提交。
+- 本节收尾文档另行提交推送并fetch核实同步；下方准备发布为过程历史。换电脑时确认工作区后git pull --ff-only再读取本节，依赖未变无需npm ci。
+
+
 ## PLAYGROUND浅色文字修正与发布准备（2026-11-06，本节优先）
 - 用户反馈浅色背景下分类页介绍过浅，要求标题纯黑、正文黑色，并授权完成后收工同步上线。根因是PhotoWall/TVC/CollectionSurfer部分文字写死白色或浅灰，CollectionSurfer容器也写死黑底。
 - 仅浅色PLAYGROUND作用域设置--playground-copy:#000，相关组件使用该变量并保留原深色颜色作为fallback：工作图片标题/正文/技能、视频制作桌面/手机介绍、入口简介及手机分类说明、Other Projects标题/说明/提示、其他项目内详情手机标题/副标题、AI Video/TVC左侧标题。CollectionSurfer容器背景随--page-bg，浅色为#ECECEC。图片覆盖字幕、播放图标、深色灯箱关闭键保持原白色，避免黑字落在深色画面。
