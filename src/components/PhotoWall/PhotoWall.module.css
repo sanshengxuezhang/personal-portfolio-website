@@ -9,7 +9,7 @@
   transform: translateY(-50%);
   width: calc(var(--intro-right-edge, 300px) - 40px);
   z-index: 2;
-  color: #fff;
+  color: var(--playground-copy, #fff);
   pointer-events: auto;
 }
 .introHeading {
@@ -25,7 +25,7 @@
 }
 .intro p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--playground-copy, rgba(255, 255, 255, 0.3));
   font-size: clamp(13px, 0.64cqw, 18px);
   line-height: 1.4;
 }
@@ -40,7 +40,7 @@
   gap: 12px;
   margin: 24px 0 0;
   font-size: clamp(13px, 0.64cqw, 18px);
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--playground-copy, rgba(255, 255, 255, 0.3));
 }
 .skills span { white-space: nowrap; }
 @media (min-width: 521px) and (max-width: 1440px) {
@@ -97,7 +97,7 @@
   .root { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: calc(var(--mobile-top) + 64px) 16px calc(28px + env(safe-area-inset-bottom, 0px)); overscroll-behavior-y: contain; }
   .intro { position: relative; inset: auto; transform: none; width: 100%; margin: 0 0 28px; }
   .intro h1 { margin-bottom: 16px; font-size: 24px; line-height: 1.5; }
-  .intro p { font-size: 14px; line-height: 1.8; color: #999; }
+  .intro p { font-size: 14px; line-height: 1.8; color: var(--playground-copy, #999); }
   .intro .skills { width: 100%; margin-top: 16px; font-size: 11px; gap: 8px; }
   .scroll { position: relative; inset: auto; overflow: visible; margin: 0; }
   .noIntro .scroll { padding-top: 0; }

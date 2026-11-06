@@ -10,7 +10,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
-  color: rgb(var(--ink, 255,255,255));
+  color: var(--playground-copy, rgb(var(--ink, 255,255,255)));
   -webkit-overflow-scrolling: touch;
   container-type: inline-size; /* 支持 cqw，顶部栏字号随视口缩放 */
 }
@@ -360,12 +360,12 @@
   .container { container-type: normal; }
   .body { padding: calc(var(--mobile-top) + 24px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
   .mobileIntro { display: block; width: 100%; padding: 0 20px 24px; }
-  .mobileIntro > p { color: rgba(var(--ink, 255,255,255), .6); font-size: 11px; line-height: 1.8; }
+  .mobileIntro > p { color: var(--playground-copy, rgba(var(--ink, 255,255,255), .6)); font-size: 11px; line-height: 1.8; }
   .mobileIntro h1 { margin-top: 12px; font-size: 26px; line-height: 1.4; font-weight: 500; }
-  .mobileCredits { margin-top: 12px; color: rgba(var(--ink, 255,255,255), .65); font-size: 12px; line-height: 1.8; }
+  .mobileCredits { margin-top: 12px; color: var(--playground-copy, rgba(var(--ink, 255,255,255), .65)); font-size: 12px; line-height: 1.8; }
   .mobileCredits summary { min-height: 44px; padding: 12px 0; cursor: pointer; }
   .mobileCredits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-block: 1px solid rgba(var(--ink, 255,255,255), .12); }
-  .mobileCredits dd { margin: 0; color: rgba(var(--ink, 255,255,255), .85); }
+  .mobileCredits dd { margin: 0; color: var(--playground-copy, rgba(var(--ink, 255,255,255), .85)); }
   .mobileCredits > p { margin-top: 12px; }
   .videoCoverWrap { margin-bottom: 0; }
   .videoCoverPlay { width: 56px; height: 56px; }
@@ -375,7 +375,7 @@
   .zoomImage { max-width: 100%; }
 }
 
-.mobileBack { display: block; min-height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 6px; background: rgba(var(--ink, 255,255,255), .03); color: rgb(var(--ink, 255,255,255)); font: inherit; font-size: 13px; cursor: pointer; }
+.mobileBack { display: block; min-height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 6px; background: rgba(var(--ink, 255,255,255), .03); color: var(--playground-copy, rgb(var(--ink, 255,255,255))); font: inherit; font-size: 13px; cursor: pointer; }
 .appDemo{width:min(100%,1080px);flex-shrink:0;margin:0 0 32px;background:#101115;border:1px solid #292a30;border-radius:16px;overflow:hidden}
 .appDemoHeading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;color:#eee}
 .appDemoHeading h2{margin:0;font-size:18px;font-weight:500}.appDemoHeading a{color:#aaa;font-size:12px;text-decoration:none}

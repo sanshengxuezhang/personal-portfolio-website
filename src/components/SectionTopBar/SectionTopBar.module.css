@@ -55,7 +55,7 @@
   top: 50%; /* 与中心卡片水平中线对齐 */
   transform: translateY(-50%);
   font-size: 0.48cqw; /* 全大写标签，视觉上比同字号的 Scroll 重，缩小一点对齐观感 */
-  color: rgba(var(--ink, 255,255,255), 0.5);
+  color: var(--playground-copy, rgba(var(--ink, 255,255,255), 0.5));
   line-height: 1;
 }
 

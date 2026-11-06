@@ -1,5 +1,13 @@
 # 作品集进度交接
 
+## PLAYGROUND浅色文字修正与发布准备（2026-11-06，本节优先）
+- 用户反馈浅色背景下分类页介绍过浅，要求标题纯黑、正文黑色，并授权完成后收工同步上线。根因是PhotoWall/TVC/CollectionSurfer部分文字写死白色或浅灰，CollectionSurfer容器也写死黑底。
+- 仅浅色PLAYGROUND作用域设置--playground-copy:#000，相关组件使用该变量并保留原深色颜色作为fallback：工作图片标题/正文/技能、视频制作桌面/手机介绍、入口简介及手机分类说明、Other Projects标题/说明/提示、其他项目内详情手机标题/副标题、AI Video/TVC左侧标题。CollectionSurfer容器背景随--page-bg，浅色为#ECECEC。图片覆盖字幕、播放图标、深色灯箱关闭键保持原白色，避免黑字落在深色画面。
+- 独立Chromium在390/1440/2560宽度共21项颜色检查通过：浅色标题/正文rgb(0,0,0)，深色文字与修正前颜色一致；包含其他项目内详情及桌面AI Video标题。实际App从首页→作品→切浅色→菜单PLAYGROUND→三个分类，纯黑介绍及切回深色验证均通过。首次QA夹具直接引用React预打包入口造成重复React，改为Vite正常模块导入后通过；仅临时脚本变更，产品依赖未变。
+- npm run build（1m46s）、19项Node测试、git diff --check通过；未新增图片或改素材列表，照片墙/视频播放逻辑未变。未做真实iPhone/Safari或低端GPU专项。日志/截图/夹具在本机output/，不提交。
+- 完成提交推送后沿用OSS sansheng-site+CDN发布；不删除旧对象，不改DNS/ECS/证书。上线后补记双域资源及实际App验收结果，再推送最终交接。
+
+
 ## 最新黄色标签页图标已上线（2026-11-06，本节为最终状态）
 - 用户再次更新后的800×800黄色三生Logo已正式生效：/favicon-yellow.fdd6b42ae49e.webp，2152字节、真无损、保留透明通道。应用提交033d5c9已推送；仅上传此图标与index.html，未修改页面内部Logo或其他线上素材。
 - 最终npm run build、dist入口/资源字节校验、git diff --check通过。双域6个CDN刷新任务全部Complete/100%；两个域名根路径与/index.html共4项HTML字节匹配本地dist。独立Chromium在sansheng.art/www.sansheng.art分别验证正确rel=icon/type=image/webp、HTTP200、800×800可解码、2152字节及SHA256一致；正式站13/13检查通过。
