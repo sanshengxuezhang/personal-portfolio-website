@@ -1,10 +1,10 @@
 {
-  "publicFiles": 2123,
+  "publicFiles": 2125,
   "includedFiles": 1406,
-  "excludedFiles": 717,
-  "publicMiB": 4271.89,
-  "includedMiB": 1639.36,
-  "excludedMiB": 2632.53,
+  "excludedFiles": 719,
+  "publicMiB": 4271.9,
+  "includedMiB": 1639.37,
+  "excludedMiB": 2632.54,
   "over25MiB": [
     {
       "url": "/Playground/ai-videos/online/01-1c50808131.mp4",
@@ -359,6 +359,10 @@
     {
       "url": "/card.glb",
       "bytes": 433076
+    },
+    {
+      "url": "/favicon-yellow.fdd6b42ae49e.webp",
+      "bytes": 2152
     },
     {
       "url": "/fonts/fonts.css",
@@ -5445,10 +5449,6 @@
       "bytes": 1690
     },
     {
-      "url": "/三生logo.svg",
-      "bytes": 630
-    },
-    {
       "url": "/卡片/卡片-人物-白色.0d5fab21de69.webp",
       "bytes": 11538
     },
@@ -8211,6 +8211,10 @@
       "bytes": 6790
     },
     {
+      "url": "/favicon-yellow.4019612e6866.webp",
+      "bytes": 6672
+    },
+    {
       "url": "/泛歌精选图片/TG01-1.thumb.webp",
       "bytes": 6608
     },
@@ -8501,6 +8505,10 @@
     {
       "url": "/app-demo/audio/SOURCES.md",
       "bytes": 746
+    },
+    {
+      "url": "/三生logo.svg",
+      "bytes": 630
     },
     {
       "url": "/projects/k1.svg",
