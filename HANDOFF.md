@@ -1,5 +1,15 @@
 # 作品集进度交接
 
+## 11月6日正式部署与同步验收完成（本节优先）
+- 用户授权本轮收工同步并上线。应用提交3caf210已推送origin/feature/project-showcase，包含11月6日主题/卡片/简介/占位图全部最终确认修改、ThemeContext及theme.css、新白色人物卡片0d5fab21de69.webp和SVG部署兼容修复。本节覆盖下方本轮“未提交/未上线/准备发布”的历史过程状态。
+- 正式OSS sansheng-site+CDN发布1540文件/1,654,768,563字节（1578.11MiB），上传149文件、跳过1391文件，另外强制覆盖index.html/app-demo.html并设不缓存。显式修正包括SVG在内的关键MIME，未使用--delete，未修改DNS/ECS/证书。新主入口/assets/main-NR_pTwVP.js。
+- 双域名根路径/index.html/app-demo.html共6个CDN刷新对象全部Complete/100%。sansheng.art和www.sansheng.art verify-site各13/13通过（新增App图标与状态栏SVG类型检查），19项内容哈希通过（两域HTML4个/主入口JS/新白色人物卡片各1个及根域11个相关JS-CSS），另两个根路径与本地HTML一致。
+- 发布后再次审计两域56个App图片资源共112项：全部HTTP200、与本地字节一致、34个SVG/域均image/svg+xml、图片可解析；修复前7个APP移动尺寸界面图片逐页decode检查已通过。SVG修复已随部署映射固化，不再只依赖临时元数据。
+- 正式站独立Chromium手机尺寸390×844完成6项主题冒烟：首次dark、WORK#ECECEC、详情继承浅色、PLAYGROUND继承浅色、切回dark、浅色选择后刷新回dark，全部通过。首次脚本在详情尚处于黑场过渡期间立即导航导致等待PLAYGROUND超时；改为等待幕布pointer-events:none并等交互锁释放后重跑通过，未修改产品逻辑。
+- 最终构建、19项Node测试、照片墙/封面预览--check、git diff --check通过。未做真实iPhone/WebKit、全页面视觉或低端GPU专项；不把模拟浏览器表述为真机验收。生产校验与日志/截图均在本机output/和.git/oss-release，不提交。旧源PNG/未使用素材继续保留本机，本轮唯一新增运行图片已提交。
+- 换电脑：确认工作区干净后git pull --ff-only，读本节，按已有Git LFS约定获取大视频。依赖未变，可直接npm run dev。正式站已更新，无需重复部署；本机当前开发服务为127.0.0.1:5174，其他电脑按实际启动端口。
+
+
 ## 11月6日收工同步与发布准备（最终确认范围）
 - 用户已授权本轮提交推送并上线。最终范围：WORK/PLAYGROUND/详情太阳月亮黑白切换（浅色#ECECEC），每次刷新/重进默认黑色、仅当前浏览跨页面保持选择；桌面按钮相对最初右移50px（先左50再右100）、放大15%及悬浮下划线，手机沿用安全间距。
 - 浅色螺旋边缘关闭颗粒并柔和渐隐；悬浮其他卡片保持可读、轻微淡化，关闭浅色悬浮颗粒/模糊/粒子拖尾。黑色参数保留。PLAYGROUND浅色分类卡片提亮，入口四行简介line-height1.5。黄色机器人占位按3D头顶与中线校准，场景加载后切换逻辑保留。
