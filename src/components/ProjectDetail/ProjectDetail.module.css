@@ -6,11 +6,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #000;
+  background: var(--page-bg, #000);
   overflow-y: auto;
   overflow-x: hidden;
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
   -webkit-overflow-scrolling: touch;
   container-type: inline-size; /* 支持 cqw，顶部栏字号随视口缩放 */
 }
@@ -84,7 +84,7 @@
   height: 64dvh;
   overflow: hidden;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--ink, 255,255,255), 0.04);
   pointer-events: auto; /* 覆盖层为 pointer-events:none，这里开启拖动交互 */
   cursor: grab;
   touch-action: none; /* 支持触摸拖动 */
@@ -147,10 +147,10 @@
   top: 0;
   width: 100%; /* 与缩略图等宽：占满轨道宽度 */
   height: 40px; /* 初始值，JS 中随宽度同步为正方形 */
-  border: 2px solid #fff;
+  border: 2px solid rgb(var(--ink, 255,255,255));
   border-radius: 2px;
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--ink, 255,255,255), 0.12);
   pointer-events: none;
 }
 
@@ -160,7 +160,7 @@
   left: 40px; /* 左边缘对齐左上角卡片左边缘（卡片 left 40px） */
   top: calc(50% - 3cqw); /* 职责板块顶部：5 行×0.8cqw + 4 间隙×0.5cqw = 6cqw 高，垂直居中于 50% */
   font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
-  color: rgba(255, 255, 255, 0.5); /* 灰色 */
+  color: rgba(var(--ink, 255,255,255), 0.5); /* 灰色 */
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
@@ -173,7 +173,7 @@
   left: 40px; /* 左边缘对齐左上角卡片左边缘（卡片 left 40px） */
   bottom: calc(21% - 5.58cqw - 30px); /* 与主页 Scroll 相同位置 */
   font-size: 0.532cqw; /* 原 0.76cqw，缩小 30% */
-  color: rgba(255, 255, 255, 0.5); /* 灰色 */
+  color: rgba(var(--ink, 255,255,255), 0.5); /* 灰色 */
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
@@ -206,12 +206,12 @@
 }
 
 .creditsRole {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(var(--ink, 255,255,255), 0.4);
 }
 
 .creditsName {
   margin-left: 1.2em;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--ink, 255,255,255), 0.85);
   white-space: pre; /* 保留“星星   三生”中的多个空格 */
 }
 
@@ -221,7 +221,7 @@
   left: calc(13.7% - 40px); /* 与左侧菜单栏/分工模块左对齐 */
   bottom: calc(21% - 5.58cqw - 30px); /* 与 Scroll 底部对齐（同主页位置） */
   font-size: 0.3185cqw; /* 当前字号缩小 35% */
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(var(--ink, 255,255,255), 0.35);
   line-height: 1.3;
   pointer-events: none;
   user-select: none;
@@ -360,12 +360,12 @@
   .container { container-type: normal; }
   .body { padding: calc(var(--mobile-top) + 24px) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
   .mobileIntro { display: block; width: 100%; padding: 0 20px 24px; }
-  .mobileIntro > p { color: #999; font-size: 11px; line-height: 1.8; }
+  .mobileIntro > p { color: rgba(var(--ink, 255,255,255), .6); font-size: 11px; line-height: 1.8; }
   .mobileIntro h1 { margin-top: 12px; font-size: 26px; line-height: 1.4; font-weight: 500; }
-  .mobileCredits { margin-top: 12px; color: #aaa; font-size: 12px; line-height: 1.8; }
+  .mobileCredits { margin-top: 12px; color: rgba(var(--ink, 255,255,255), .65); font-size: 12px; line-height: 1.8; }
   .mobileCredits summary { min-height: 44px; padding: 12px 0; cursor: pointer; }
-  .mobileCredits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-block: 1px solid #ffffff20; }
-  .mobileCredits dd { margin: 0; color: #ddd; }
+  .mobileCredits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-block: 1px solid rgba(var(--ink, 255,255,255), .12); }
+  .mobileCredits dd { margin: 0; color: rgba(var(--ink, 255,255,255), .85); }
   .mobileCredits > p { margin-top: 12px; }
   .videoCoverWrap { margin-bottom: 0; }
   .videoCoverPlay { width: 56px; height: 56px; }
@@ -375,7 +375,7 @@
   .zoomImage { max-width: 100%; }
 }
 
-.mobileBack { display: block; min-height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 6px; background: #ffffff08; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.mobileBack { display: block; min-height: 44px; margin: 0 0 16px; padding: 0 12px; border: 1px solid #ffffff33; border-radius: 6px; background: rgba(var(--ink, 255,255,255), .03); color: rgb(var(--ink, 255,255,255)); font: inherit; font-size: 13px; cursor: pointer; }
 .appDemo{width:min(100%,1080px);flex-shrink:0;margin:0 0 32px;background:#101115;border:1px solid #292a30;border-radius:16px;overflow:hidden}
 .appDemoHeading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;color:#eee}
 .appDemoHeading h2{margin:0;font-size:18px;font-weight:500}.appDemoHeading a{color:#aaa;font-size:12px;text-decoration:none}

@@ -1,10 +1,10 @@
 {
-  "publicFiles": 2030,
-  "includedFiles": 1391,
-  "excludedFiles": 639,
-  "publicMiB": 4190.37,
-  "includedMiB": 1568.4,
-  "excludedMiB": 2621.98,
+  "publicFiles": 2033,
+  "includedFiles": 1392,
+  "excludedFiles": 641,
+  "publicMiB": 4190.42,
+  "includedMiB": 1568.41,
+  "excludedMiB": 2622.01,
   "over25MiB": [
     {
       "url": "/Playground/ai-videos/online/01-1c50808131.mp4",
@@ -5393,6 +5393,10 @@
       "bytes": 630
     },
     {
+      "url": "/卡片/卡片-人物-白色.0d5fab21de69.webp",
+      "bytes": 11538
+    },
+    {
       "url": "/卡片/卡片-新/卡片-1 (2).841ada46c6.webp",
       "bytes": 4042
     },
@@ -7663,6 +7667,10 @@
       "bytes": 25136
     },
     {
+      "url": "/卡片/卡片-人物-白色.png",
+      "bytes": 24775
+    },
+    {
       "url": "/Playground/渲染拍摄/previews/H26 (2).6ca6b1e37a4b-1280.webp",
       "bytes": 24694
     },
@@ -7857,6 +7865,10 @@
     {
       "url": "/about/previews/icon-13.892f08826736-192.webp",
       "bytes": 12100
+    },
+    {
+      "url": "/卡片/卡片-人物-白色.29453032005c.webp",
+      "bytes": 11970
     },
     {
       "url": "/宇航员-头盔.webp",

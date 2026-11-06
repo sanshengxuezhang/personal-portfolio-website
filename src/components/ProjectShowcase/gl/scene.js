@@ -83,6 +83,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
 
   // The scene pass works in linear light, the composite writes straight to the
   // framebuffer in display space. Same colour, kept in both forms.
+  let edgeDitherEnabled = true;
   const backgroundLinear = new THREE.Color(config.background);
   const backgroundSRGB = hexToSRGB(config.background);
   scene.background = backgroundLinear;
@@ -523,7 +524,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
       // the curve can be changed live without jumping.
       u.uHover.value = Math.pow(raw.hover, config.hoverCurve);
       u.uDim.value = Math.pow(raw.dim, config.hoverCurve);
-      u.uDimFade.value = config.dimFade;
+      u.uDimFade.value = edgeDitherEnabled ? config.dimFade : 0.12;
       u.uEntry.value = card.userData.entry;
       u.uEntryScale.value = config.entryScale;
       u.uEntrySoftness.value = config.entrySoftness;
@@ -551,24 +552,24 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     c.uDitherScale.value = config.ditherScale;
     c.uMaxLevels.value = config.maxLevels;
     c.uMinLevels.value = config.minLevels;
-    c.uFadeStrength.value = config.fadeStrength;
-    c.uDitherAmount.value = config.dither ? config.ditherAmount : 0;
+    c.uFadeStrength.value = edgeDitherEnabled ? config.fadeStrength : 1;
+    c.uDitherAmount.value = edgeDitherEnabled && config.dither ? config.ditherAmount : 0;
     c.uDitherStart.value = config.ditherStart;
     c.uDitherPower.value = config.ditherPower;
     c.uDitherDepth.value = config.ditherDepth;
     c.uGamma.value = config.ditherGamma;
     c.uMono.value = config.ditherMono;
     c.uDissolve.value = config.ditherDissolve;
-    c.uHoverBlur.value = config.hoverBlur;
+    c.uHoverBlur.value = edgeDitherEnabled ? config.hoverBlur : 0;
     c.uHoverBlurCurve.value = config.hoverBlurCurve;
-    c.uHoverDither.value = config.hoverDither;
+    c.uHoverDither.value = edgeDitherEnabled ? config.hoverDither : 0;
     c.uHoverDitherCurve.value = config.hoverDitherCurve;
     c.uHoverDitherLevels.value = config.hoverDitherLevels;
     c.uHoverDitherScale.value = config.hoverDitherScale;
     c.uHoverDitherCutoff.value = config.hoverDitherCutoff;
     c.uHoverGamma.value = config.hoverDitherGamma;
     c.uHoverMono.value = config.hoverDitherMono;
-    c.uTrailAmount.value = config.trail ? config.trailAmount : 0;
+    c.uTrailAmount.value = edgeDitherEnabled && config.trail ? config.trailAmount : 0;
     c.uTrailCutoff.value = config.trailCutoff;
     c.uTrailWarp.value = config.trailWarp;
     c.uTrailAberration.value = config.trailAberration;
@@ -591,7 +592,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     c.uCoupling.value = config.coupling;
     c.uStageStreakEnd.value = config.stageStreakEnd;
     c.uStageDitherBegin.value = config.stageDitherBegin;
-    c.uStageHandoff.value = config.stageHandoff;
+    c.uStageHandoff.value = edgeDitherEnabled ? config.stageHandoff : 0;
     c.uLift.value = config.lift;
     c.uDepthBlur.value = config.depthBlur;
 
@@ -611,6 +612,12 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   return {
     // 外部把某张卡片旋转到中间（供左下角项目名列表点击）。
     focusCard,
+    setBackground(hex, edgeDither = true) {
+      // Light pages use continuous blur/fade; dark pages retain ordered edge dithering.
+      edgeDitherEnabled = edgeDither;
+      backgroundLinear.set(hex);
+      backgroundSRGB.copy(hexToSRGB(hex));
+    },
 
     dispose() {
       cancelAnimationFrame(frame);

@@ -19,6 +19,8 @@ const find = (re) => manifest?.files.find((f) => re.test(f.path))?.path
 const samples = {
   wasm: find(/\.wasm$/i) || '/assets/physics.wasm',
   webp: find(/about-.*\.webp$/i) || '/about-背景图.webp',
+  appIcon: '/app-demo/icons-back.svg',
+  appStatus: '/app-demo/38-1350-imgRightSide.svg',
   woff2: find(/\.woff2$/i) || '/fonts/ibm-plex-mono-v20/latin-500.woff2',
   glb: find(/\.glb$/i) || '/card.glb',
   video: find(/scrub-gop4\.mp4$/i) || '/10月3日(8)-scrub-gop4.mp4',
@@ -83,6 +85,8 @@ if (liveJs) samples.js = liveJs
 // 2. MIME
 await checkType('WASM 类型', samples.wasm, 'application/wasm')
 await checkType('WebP 类型', samples.webp, 'image/webp')
+await checkType('App SVG 图标类型', samples.appIcon, 'image/svg+xml')
+await checkType('App 状态栏 SVG 类型', samples.appStatus, 'image/svg+xml')
 await checkType('WOFF2 类型', samples.woff2, 'font/woff2')
 await checkType('GLB 类型', samples.glb, ['model/gltf-binary', 'application/octet-stream'])
 await checkType('JS 类型', samples.js, ['text/javascript', 'application/javascript'])

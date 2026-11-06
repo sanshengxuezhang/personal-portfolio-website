@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { ThemeContext } from '../../hooks/ThemeContext'
 import TextOverlay from './TextOverlay'
 import { PROJECTS } from '../../data/projects'
 import styles from './ProjectShowcase.module.css'
 
 export default function ProjectShowcase({ variant = 'desktop', initialIndex = null, onOpenProject, onBack, onNavigate, audioOn, onToggleAudio }) {
+  const theme = useContext(ThemeContext)
+  const themeRef = useRef(theme)
+  themeRef.current = theme
+  useEffect(() => { carouselRef.current?.setBackground(theme === 'light' ? '#ececec' : '#000000', theme !== 'light') }, [theme])
   const isMobile = variant === 'mobile'
   const canvasRef = useRef(null)
   const carouselRef = useRef(null) // { focusCard, dispose }
@@ -68,7 +73,7 @@ export default function ProjectShowcase({ variant = 'desktop', initialIndex = nu
       })
 
     const attempt = (retriesLeft) =>
-      init().catch(() => {
+      init().then(() => carouselRef.current?.setBackground(themeRef.current === 'light' ? '#ececec' : '#000000', themeRef.current !== 'light')).catch(() => {
         if (cancelled) return
         if (retriesLeft <= 0) {
           setWebglFailed(true)

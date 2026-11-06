@@ -1,4 +1,5 @@
-import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Component, useContext, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { ThemeContext } from '../../hooks/ThemeContext'
 import RobotPlaceholder from './RobotPlaceholder'
 import { attachRobotLogo } from './robotLogo'
 import styles from './SplineScene.module.css'
@@ -44,6 +45,7 @@ class SceneBoundary extends Component {
 }
 
 export default function SplineScene({ scene, className, zoom = 1, active = true }) {
+  const theme = useContext(ThemeContext)
   const appRef = useRef(null)
   const startedAt = useRef(performance.now())
   const [app, setApp] = useState(null)
@@ -88,6 +90,8 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
     })
     return () => { activeLogo = false; dispose?.() }
   }, [app])
+
+  useEffect(() => { if (app && !app.disposed) { app.setBackgroundColor(theme === 'light' ? '#ececec' : '#000000'); app.requestRender() } }, [app, theme])
 
   // onLoad resolves scene data; wait for its canvas to be visible and painted.
   useEffect(() => {

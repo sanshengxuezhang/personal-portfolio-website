@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { ThemeContext } from '../../hooks/ThemeContext'
 import styles from './CardSwap.module.css'
 
 // 四面转筒：四张面板（人物 / 文字 / 人物 / 文字）共用一根竖直转轴，排成横截面为
@@ -28,6 +29,7 @@ export function preserveCardSwapOrientation() {
 }
 
 export default function CardSwap({ cards = [], hoverCards = [], onClick, className = '' }) {
+  const theme = useContext(ThemeContext)
   const [hovered, setHovered] = useState(false)
   const cardRefs = useRef([])
   const targetRef = useRef(navigationAngle) // 滚轮累计的目标角（弧度）
@@ -55,7 +57,10 @@ export default function CardSwap({ cards = [], hoverCards = [], onClick, classNa
 
   // 相邻面交替人物/文字：人物↔文字↔人物↔文字，任何转角处都是一面文字 + 一面人物。
   // 悬浮时整体切换为黄色版本（人物黄 / 文字黄），悬浮 + 滚轮时同样生效。
-  const srcs = hovered && hoverCards.length ? hoverCards : cards
+  const normalCards = theme === 'light'
+    ? cards.map((src, index) => index % 2 === 0 ? '/卡片/卡片-人物-白色.0d5fab21de69.webp' : src)
+    : cards
+  const srcs = hovered && hoverCards.length ? hoverCards : normalCards
   const faces =
     srcs.length >= FACES
       ? srcs.slice(0, FACES)

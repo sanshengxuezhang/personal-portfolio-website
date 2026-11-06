@@ -1,0 +1,18 @@
+[data-theme] { --page-bg:#000; --ink:255,255,255; }
+[data-theme="light"] { --page-bg:#ececec; --ink:24,24,24; }
+.theme-toggle { position:fixed; z-index:80; right:calc(32.6% - 190px); top:calc(5.8% - 30px + 0.787vw); transform:translate(50px, -50%) scale(1.15); width:32px; height:32px; display:grid; place-items:center; border:0; background:none; color:rgb(var(--ink)); cursor:pointer; }
+.theme-toggle::after { content:''; position:absolute; width:20px; height:1px; left:50%; bottom:0; transform:translateX(-50%); background:rgba(var(--ink), .6); opacity:0; pointer-events:none; }
+@media(hover:hover) { .theme-toggle:hover::after { opacity:1; } }
+.theme-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; border-radius:50%; }
+@media(max-width:700px) { .theme-toggle { top:calc(env(safe-area-inset-top, 0px) + 28px); right:64px; transform:translateY(-50%) scale(1.15); } }
+
+[data-theme="light"] img[src*="卡片-1 (2)"], [data-theme="light"] img[src*="卡片-文字"], [data-theme="light"] img[src="/三生logo-手机.webp"] { filter:invert(1); }
+
+[data-theme="light"] [data-mobile-header]::before { background:linear-gradient(to bottom,#ecececf0,#ececec00); }
+[data-theme="light"] [data-mobile-header] img { filter:brightness(0); }
+@media(max-width:700px) { [data-theme]:has([data-mobile-header] button[aria-label="返回上一页"]) .theme-toggle { right:112px; } }
+
+/* Light Playground cards: soften the dark veil while retaining label contrast. */
+[data-theme="light"] [data-page="playground"] .ag-panel__overlay {
+  background:linear-gradient(180deg,transparent 45%,rgba(6,0,16,.42) 100%),rgba(6,0,16,.10);
+}

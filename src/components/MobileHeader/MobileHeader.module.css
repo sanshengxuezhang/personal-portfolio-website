@@ -35,7 +35,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -48,7 +48,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -68,13 +68,13 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .audio[aria-pressed='false'] {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(var(--ink, 255,255,255), 0.55);
 }
 
 .lines {
@@ -159,7 +159,7 @@
 .link {
   display: block;
   padding: 6px 0;
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(var(--ink, 255,255,255), 0.32);
   font-family: 'MiSans', 'Arial', 'Helvetica Neue', sans-serif;
   font-size: clamp(22px, 6.6vw, 30px);
   font-weight: 600;
@@ -171,7 +171,7 @@
 }
 
 .linkActive {
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
 }
 
 .linkActive::before {

@@ -29,13 +29,13 @@
 
 .placeholder {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding-top: clamp(60px, 10vh, 140px);
-  box-sizing: border-box;
-  object-fit: contain;
-  object-position: center top;
+  /* Match the scene camera at zoom 1.65, including the image's transparent margins. */
+  top: 8%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 143.5%;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 .renderer { width: 100%; height: 100%; }

@@ -1,5 +1,75 @@
 # 作品集进度交接
 
+## 11月6日收工同步与发布准备（最终确认范围）
+- 用户已授权本轮提交推送并上线。最终范围：WORK/PLAYGROUND/详情太阳月亮黑白切换（浅色#ECECEC），每次刷新/重进默认黑色、仅当前浏览跨页面保持选择；桌面按钮相对最初右移50px（先左50再右100）、放大15%及悬浮下划线，手机沿用安全间距。
+- 浅色螺旋边缘关闭颗粒并柔和渐隐；悬浮其他卡片保持可读、轻微淡化，关闭浅色悬浮颗粒/模糊/粒子拖尾。黑色参数保留。PLAYGROUND浅色分类卡片提亮，入口四行简介line-height1.5。黄色机器人占位按3D头顶与中线校准，场景加载后切换逻辑保留。
+- 白色人物卡最终使用public/卡片/卡片-人物-白色.0d5fab21de69.webp（190×447/11538字节），原尺寸无损转换、RGBA核对一致；旧29453032005c版本不再引用。ThemeContext.js/theme.css与新WebP一起提交，源PNG/临时输出不提交。SVG部署MIME映射及新增验收检查一起提交；34个App SVG已先行在线修复，本轮部署仍显式正确设置image/svg+xml。
+- 最终npm run build、19项Node测试、照片墙及封面预览--check、git diff --check通过。发布包1540文件/1,654,768,563字节，主入口/assets/main-NR_pTwVP.js。依赖未变，无需npm ci。提交前fetch远程与HEAD一致，不覆盖其他未跟踪源素材。
+- 已有本轮浏览器检查记录见下文；App素材双域112项及7个移动尺寸界面图标检查已通过。未做真实iPhone/WebKit/全站真机/GPU专项，不把模拟浏览器结果表述为真机已测。内置浏览器后期连接超时，不阻断既有独立浏览器/HTTP验收。
+- 接下来提交推送当前feature/project-showcase，再按现有OSS sansheng-site+CDN流程部署，不删除旧对象，不改DNS/ECS/证书；完成后补记正式站哈希、SVG和缓存验收。此前本轮未提交/未上线的过程状态以最终发布节为准。
+
+
+## 手机APP演示SVG图标线上修复（2026-11-06，本节为已在线修复）
+- 用户反馈微信/iPhone中APP状态栏、返回、设置、功能图标及箭头缺失。核查线上SVG均200且字节与本地相等，但Content-Type为非标准image/svg。已使用既有ossutil凭据只修正sansheng-site/app-demo/下34个SVG元数据为image/svg+xml，并刷新sansheng.art/www.sansheng.art对应68个图标URL，全部Complete。未上传新HTML/JS/CSS，未发布本轮仍在本地的主题等页面改动。
+- 部署脚本upload-to-oss.ps1补充.svg MIME映射，verify-site.mjs增加App返回图标与状态栏SVG MIME验收，防止后续部署再次漏检。未修改SVG内容，无PNG/图标重绘或依赖变更。部署配置/验收脚本仍待后续收工提交。
+- 双域名56个APP图片资源共112项检查通过（34SVG/域）：HTTP200、字节与本地一致、SVG类型正确，所有图片可解析。Playwright独立Chromium移动390×844逐页等到对应aria-label和opacity=1后检查7界面：我的设备10/添加设备4/设备控制16/EQ9/灯效5/话筒6/自然音源20张图片，均decode成功且无broken images。首次过快切页未等退出动画、误重复检查旧页，已修正等待条件后重新通过并获得设备页正确截图。
+- 两域名verify-site各13/13通过；6项发布资源测试及git diff --check通过。未改应用代码/依赖，不重复构建。内置浏览器连接两次超时，改用独立测试浏览器；未做真实iPhone/WebKit听感或真机验收，不宣称真机已测。微信若缓存旧响应需关闭网页重进。
+- 证据在output/app-assets-online-audit.json、app-mobile-image-check.json、app-svg-cdn-status.json、app-device-icons-fixed-mobile.png及元数据日志；临时输出不提交。线上SVG修复已生效，其余11月6日未提交页面改动仍仅本地。
+
+
+## PLAYGROUND入口简介行距收紧（2026-11-06，本地）
+- 用户说PLAYGROUND简介行距太宽，按入口四行directorIntro处理：line-height由1.9降至1.5，矮屏原1.6覆盖移除统一继承1.5；字号、文案、四行断行与位置保持。照片墙简介未改。
+- 浏览器实测20px字号/30px行高、仍4个span；npm run build和git diff --check通过。日志output/playground-intro-leading-build.log，截图本机visualizations/playground-intro-tight-leading.png。未提交/推送/上线。
+
+
+## 同名白色人物卡片再次更新（2026-11-06，本节覆盖旧哈希）
+- 用户更新卡片-人物-白色.png，190×447原尺寸真正无损WebP新文件卡片-人物-白色.0d5fab21de69.webp（11538字节），RGBA核对一致；共享CardSwap引用切到新哈希，替代29453032005c旧版，保留源图及历史文件。
+- npm run build及git diff --check通过，新资源本地HTTP200/11538字节，dist保留新图。日志output/white-card-refresh-build.log。本轮未重复浏览器视觉验收。未提交/推送/上线。
+
+
+## 浅色左上角人物卡片（2026-11-06，本地）
+- 按用户指定public/卡片/卡片-人物-白色.png（190×447）真正无损转换为卡片-人物-白色.29453032005c.webp（11970字节），RGBA逐像素相等，保留源PNG。共享CardSwap读取ThemeContext，在浅色默认人物面使用新图，文字面沿用现有浅色反色逻辑，黑色仍用原人物图，悬浮黄图保留。WORK/PLAYGROUND/详情共享生效，无需分别改引用。
+- 浏览器浅色新图加载完成naturalWidth190，黑色whiteCards=0，恢复浅色预览。npm run build、git diff --check通过，新增WebP已包含dist；日志output/white-character-card-build.log，截图本机visualizations/white-character-card-preview.png。未提交/推送/部署，收工时新WebP和CardSwap代码需一并提交。
+
+
+## 浅色PLAYGROUND入口卡片提亮（2026-11-06，本地）
+- 用户要求白色背景下方分类卡片提亮，黑色不变。在theme.css用[data-theme=light] [data-page=playground]限定.ag-panel__overlay，整体暗色遮罩从原50%减到10%，底部渐变从78%减到42%，保留原白色标签及文字阴影。原图片/动效不变，无黑色模式覆盖。
+- 浏览器读取浅色遮罩computed background确认为42%底部渐变+10%底色；页面预览期间多次在WORK/PLAYGROUND间变化，未将WORK截图当作卡片视觉验收。构建及git diff --check通过，日志output/playground-light-cards-build.log。未做真机专项。未提交/推送/上线。
+
+
+## 主题按钮位置与默认黑色（2026-11-06，本地，覆盖先前记忆主题决策）
+- 用户先要求按钮左移50px、放大15%、悬浮下划线，再要求从该位置右移100px。桌面最终相对最初位置右移50px（translate(50px,-50%) scale(1.15)）；手机保留既有导航安全间距以避免覆盖logo，仍放大15%。下划线通过伪元素，颜色rgba(--ink,.6)，仅hover设备悬浮显示，与音乐开关视觉一致。
+- 用户最终要求每次重新进入默认黑色：App改useState(dark)，移除localStorage主题读取和写入。本次打开期间跨页面仍继承选择，刷新/重新打开恢复黑色。已存在旧localStorage键不再读取。
+- 浏览器按钮实测36.8px（32×1.15）、translateX=50px；早一版左移位置悬浮实测hovered=true/underline opacity=1。刷新后data-theme=dark。截图default-dark-entry.png在本机visualizations，最终构建日志output/theme-controls-final-build.log。未提交/推送/上线。
+
+
+## 浅色悬浮保持周围卡片可读（2026-11-06，本地）
+- 用户反馈悬浮后其他卡片被棋盘颗粒替代看不清。浅色局部渲染参数uHoverDither=0、uHoverBlur=0、卡片uDimFade=0.12（原深色0.67），非当前卡片仅轻微淡化；鼠标移动时发现另有粒子拖尾，浅色uTrailAmount亦设0。原边缘柔和渐隐保留，黑色所有参数仍使用config原值。未改共享config。
+- 浏览器浅色移入中央卡片并观察周边卡片图片仍可辨认，颗粒拖尾移除后截图work-light-hover-clear.png保存于本机visualizations。首次预览期间页面主题/加载状态变化，重读状态后完成浅色检查，不将早先深色截图作为浅色证据。最终npm run build及git diff --check通过，日志output/light-hover-final-build.log。未做手机/所有卡片专项，未提交/推送/上线。
+
+
+## WORK浅色移除上下边缘马赛克（2026-11-06，本地）
+- 用户确认浅色模式去掉边缘棋盘颗粒，黑色保留。setBackground新增edgeDither参数，主题切换和异步场景初始化均传入theme!==light，渲染器局部状态控制，未修改共享config。浅色帧边缘uDitherAmount=0、uStageHandoff=0、uFadeStrength=1，使用连续模糊并渐隐至#ECECEC；黑色使用原config数值，螺旋/交互及其他颗粒通道保留。
+- 本地浏览器浅色上下棋盘格消失，切黑色后上下颗粒保留，再恢复浅色预览。npm run build、git diff --check通过，日志output/light-edge-build.log，截图本机visualizations/work-light-smooth-edges.png。未做手机/所有交互专项，未提交/推送/上线。
+
+
+## 详情页跟随黑白主题（2026-11-06，本地）
+- App将phase=detail纳入主题切换范围，WORK详情及PLAYGROUND中复用ProjectDetail的项目继承主题。详情背景改用--page-bg，职责、人员、声明、导航缩略框、手机标题与分工适配--ink；图片/视频及媒体深色浮层保留原显示。详情也显示顶部主题按钮。
+- 浏览器V1详情核对浅色背景rgb(236,236,236)/文字rgb(24,24,24)，切回深色为rgb(0,0,0)/rgb(255,255,255)，验证通过。后续预览已转回PLAYGROUND，未将其截图称为详情验收。npm run build及git diff --check通过；未做真机专项。未提交/推送/上线。
+
+
+## WORK/PLAYGROUND黑白主题切换（2026-11-06，本地）
+- 顶部右侧新增太阳/月亮按钮，桌面right与音乐开关left同公式对称；手机位于音乐左侧，有返回按钮时进一步左移避免重叠。默认黑色，localStorage portfolio-theme记忆选择。浅色背景#ECECEC，导航、正文、顶栏、返回键、手机logo和文字卡片同步深色；照片/作品图不反色。
+- App仅WORK展示与PLAYGROUND启用主题，其他页面使用原深色；ThemeContext向Spline和WORK渲染器同步背景。WORK setBackground原位更新线性和sRGB背景色，不重建螺旋；Spline使用公开setBackgroundColor，不重建模型。新增src/theme.css和src/hooks/ThemeContext.js须一起提交。
+- 浏览器检查桌面WORK/PLAYGROUND浅色及机器人背景，390×844下检查手机按钮无重叠、标题及卡片说明可读、黑白来回切换。恢复默认视口。npm run build、git diff --check通过，日志output/theme-final-build.log。未做真实手机或所有PLAYGROUND子分类专项。截图在本机visualizations目录。未提交/推送/部署，连同上方机器人占位对齐留待用户审核。
+
+
+## PLAYGROUND黄色占位机器人尺寸对齐（2026-11-06，本地）
+- 用户反馈黄色静态加载图与最终3D机器人的位置/大小不同。原因是旧图按场景contain加padding缩放，3D镜头按场景高度缩放；改为场景高度143.5%、top:8%、left:50%及translateX(-50%)，包含原图透明边距校准，对齐头顶、头部高度与身体中线。仅改SplineScene.module.css，不修改素材。
+- 浏览器1440×900和2611×1252下临时固定占位图与最终3D画面做视觉对照。静态图与3D的造型/动态姿态不同，非逐像素一致。临时强制占位已撤回；正常状态sceneReady=1、占位图0个、canvas opacity=1，原加载完成切换正常。默认视口已恢复。
+- npm run build、git diff --check通过。截图保存于本机Codex visualizations目录，构建日志output/robot-placeholder-alignment-build.log未提交。未做真实手机验证（手机原本不显示机器人），未提交/推送/上线。开发服务本次为127.0.0.1:5174，5173占用但不可访问，未终止其进程。
+
+
 ## 开屏标题＋手机默认音乐部署完成（2026-11-05，本节优先）
 - 用户授权收工同步/在线部署，并在过程中追加手机默认音乐。最终应用提交639b3fc（包含标题提交3a1f0e0）已推送；标题与手机默认ON一并部署至现有OSS sansheng-site+CDN，主入口/assets/main-B3o2l9Gw.js。本节覆盖下方“未提交/未部署/待补记”等过程状态。未改DNS/ECS/证书，未删除旧对象。
 - 完整构建通过，发布1539文件/1578.10MiB。标题按截图居中位于画面上方10px，四种视口不越界；手机沿用首次交互解除静音和手动OFF保护。Playwright模拟Audio API通过，不代表真机听感已测；手机浏览器仍可能要求首次触摸后才能出声。

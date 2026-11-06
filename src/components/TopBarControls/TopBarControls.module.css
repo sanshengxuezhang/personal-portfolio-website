@@ -7,7 +7,7 @@
   align-items: center;
   gap: 0.5em;
   font-family: inherit;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--ink, 255,255,255), 0.6);
   line-height: 1;
   background: none;
   border: none;
@@ -22,12 +22,12 @@
 }
 
 .audioState {
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
 }
 
 .audioToggle:hover .audioState {
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.6);
+  text-decoration-color: rgba(var(--ink, 255,255,255), 0.6);
   text-underline-offset: 0.35em;
 }
 
@@ -35,24 +35,24 @@
   display: block;
   width: 1.15em;
   height: 1em;
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
 }
 
 .audioDash {
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
   line-height: 1;
 }
 
 .copyHint {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--ink, 255,255,255), 0.6);
 }
 
 .emailText {
-  color: #fff;
+  color: rgb(var(--ink, 255,255,255));
 }
 
 .email:hover .emailText {
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.6);
+  text-decoration-color: rgba(var(--ink, 255,255,255), 0.6);
   text-underline-offset: 0.35em;
 }

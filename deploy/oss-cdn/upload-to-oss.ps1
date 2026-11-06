@@ -62,6 +62,7 @@ if (-not $DryRun) {
 
 # OSS 通常能按扩展名推断常见类型；以下类型必须显式确认。
 $metaMap = @{
+  ".svg"        = "image/svg+xml" # image/svg 会导致 iOS/WebKit 中的图标无法解码
   ".wasm"       = "application/wasm"
   ".glb"        = "model/gltf-binary"
   ".splinecode" = "application/octet-stream"
