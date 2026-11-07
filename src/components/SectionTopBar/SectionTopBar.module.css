@@ -14,7 +14,7 @@
 .back {
   position: absolute;
   left: calc(13.7% - 40px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白，左移使箭头与下方导航栏左对齐 */
-  top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高 */
+  top: var(--topbar-center);
   transform: translateY(-50%);
   font-size: 0.865cqw;
 }
@@ -23,16 +23,16 @@
 .audio {
   position: absolute;
   left: calc(32.6% - 190px);
-  top: calc(5.8% - 30px + 0.787cqw);
+  top: var(--topbar-center);
   transform: translateY(-50%);
-  font-size: 0.665cqw;
+  font-size: var(--topbar-label-size);
 }
 
 /* 邮箱：右上，与主页面一致 */
 .email {
   position: absolute;
-  right: var(--section-email-right, calc(15.4% - 240px));
-  top: calc(5.8% - 30px + 0.787cqw);
+  right: var(--section-email-right, max(24px, calc(15.4% - 240px)));
+  top: var(--topbar-center);
   transform: translateY(-50%);
   font-size: 0.56cqw;
 }

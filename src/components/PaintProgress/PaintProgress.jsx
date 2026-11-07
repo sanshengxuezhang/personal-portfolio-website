@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import styles from './PaintProgress.module.css'
 
@@ -59,11 +60,11 @@ export default function PaintProgress({ progress, failed, onDone }) {
     return () => { cancelled = true; cancelAnimationFrame(animation) }
   }, [])
 
-  return <div className={styles.wrap}>
+  return <Localized>{(<div className={styles.wrap}>
     <div className={styles.sheet}>
       <span className={styles.title}>三生作品集</span>
       <div className={styles.host}><canvas ref={canvasRef} style={{ opacity: ready ? 1 : 0 }} aria-label="人物卡片逐帧上色动画" role="img" /></div>
     </div>
     <span className={styles.label} role="progressbar" aria-label="首页视频加载进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress ?? undefined}>{failed ? '视频加载失败，可直接进入作品' : progress === null ? '正在缓冲视频' : `${progress}%`}</span>
-  </div>
+  </div>)}</Localized>
 }

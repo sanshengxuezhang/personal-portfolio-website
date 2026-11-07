@@ -1,3 +1,5 @@
+import { LanguageToggle } from './i18n/Language'
+import { Localized } from './i18n/Language'
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { ThemeContext } from './hooks/ThemeContext'
 import './theme.css'
@@ -271,10 +273,10 @@ function App() {
     }, { waitFor: '[data-page="showcase"]', navTarget: 'WORK' })
   }
 
-  const themeEnabled = phase === 'showcase' || phase === 'detail' || (phase === 'section' && menuSection === 'PLAYGROUND')
+  const themeEnabled = !isMobile && (phase === 'showcase' || phase === 'detail' || (phase === 'section' && menuSection === 'PLAYGROUND'))
   const visibleTheme = themeEnabled ? theme : 'dark'
   return (
-    <ThemeContext.Provider value={visibleTheme}>
+    <Localized>{(<ThemeContext.Provider value={visibleTheme}>
     <ContactActiveContext.Provider value={badgeVisible}>
     <NavTransitionContext.Provider value={transitionNavItem}>
     <div
@@ -290,6 +292,7 @@ function App() {
       }}
     >
       {isMobile && (phase !== 'intro' || introReady) && <MobileHeader
+        showLanguageToggle={phase !== 'intro'}
         activeItem={phase === 'section' ? menuSection : 'WORK'}
         onHome={goHome}
         onBack={phase === 'detail' ? closeProject : phase === 'section' ? closeSection : undefined}
@@ -298,6 +301,7 @@ function App() {
         audioOn={audioOn}
         onToggleAudio={toggleAudio}
       />}
+      {!isMobile && phase !== 'intro' && <LanguageToggle />}
       {themeEnabled && <button className="theme-toggle" type="button" aria-label={theme === 'dark' ? '切换浅色主题' : '切换深色主题'} onClick={() => {
         const next = theme === 'dark' ? 'light' : 'dark'
         setTheme(next)
@@ -398,7 +402,7 @@ function App() {
     </div>
     </NavTransitionContext.Provider>
     </ContactActiveContext.Provider>
-    </ThemeContext.Provider>
+    </ThemeContext.Provider>)}</Localized>
   )
 }
 

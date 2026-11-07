@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { Component, useContext, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { ThemeContext } from '../../hooks/ThemeContext'
 import RobotPlaceholder from './RobotPlaceholder'
@@ -117,7 +118,7 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
   const retry = useCallback(() => setReloadKey((value) => value + 1), [])
 
   return (
-    <div className={`${styles.scene} ${className || ''}`} data-spline-active={active ? '1' : '0'} data-scene-ready={sceneReady ? '1' : '0'}>
+    <Localized>{(<div className={`${styles.scene} ${className || ''}`} data-spline-active={active ? '1' : '0'} data-scene-ready={sceneReady ? '1' : '0'}>
       {!sceneReady && <RobotPlaceholder />}
       {assetsFailed ? (
         <div className={styles.status} role="status">
@@ -148,6 +149,6 @@ export default function SplineScene({ scene, className, zoom = 1, active = true 
         </SceneBoundary>
         </div>
       )}
-    </div>
+    </div>)}</Localized>
   )
 }

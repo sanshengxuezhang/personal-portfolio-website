@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import items from '../PlaygroundPage/aiVideos.json'
 import styles from './AiVideoGallery.module.css'
@@ -26,7 +27,7 @@ export default function AiVideoGallery({ active, audioOn, onSetAudio }) {
     restoreMusic()
     setSelected(index)
   }
-  return <main className={styles.layout} aria-label="AI视频作品">
+  return <Localized>{(<main className={styles.layout} aria-label="AI视频作品">
     <div className={styles.frame}>
     <div className={`${styles.stage} ${item.width > item.height ? styles.wide : ''}`}
       style={{ '--video-ratio': `${item.width} / ${item.height}` }}>
@@ -47,5 +48,5 @@ export default function AiVideoGallery({ active, audioOn, onSetAudio }) {
         </button>)}
       </div>
     </aside>
-  </main>
+  </main>)}</Localized>
 }

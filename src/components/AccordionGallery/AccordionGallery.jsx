@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 'use client';
 
 import { useRef, useEffect, useState, useCallback } from 'react';
@@ -209,7 +210,7 @@ const AccordionGallery = ({
   };
 
   return (
-    <div
+    <Localized>{(<div
       ref={rootRef}
       className={`accordion-gallery${vertical ? ' accordion-gallery--vertical' : ''}${!grayscale ? ' accordion-gallery--color' : ''}${className ? ` ${className}` : ''}`}
       style={{
@@ -268,7 +269,7 @@ const AccordionGallery = ({
           </Tag>
         );
       })}
-    </div>
+    </div>)}</Localized>
   );
 };
 

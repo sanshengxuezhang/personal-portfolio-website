@@ -1,9 +1,10 @@
+import { Localized } from '../../i18n/Language'
 import styles from './BackButton.module.css'
 
 // 返回键公共控件：左箭头。视觉样式在 BackButton.module.css，位置由父级通过 className 注入。
 export default function BackButton({ className = '', onClick }) {
   return (
-    <button
+    <Localized>{(<button
       type="button"
       className={`${styles.button} ${className}`}
       onClick={onClick}
@@ -23,6 +24,6 @@ export default function BackButton({ className = '', onClick }) {
         <path d="M19 12H5" />
         <polyline points="12 19 5 12 12 5" />
       </svg>
-    </button>
+    </button>)}</Localized>
   )
 }

@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useRef, useState } from 'react'
 import styles from './TopBarControls.module.css'
 
@@ -30,42 +31,42 @@ export default function TopBarControls({ audioOn, onToggleAudio, audioClassName 
   }
 
   return (
-    <>
+    <Localized>{(<>
       <button
         type="button"
         className={`${styles.audioToggle} ${audioClassName}`}
+        data-audio-toggle=""
         onClick={onToggleAudio}
         aria-pressed={audioOn}
         title={audioOn ? '关闭音乐' : '开启音乐'}
       >
-        <span>Audio</span>
-        <span className={styles.audioState}>{audioOn ? 'On' : 'Off'}</span>
+        <svg className={styles.audioIcon} viewBox="0 0 24 24" aria-hidden="true" fill="none"
+          stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          {audioOn
+            ? <><path d="M15 9a4 4 0 0 1 0 6" /><path d="M18 6a8 8 0 0 1 0 12" /></>
+            : <path d="m16 9 5 6m0-6-5 6" />}
+        </svg>
+        <span lang="en" className={styles.audioState}>{audioOn ? 'On' : 'Off'}</span>
         {audioOn ? (
-          <svg
-            className={styles.audioIcon}
-            viewBox="0 0 18 12"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+          <svg className={styles.audioWave} viewBox="0 0 18 12" aria-hidden="true"
+            fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="1,6 5,2 9,10 13,4 17,6" />
           </svg>
         ) : (
-          <span className={styles.audioDash} aria-hidden="true">—</span>
+          <span className={styles.audioState} aria-hidden="true">—</span>
         )}
       </button>
       <button
         type="button"
         className={`${styles.email} ${emailClassName}`}
+        data-email-control=""
         onClick={copyEmail}
         title="点击复制邮箱"
       >
         {showCopyHint && <span className={styles.copyHint}>{copied ? '已复制' : '点击复制'}</span>}
         <span className={styles.emailText}>{copied && !showCopyHint ? '已复制' : EMAIL}</span>
       </button>
-    </>
+    </>)}</Localized>
   )
 }

@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import styles from './PocketFloat.module.css'
@@ -62,7 +63,7 @@ export default function PocketFloat({
   const hoverRot = items.map((_, i) => (rand(i, 4) < 0.5 ? -1 : 1) * 30)
 
   return (
-    <div
+    <Localized>{(<div
       ref={wrapRef}
       className={styles.wrap}
       style={{ width, height: openHeight }}
@@ -167,6 +168,6 @@ export default function PocketFloat({
           </motion.div>
         )
       })}
-    </div>
+    </div>)}</Localized>
   )
 }

@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { ThemeContext } from '../../hooks/ThemeContext'
 import TextOverlay from './TextOverlay'
@@ -183,7 +184,7 @@ export default function ProjectShowcase({ variant = 'desktop', initialIndex = nu
   const project = PROJECTS[activeIndex]
 
   return (
-    <section
+    <Localized>{(<section
       className={`${styles.container} ${isMobile ? styles.mobile : ''}`}
       data-page="showcase"
       data-mobile-work={isMobile ? '' : undefined}
@@ -220,6 +221,6 @@ export default function ProjectShowcase({ variant = 'desktop', initialIndex = nu
           onNavigate={onNavigate}
         />
       )}
-    </section>
+    </section>)}</Localized>
   )
 }

@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 "use client"
 
 import * as React from "react"
@@ -73,7 +74,7 @@ export const easeInOutQuint = (t: number): number => {
 
 /**
  * `object-fit: contain` expressed as a UV scale about the centre. Both factors
- * are >= 1: pixels outside the image become black rather than
+ * are >= 1: pixels outside the image become transparent rather than
  * stretching, whichever way the box is out of proportion.
  */
 export const containScale = (
@@ -155,7 +156,7 @@ float fbm(vec2 v) {
   return value;
 }
 
-// Fit the complete image inside the canvas; out-of-image samples stay black.
+// Transparent letterboxing lets the page background follow the current theme.
 vec2 containUV(vec2 uv, float imgAspect) {
   float canvasAspect = u_resolution.x / u_resolution.y;
   vec2 scale = (canvasAspect > imgAspect)
@@ -166,7 +167,7 @@ vec2 containUV(vec2 uv, float imgAspect) {
 
 vec4 sampleContained(sampler2D image, vec2 uv) {
   float inside = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
-  return vec4(texture2D(image, clamp(uv, 0.0, 1.0)).rgb * inside, 1.0);
+  return vec4(texture2D(image, clamp(uv, 0.0, 1.0)).rgb * inside, inside);
 }
 
 void main() {
@@ -360,7 +361,7 @@ export default function MorphGallery({
     request.current = null
 
     const gl =
-      canvas.getContext("webgl", { alpha: false, antialias: false }) ??
+      canvas.getContext("webgl", { alpha: true, antialias: false }) ??
       (canvas.getContext("experimental-webgl") as WebGLRenderingContext | null)
     if (!gl) {
       setFailed(true)
@@ -673,7 +674,7 @@ export default function MorphGallery({
   const arrowClass = "morph-gallery__arrow"
 
   return (
-    <section
+    <Localized>{(<section
       className={"morph-gallery " + (isMobile ? "morph-gallery--mobile " : "") + className}
       style={{ height }}
       role="region"
@@ -861,6 +862,6 @@ export default function MorphGallery({
         {" — "}
         {active + 1} of {items.length}
       </span>
-    </section>
+    </section>)}</Localized>
   )
 }

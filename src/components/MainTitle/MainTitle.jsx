@@ -5,9 +5,9 @@ import useMobileLayout from '../../hooks/useMobileLayout'
 
 export default function MainTitle() {
   const mobile = useMobileLayout()
-  if (mobile) return <div className={`${styles.title} ${styles.mobileTitle}`} data-title><span>PORTFOLIO</span><p>VISUAL DESIGN / SANSHENG</p></div>
+  if (mobile) return <div className={`${styles.title} ${styles.mobileTitle}`} data-title><span lang="en">PORTFOLIO</span><p>视觉设计</p></div>
   return (
-    <div className={styles.title} data-title>
+    <div className={styles.title} data-title lang="en" role="img" aria-label="PORTFOLIO">
       <div className={styles.entrance}>
         <Suspense fallback={null}>
         <ASCIIText

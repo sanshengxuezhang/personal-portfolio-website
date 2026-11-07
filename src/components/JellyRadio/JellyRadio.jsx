@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 'use client';
 
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -18,9 +19,9 @@ const spring = (k, m, bounce) => ({
 const Chip = forwardRef(function Chip({ mv, vertical, children, ...rest }, ref) {
   const transform = useTransform(() => `translate${vertical ? 'Y' : 'X'}(${mv.x.get()}px) scale(${mv.sx.get()}, ${mv.sy.get()})`);
   return (
-    <motion.button ref={ref} style={{ transform }} {...rest}>
+    <Localized>{(<motion.button ref={ref} style={{ transform }} {...rest}>
       {children}
-    </motion.button>
+    </motion.button>)}</Localized>
   );
 });
 
@@ -174,7 +175,7 @@ export default function JellyRadio({
   };
 
   return (
-    <div
+    <Localized>{(<div
       ref={groupRef}
       role="radiogroup"
       aria-orientation={orientation}
@@ -217,6 +218,6 @@ export default function JellyRadio({
           </span>
         </Chip>
       ))}
-    </div>
+    </div>)}</Localized>
   );
 }

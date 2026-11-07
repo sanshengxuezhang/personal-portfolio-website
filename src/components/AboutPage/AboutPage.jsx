@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useState } from 'react'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
 import NavMenu from '../NavMenu/NavMenu'
@@ -89,7 +90,7 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
   const [activeCard, setActiveCard] = useState(null) // 当前弹出的爱好卡片（{ image, alt }）
 
   return (
-    <section className={styles.page} data-page="about">
+    <Localized>{(<section className={styles.page} data-page="about">
       {/* 背景人物图：全屏铺满（不受内容 max-width 限制），置于文字下层，不拦截鼠标 */}
       <img className={styles.bg} src="/about-背景图.webp" alt="" aria-hidden="true" draggable={false} />
 
@@ -227,6 +228,6 @@ export default function AboutPage({ onBack, onHome, onNavigate, audioOn, onToggl
         closeLabel="Close"
         centerX="max(calc(32.6% - 116px), calc(13.7% - 40px + min(11.6cqw, 297px) + 150px))"
       />
-    </section>
+    </section>)}</Localized>
   )
 }

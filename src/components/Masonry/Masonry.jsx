@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -99,7 +100,7 @@ export default function Masonry({
   ].filter(Boolean).join(' ')
 
   return (
-    <div
+    <Localized>{(<div
       ref={containerRef}
       className={cls}
       style={{ height: containerHeight, '--hover-scale': hoverScale, '--zoom-scale': zoomScale }}
@@ -146,6 +147,6 @@ export default function Masonry({
           </a>
         )
       })}
-    </div>
+    </div>)}</Localized>
   )
 }

@@ -168,7 +168,7 @@
 .menu {
   position: absolute;
   left: calc(13.7% - 40px - 0.38em); /* -0.38em = 箭头 SVG 内部左侧留白(5/24×1.82em)，左移使箭头与下方导航栏左对齐 */
-  top: calc(5.8% - 30px + 0.787cqw); /* 中线对齐：0.787cqw = 返回键图标半高(0.865×1.82/2) */
+  top: var(--topbar-center);
   transform: translateY(-50%);
   font-size: 0.865cqw;
 }
@@ -176,16 +176,16 @@
 .audioToggle {
   position: absolute;
   left: calc(32.6% - 190px); /* 再左移 30px（原 -160px） */
-  top: calc(5.8% - 30px + 0.787cqw); /* 与返回键中线对齐 */
+  top: var(--topbar-center);
   transform: translateY(-50%);
-  font-size: 0.665cqw;
+  font-size: var(--topbar-label-size);
 }
 
 .email {
-  grid-column: 2;
-  grid-row: controls;
-  justify-self: end;
-  align-self: start;
+  position: absolute;
+  right: var(--work-safe);
+  top: var(--topbar-center);
+  transform: translateY(-50%);
   max-width: 100%;
   flex-wrap: wrap;
   justify-content: flex-end;

@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Masonry from '../Masonry/Masonry'
 import styles from './PhotoWall.module.css'
@@ -165,7 +166,7 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
   }
 
   return (
-    <div ref={pageRef} className={`${styles.root} ${showIntro ? '' : styles.noIntro} ${className}`}>
+    <Localized>{(<div ref={pageRef} className={`${styles.root} ${showIntro ? '' : styles.noIntro} ${className}`}>
       {showIntro && <aside className={styles.intro} aria-label="工作图片简介">
         <div className={styles.introHeading}>
           <h1>让产品质感可见，让品牌价值被理解。</h1>
@@ -239,6 +240,6 @@ export default function PhotoWall({ className = '', items = WALL_ITEMS, showIntr
           )}
         </div>
       )}
-    </div>
+    </div>)}</Localized>
   )
 }

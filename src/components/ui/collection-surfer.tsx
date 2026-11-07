@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 "use client"
 
 import { useRef } from 'react'
@@ -44,7 +45,7 @@ export function CollectionSurfer({ items = [], variant = 'magnetic', compact = f
   const copies = Array.from({ length: Math.ceil(14 / Math.max(items.length, 1)) + 3 }, (_, index) => index - 1)
 
   return (
-    <div ref={container} className={`${styles.root} ${compact ? styles.compact : ''} ${reducedMotion ? styles.reduced : ''}`}
+    <Localized>{(<div ref={container} className={`${styles.root} ${compact ? styles.compact : ''} ${reducedMotion ? styles.reduced : ''}`}
       tabIndex={0} role="region" aria-label="其他项目画廊，滚动浏览"
       onPointerMove={event => {
         if (event.pointerType !== 'mouse' || variant === 'simple' || reducedMotion) return
@@ -75,7 +76,7 @@ export function CollectionSurfer({ items = [], variant = 'magnetic', compact = f
         <p className={styles.hint}>点击查看项目 <span>·</span> {compact ? '上下滑动浏览' : '滚动浏览 / 悬停探索'}</p>
       </div>
       {!reducedMotion && items.length > 0 && <div className={styles.spacer} aria-hidden="true" />}
-    </div>
+    </div>)}</Localized>
   )
 }
 
@@ -104,12 +105,12 @@ function Card({ item, index, number, stepX, stepY, stepZ, mouseX, mouseY, progre
   })
 
   return (
-    <motion.button type="button" ref={ref} className={styles.card} aria-label={`查看${item.title}`} aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : 0} onClick={() => onSelect?.(item)} style={{ transform, opacity, transformStyle: 'preserve-3d' }}>
+    <Localized>{(<motion.button type="button" ref={ref} className={styles.card} aria-label={`查看${item.title}`} aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : 0} onClick={() => onSelect?.(item)} style={{ transform, opacity, transformStyle: 'preserve-3d' }}>
       <span className={styles.number}>{String(number).padStart(2, '0')}</span>
       <div className={styles.image}><img src={item.image} alt="" draggable={false} decoding="async" /></div>
       <div className={styles.shade} />
       <span className={styles.caption}><strong>{item.title}</strong>{item.subtitle && <span>{item.subtitle}</span>}</span>
-    </motion.button>
+    </motion.button>)}</Localized>
   )
 }
 

@@ -1,3 +1,5 @@
+import { LanguageToggle } from '../../i18n/Language'
+import { Localized } from '../../i18n/Language'
 import { useContext, useState } from 'react'
 import { ContactActiveContext } from '../NavMenu/NavMenu'
 import styles from './MobileHeader.module.css'
@@ -7,7 +9,7 @@ const warmContact = () => { import('../LanyardBadge/LanyardBadge').catch(() => {
 
 // 手机端顶栏：左侧双横线按钮（展开后变 ×）、中间品牌 logo、右侧音乐开关（子页面再加返回）。
 // 菜单默认收起，点双横线后在当前页浮出，四个项目按原设计的竖排排列。
-export default function MobileHeader({ activeItem = 'WORK', onHome, onBack, onWork, onNavigate, audioOn = false, onToggleAudio }) {
+export default function MobileHeader({ activeItem = 'WORK', onHome, onBack, onWork, onNavigate, audioOn = false, onToggleAudio, showLanguageToggle = true }) {
   const [open, setOpen] = useState(false)
   const contactActive = useContext(ContactActiveContext)
   const currentItem = contactActive ? 'CONTACT' : activeItem
@@ -23,7 +25,7 @@ export default function MobileHeader({ activeItem = 'WORK', onHome, onBack, onWo
   }
 
   return (
-    <>
+    <Localized>{(<>
       <header className={styles.header} data-mobile-header="">
         <button
           type="button"
@@ -69,6 +71,7 @@ export default function MobileHeader({ activeItem = 'WORK', onHome, onBack, onWo
 
       {open && (
         <div className={styles.sheet} data-mobile-menu="" onClick={close}>
+          {showLanguageToggle && <LanguageToggle className="language-toggle--mobile" />}
           <nav className={styles.nav} onClick={(e) => e.stopPropagation()}>
             {NAV_ITEMS.map((item) => (
               <a
@@ -87,6 +90,6 @@ export default function MobileHeader({ activeItem = 'WORK', onHome, onBack, onWo
           </nav>
         </div>
       )}
-    </>
+    </>)}</Localized>
   )
 }

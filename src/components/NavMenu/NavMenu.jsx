@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { createContext, useContext, useState } from 'react'
 import styles from './NavMenu.module.css'
 
@@ -21,7 +22,7 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
   const highlightedItem = focusedItem ?? currentItem
 
   return (
-    <nav
+    <Localized>{(<nav
       data-site-nav=""
       className={`${styles.menu} ${className}`}
       onMouseLeave={() => setHoveredItem(null)}
@@ -49,6 +50,6 @@ export default function NavMenu({ className = '', onNavigate, onWork, activeItem
           {item}
         </a>
       ))}
-    </nav>
+    </nav>)}</Localized>
   )
 }

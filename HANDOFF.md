@@ -1,5 +1,30 @@
 # 作品集进度交接
 
+## 中英切换与开场调整（2026-11-07，本节优先）
+- 中文导航最终为“精选项目、关于我、创意空间、联系我”；英文为 WORK / ABOUT / PLAYGROUND / CONTACT。英文画廊卡片文案已翻译，作品图保留原样。
+- 桌面语言按钮只显示目标语言 EN 或 CN，与音乐 On/Off 同字号；音乐保留喇叭、状态字和波形/短横线。顶部邮箱及控件以返回键为水平基准。Cases 与左侧小字保留英文。
+- 开场不显示语言按钮；进度标题“三生作品集”水平居中对齐动画矩形。视频上的 VISUAL DESIGNER、PORTFOLIO 保留英文，其余开场文案固定中文。进入作品后可继续切换语言。
+- 手机保持黑色，插画画廊留白跟随桌面主题。本轮无依赖变更；19 项 Node 测试及 1440/390px 开场浏览器检查通过。未做真实 iPhone/Safari 验收。
+- 下方标注“本地未提交”的小节为过程记录；正式部署验收结果另行补记。
+
+## EN/CN全界面语言切换（2026-11-07，本地未提交/未上线，本节优先）
+- 用户明确选择切换全部可编辑界面文案、作品图片保留原样。默认CN，中文四项导航为“精选项目、关于我、其他内容、联系我”，EN保留WORK/ABOUT/PLAYGROUND/CONTACT。桌面EN/CN位于主题按钮右侧；手机固定黑色继续有效，语言按钮放在展开菜单底部，避免挤占顶栏。
+- 新src/i18n/Language.jsx提供语言上下文、文本/可访问属性本地化和按钮，en.json集中332项英文译文。采用React渲染树适配器及Localized边界，转换显示文本、title/alt/aria-label/placeholder及Portal弹窗，保留路由枚举/data-nav、事件回调、表单值、React状态、图片路径与素材内容。中英文切换不重载当前页面，localStorage portfolio-language保存偏好；同步html lang/data-language与网页标题。新增文案需补充词典；备案编号、品牌图像与作品图内文字保持原样。
+- WORK项目简介/职责、About个人信息/技能/经历、PLAYGROUND介绍/分类/视频标题、作品详情/原图弹窗及加载/复制提示均接入。英文About单独调整文字断行/字号及工作经历安全边界，中文样式不受影响。其他项目标题位置查询改用稳定data-audio-toggle，避免依赖翻译后的音乐title。
+- App演示独立入口也包裹LanguageProvider；详情iframe首次带lang参数，后续通过同源且校验父窗口来源的postMessage同步语言，避免切语言重载演示或丢失当前页面。7个演示页英文文案及切回中文保留当前演示页验证通过。
+- 实际App独立Chromium：手机导航中文顺序正确；EN的WORK/About/PLAYGROUND及工作图片/视频制作/其他项目、桌面About逐页审计无未翻译中文（备案号除外），浏览器无pageerror；CN恢复个人信息通过。详情切EN保留当前项目及所有图片路径，桌面按钮与主题按钮不重叠，刷新后保留EN，手机无主题开关。原图Portal英文打开/关闭及CN恢复通过。英文About截图output/language-about-en.png，报告/转码工具夹具均output/留本机不提交。
+- 最终npm run build、19项Node测试与git diff --check通过。主项目package.json/package-lock未变；仅为本机源码整理在output/i18n-tools安装解析工具，不是运行依赖，不提交。此前一次Portal测试发现识别字段拼写问题，修正为React portal标识后重新通过。
+- 当前包含前一节手机固定黑色/插画浅色修正及本轮语言代码，全部仅本地，未提交推送或上线。下次同步务必包含新src/i18n目录、src/main.jsx/App.jsx、app-demo/main.jsx、相关组件/样式及本交接；排除output/与无用源素材。未做真实iPhone/Safari或全站低端GPU专项。
+
+
+## 手机端固定黑色及插画浅色画廊修正（2026-11-07，本地未提交/未上线，本节优先）
+- 用户要求手机端取消黑白切换并默认黑色：App的themeEnabled增加!isMobile，复用既有移动端断点（<=768px，或<=1024px且高度<=500px），移动端不渲染按钮且ThemeContext/data-theme均强制dark。桌面切换保留；桌面浅色缩至手机会显示黑色，恢复桌面保留原桌面主题选择。
+- 用户另反馈浅色插画区仍黑：MorphGallery根容器/手机预览背景继承--page-bg，WebGL画布启用alpha，shader图片外采样alpha为0，让留白透出#ECECEC；深色仍透出黑色，不重建GL上下文切主题。翻页按钮、缩略图选中框、焦点及滚动条使用--ink保证浅色可见。图片本身、缩放/点击原图/滚轮/转场逻辑未改；原图灯箱保持深色。
+- npm run build、19项Node测试及git diff --check通过。独立Chromium实际App手机WORK/详情/PLAYGROUND/其他项目及嵌套详情、横屏、768px边界、桌面浅色缩回手机等10项验证通过：手机dark/无切换按钮，桌面切换保留。首轮QA在轮播入场未结束时点击未命中，等入场稳定后重跑通过，未改轮播逻辑。
+- 插画5项浏览器检查通过：实际WebGL alpha:true，浅→深→浅截图留白像素分别[236,236,236]/[0,0,0]/[236,236,236]；切图后浅色留白正确；无WebGL回退容器背景#ECECEC。浅色箭头为深色、深色为白色。截图output/illustration-light-gallery.png，手机截图output/mobile-dark-only-preview.png，JSON/日志均在本机output/，不提交。
+- 当前仅本地3个应用文件及本交接变更，未提交推送或部署；下一次同步需包含App.jsx、morph-gallery.tsx、morph-gallery.css与本交接。依赖未变，无需npm ci；本机预览http://127.0.0.1:5174已启动。WebGL画布属性更换后旧预览页需刷新以重建画布。未做真实iPhone/Safari/低端GPU专项。下方正式站记录是上次已发布状态。
+
+
 ## PLAYGROUND浅色介绍修正已上线（2026-11-06，本节为最终状态）
 - 应用提交8c59bfc已推送origin/feature/project-showcase。浅色PLAYGROUND标题/介绍/技能文字纯黑；工作图片、视频制作、其他项目与嵌套详情的相关文本覆盖桌面及手机，Other Projects底色随主题#ECECEC，深色原颜色及图片上白色标识保持。正文文案、字号、布局和素材未改。
 - 已部署OSS sansheng-site：1554文件/1,729,176,942字节（1649.07MiB）；本次上传148文件、跳过1406文件，另外强制覆盖两个HTML并设不缓存。不删除旧对象，不改DNS/ECS/证书。双域6个CDN刷新对象全部Complete/100%。

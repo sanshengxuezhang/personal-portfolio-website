@@ -1,3 +1,5 @@
+import { LanguageProvider } from '../i18n/Language'
+import { Localized } from '../i18n/Language'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
@@ -14,8 +16,8 @@ const frequencies=['31','63','125','250','500','1K','2K','4K','8K','16K']
 const presets=[['默认',assets.eq.imgFrame49,[0,0,0,0,0,0,0,0,0,0]],['摇滚',assets.eq.imgFrame50,[5,4,2,-1,-2,0,2,4,5,4]],['流行',assets.eq.imgFrame51,[-1,1,3,4,3,1,0,-1,1,2]],['乡村',assets.eq.imgFrame52,[2,1,0,2,4,3,2,1,2,3]]]
 const features=[['EQ调节','eq','imgGroup2'],['氛围灯效控制','light','imgEntypoLightUp'],['矩阵灯光控制',null,'imgEntypoLightUp1'],['话筒音效','mic','imgGroup1'],['自然音源','nature','imgFluentSoundWaveCircle24Regular'],['更多',null,'imgGroup']]
 
-function Product({className='',src=device.img202581211}) {return <div className={`product ${className}`}><img src={src} alt="泛歌 H31 音箱"/></div>}
-function Icon({name}) {return <img className="navigation-icon" src={assets.icons[name]} alt=""/>}
+function Product({className='',src=device.img202581211}) {return <Localized>{(<div className={`product ${className}`}><img src={src} alt="泛歌 H31 音箱"/></div>)}</Localized>}
+function Icon({name}) {return <Localized>{(<img className="navigation-icon" src={assets.icons[name]} alt=""/>)}</Localized>}
 
 function OpeningGlow({position,src,reduced}) {
  const [route]=useState(()=>{
@@ -24,7 +26,7 @@ function OpeningGlow({position,src,reduced}) {
   const y=()=>top?-40+Math.random()*220:-160+Math.random()*220
   return {x:[0,x(),x()],y:[0,y(),y()]}
  })
- return <motion.img className={`launch-glow launch-glow-${position}`} src={src} alt="" animate={reduced?{x:0,y:0}:route} transition={{duration:2.4,ease:'easeInOut',times:[0,0.5,1]}}/>
+ return <Localized>{(<motion.img className={`launch-glow launch-glow-${position}`} src={src} alt="" animate={reduced?{x:0,y:0}:route} transition={{duration:2.4,ease:'easeInOut',times:[0,0.5,1]}}/>)}</Localized>
 }
 
 function Demo() {
@@ -60,7 +62,7 @@ function Demo() {
  const resetEq=()=>{setEq(Array(10).fill(0));setPreset('默认')}
  const pickColor=e=>{if(!lamp)return;const r=e.currentTarget.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*240-120,y=(e.clientY-r.top)/r.height*240-120;const length=Math.hypot(x,y);if(length>112){x*=112/length;y*=112/length}setColor({x:x+120,y:y+120,hue:(Math.atan2(y,x)*180/Math.PI+360)%360})}
  const onColorDown=e=>{e.currentTarget.setPointerCapture(e.pointerId);pickColor(e)}
- return <main className={`demo-stage ${new URLSearchParams(window.location.search).has('embed')?'is-embedded':new URLSearchParams(window.location.search).has('showcase')?'is-showcase':''}`} >
+ return <Localized>{(<main className={`demo-stage ${new URLSearchParams(window.location.search).has('embed')?'is-embedded':new URLSearchParams(window.location.search).has('showcase')?'is-showcase':''}`} >
   <header className="demo-brand"><span>VIAUCO</span><span>APP EXPERIENCE / 01</span></header>
   <aside className="demo-intro"><span className="eyebrow">泛歌音响 APP</span><h1>好声音，<br/>随心掌控。</h1><p>从连接到调节，<br/>在屏幕里体验你的声音。</p><nav aria-label="演示页面">{Object.entries(titles).map(([id,title],i)=><button key={id} className={screen===id?'selected':''} onClick={()=>go(id)}><span>0{i+1}</span>{title}<span>↗</span></button>)}</nav><small>交互演示 · 模拟设备连接与参数<br/>设备连接 · EQ · 灯效 · 话筒 · 自然音源</small></aside>
   <div className="phone-space" style={{width:456*scale,height:972*scale}}>
@@ -127,6 +129,6 @@ function Demo() {
    </div>
   </div>
   <aside className="demo-notes"><h2 className="showcase-title">App交互演示</h2><span className="eyebrow">LIVE PREVIEW</span><h2>{titles[screen]}</h2><p>{screen==='home'?'点击 H31 进入控制中心，或添加设备体验连接流程。':screen==='scan'?'扫描片刻后，点击连接进入设备控制。':screen==='device'?'选择 EQ、灯效、话筒或自然音源，体验声音控制。':screen==='mic'?'切换话筒模式，调节伴奏音量和消原声参数。':screen==='nature'?'点击场景试听对应音效，圆形封面可暂停。森林与雷雨为真实录音，其余为合成音效，每段10秒。':screen==='eq'?'选择预设，或拖动十段滑杆自定义音效。':`灯效${lamp?'已开启':'已关闭'} · ${mode} · 亮度 ${brightness}/10`}</p>{screen==='nature'&&natureTrack&&<label className="preview-volume">试听音量 {noise.volume}%<input aria-label="白噪音音量" type="range" min="0" max="100" value={noise.volume} onChange={e=>noise.setVolume(+e.target.value)}/></label>}<span className="note-line"/><p className="demo-disclaimer">按 Figma 原稿还原<br/>设备与话筒参数为模拟，不控制硬件<br/>鸟鸣与雷雨为实录，其余音效为合成</p><button className="restart" onClick={()=>{go('home');setOpening(true);setVocal(false);setAccompaniment(50);setMicMode('KTV模式');setNoiseKind('白噪音');noise.setVolume(25);setLamp(false);setMode('默认');setBrightness(1);setColor({x:120,y:120,hue:190});setCustomName('自定义音效');resetEq()}}>重新体验 ↺</button></aside>
- </main>
+ </main>)}</Localized>
 }
-createRoot(document.getElementById('app-demo-root')).render(<StrictMode><Demo/></StrictMode>)
+createRoot(document.getElementById('app-demo-root')).render(<StrictMode><LanguageProvider><Demo/></LanguageProvider></StrictMode>)

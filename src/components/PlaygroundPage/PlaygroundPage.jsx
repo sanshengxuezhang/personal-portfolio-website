@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import RobotPlaceholder from '../SplineScene/RobotPlaceholder'
 import SectionTopBar from '../SectionTopBar/SectionTopBar'
@@ -62,7 +63,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
     const page = pageRef.current
     const gallery = otherGalleryRef.current
     const nav = page?.querySelector('nav[data-site-nav]')
-    const audio = page?.querySelector('button[title="开启音乐"], button[title="关闭音乐"]')
+    const audio = page?.querySelector('button[data-audio-toggle]')
     if (!gallery || !nav || !audio) return
     const alignHeading = () => {
       const bounds = page.getBoundingClientRect()
@@ -128,7 +129,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
   }
 
   return (
-    <section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
+    <Localized>{(<section ref={pageRef} className={`${styles.page} ${isMobile ? styles.mobile : ''}`} data-page="playground">
       {!isMobile && <div className={styles.robot} style={{ visibility: active && !category ? 'visible' : 'hidden' }} inert={!active || !!category}>
         <Suspense fallback={<RobotPlaceholder />}>
           <SplineScene scene="/robot/scene.splinecode" zoom={1.65} active={sceneActive && !category} />
@@ -321,6 +322,6 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
           </div>
         </div>
       )}
-    </section>
+    </section>)}</Localized>
   )
 }

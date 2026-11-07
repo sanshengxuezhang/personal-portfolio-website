@@ -21,26 +21,27 @@
   align-items: baseline;
 }
 
-.audioState {
+.audioIcon {
+  display: block;
+  width: var(--topbar-icon-size, 23px);
+  height: var(--topbar-icon-size, 23px);
   color: rgb(var(--ink, 255,255,255));
+}
+
+.audioState,
+.audioWave {
+  color: rgb(var(--ink, 255,255,255));
+}
+
+.audioWave {
+  display: block;
+  width: 1.15em;
+  height: 1em;
 }
 
 .audioToggle:hover .audioState {
   text-decoration: underline;
-  text-decoration-color: rgba(var(--ink, 255,255,255), 0.6);
   text-underline-offset: 0.35em;
-}
-
-.audioIcon {
-  display: block;
-  width: 1.15em;
-  height: 1em;
-  color: rgb(var(--ink, 255,255,255));
-}
-
-.audioDash {
-  color: rgb(var(--ink, 255,255,255));
-  line-height: 1;
 }
 
 .copyHint {

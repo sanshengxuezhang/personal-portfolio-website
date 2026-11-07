@@ -1,3 +1,5 @@
+import { useLanguage } from '../../i18n/Language'
+import { Localized } from '../../i18n/Language'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import BackButton from '../BackButton/BackButton'
 import TopBarControls from '../TopBarControls/TopBarControls'
@@ -16,6 +18,9 @@ const CREDITS = [
 ]
 
 export default function ProjectDetail({ project, onBack, onHome, audioOn, onToggleAudio, onSetAudio, onNavigate, activeItem = 'WORK', mobileBackLabel }) {
+  const { language } = useLanguage()
+  const initialDemoLanguage = useRef(language)
+  useEffect(() => { demoFrameRef.current?.contentWindow?.postMessage({type:'portfolio-language',language}, window.location.origin) }, [language, project?.demoUrl])
   const credits = project?.credits ?? CREDITS
   const scrollRef = useRef(null)
   const railRef = useRef(null) // 缩略图轨道
@@ -201,7 +206,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
     : [project.image]
 
   return (
-    <section className={styles.container} ref={scrollRef} data-page="detail">
+    <Localized>{(<section className={styles.container} ref={scrollRef} data-page="detail">
       {/* 顶部栏：与主页面一致（返回键 + 音乐开关 + 邮箱）+ 左侧菜单 */}
       <header className={styles.header} data-desktop-header="">
         <BackButton className={styles.back} onClick={onBack} />
@@ -244,7 +249,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
           <div className={styles.thumbIndicator} ref={indicatorRef} />
         </aside>
         {/* 左侧职责标签：职责板块左侧，顶部对齐、右边缘对齐卡片右边 */}
-        {credits.length > 0 && <span className={styles.roleLabel}>Role</span>}
+        {credits.length > 0 && <span lang="en" className={styles.roleLabel}>Role</span>}
         {/* 左侧项目分工（菜单栏下方） */}
         <div className={styles.credits}>
           {credits.map(([role, name]) => (
@@ -261,7 +266,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
           所有视觉呈现一线上版本为准！
         </p>
         {/* 左侧滚动标签：底部对齐声明板块、右边缘对齐卡片右边 */}
-        <span className={styles.scrollLabel}>Scroll</span>
+        <span lang="en" className={styles.scrollLabel}>Scroll</span>
       </header>
 
       <main className={styles.body}>
@@ -277,7 +282,7 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
         </section>
         {project.demoUrl && (
           <section className={styles.appDemo} aria-label="泛歌 App 交互演示">
-            <iframe ref={demoFrameRef} src={`${project.demoUrl}?showcase=1`} title="泛歌 App 可交互演示" allow="autoplay" />
+            <iframe onLoad={() => demoFrameRef.current?.contentWindow?.postMessage({type:'portfolio-language',language}, window.location.origin)} ref={demoFrameRef} src={`${project.demoUrl}?showcase=1&lang=${initialDemoLanguage.current}`} title="泛歌 App 可交互演示" allow="autoplay" />
           </section>
         )}
         {project.video && (
@@ -352,6 +357,6 @@ export default function ProjectDetail({ project, onBack, onHome, audioOn, onTogg
           <img className={styles.zoomImage} src={zoomSrc} alt="详情图放大" draggable={false} />
         </div>
       )}
-    </section>
+    </section>)}</Localized>
   )
 }

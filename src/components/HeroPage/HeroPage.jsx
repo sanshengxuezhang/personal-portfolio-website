@@ -1,3 +1,4 @@
+import { ChineseCopy } from '../../i18n/Language'
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -121,14 +122,14 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
   }, [videoRef, titleScaleDone, ready, failed])
 
   return (
-    <main className={styles.hero}>
+    <ChineseCopy><main className={styles.hero} lang="zh-CN">
       <div ref={canvasRef} className={styles.canvas}>
         <BackgroundVideo videoRef={videoRef} />
         <div className={styles.overlay} aria-hidden="true" />
 
         {/* Hero content layer: fades out */}
         <div ref={contentRef} className={styles.content} style={{ visibility: ready ? 'visible' : 'hidden' }}>
-          <span ref={roleRef} className={styles.roleTitle}>VISUAL DESIGNER</span>
+          <span ref={roleRef} className={styles.roleTitle} lang="en">VISUAL DESIGNER</span>
           <TopBarControls
             audioOn={audioOn}
             onToggleAudio={onToggleAudio}
@@ -160,6 +161,6 @@ export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, on
         {failed && <button className={styles.enterFallback} onClick={onEnter}>进入作品 →</button>}
         {ready && splashHidden && <button className={styles.mobileEnter} onClick={onEnter} aria-label="进入作品"><span>上滑探索</span>进入作品 ↗</button>}
       </div>
-    </main>
+    </main></ChineseCopy>
   )
 }

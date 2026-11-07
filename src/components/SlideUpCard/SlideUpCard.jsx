@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import styles from './SlideUpCard.module.css'
@@ -14,7 +15,7 @@ export default function SlideUpCard({ open, onClose, image, alt = '', closeLabel
   }, [open])
 
   return (
-    <div style={{ display: 'contents', pointerEvents: open ? 'auto' : 'none' }}>
+    <Localized>{(<div style={{ display: 'contents', pointerEvents: open ? 'auto' : 'none' }}>
     <AnimatePresence>
       {open && (
         <motion.div
@@ -43,6 +44,6 @@ export default function SlideUpCard({ open, onClose, image, alt = '', closeLabel
         </motion.div>
       )}
     </AnimatePresence>
-    </div>
+    </div>)}</Localized>
   )
 }

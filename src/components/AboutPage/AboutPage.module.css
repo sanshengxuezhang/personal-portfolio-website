@@ -526,3 +526,19 @@
   .container { padding-left: var(--mobile-left, 16px); padding-right: var(--mobile-right, 16px); }
   .bg { left: var(--mobile-left, 16px); width: calc(100% - var(--mobile-left, 16px) - var(--mobile-right, 16px)); }
 }
+
+/* English copy needs natural wrapping within the existing portrait layout. */
+:global([data-language="en"]) .cardTitle { white-space: normal; }
+:global([data-language="en"]) .expCompany { white-space: normal; min-width: 0; }
+:global([data-language="en"]) .expPeriod { flex-shrink: 0; }
+@media (min-width: 769px) and (min-height: 501px), (min-width: 1025px) {
+  :global([data-language="en"]) .cardTitle { font-size: clamp(15px, 1.25cqw, 28px); }
+  :global([data-language="en"]) .personalLine,
+  :global([data-language="en"]) .skillItem,
+  :global([data-language="en"]) .aboutParagraph,
+  :global([data-language="en"]) .expDesc { font-size: clamp(12px, .83cqw, 16px); line-height: 1.5; }
+  :global([data-language="en"]) .cardPersonal,
+  :global([data-language="en"]) .cardSkills { padding-inline: min(1cqw, 24px); }
+  :global([data-language="en"]) .cardExp { right: max(24px, calc(15.4% - 240px)); }
+  :global([data-language="en"]) .expHeader { align-items: flex-start; }
+}

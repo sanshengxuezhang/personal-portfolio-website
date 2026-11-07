@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import TopBarControls from '../TopBarControls/TopBarControls'
 import BackButton from '../BackButton/BackButton'
 import NavMenu from '../NavMenu/NavMenu'
@@ -8,7 +9,7 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
   const project = projects[activeIndex]
 
   return (
-    <div className={styles.overlay}>
+    <Localized>{(<div className={styles.overlay}>
       {/* 顶部栏 */}
       <BackButton className={styles.menu} onClick={onBack} />
       <TopBarControls
@@ -30,10 +31,10 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
       />
 
       {/* 右上 Cases */}
-      <h1 className={styles.casesTitle}>Cases</h1>
+      <h1 lang="en" className={styles.casesTitle}>Cases</h1>
 
       {/* 左侧日期行：Launch 标签（卡片左边缘）+ 日期（左边缘与菜单导航对齐） */}
-      <span className={styles.dateLaunch}>WORK</span>
+      <span lang="en" className={styles.dateLaunch}>WORK</span>
       <span className={styles.date}>{project.date}</span>
 
       {/* 左下大序号 */}
@@ -48,7 +49,7 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
       </div>
 
       {/* 左下作品列表：Scroll 标签（卡片左边缘）+ 项目名称（左边缘与菜单导航对齐） */}
-      <span className={styles.scrollLabel}>Scroll</span>
+      <span lang="en" className={styles.scrollLabel}>Scroll</span>
       <ul className={styles.productList}>
         {projects.map((p, i) => (
           <li
@@ -60,6 +61,6 @@ export default function TextOverlay({ projects, activeIndex, onSelectProject, au
           </li>
         ))}
       </ul>
-    </div>
+    </div>)}</Localized>
   )
 }

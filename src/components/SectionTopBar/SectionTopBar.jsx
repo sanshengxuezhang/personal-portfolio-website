@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import CardSwap from '../CardSwap/CardSwap'
 import BackButton from '../BackButton/BackButton'
 import TopBarControls from '../TopBarControls/TopBarControls'
@@ -11,7 +12,7 @@ export default function SectionTopBar({ onBack, onHome, audioOn, onToggleAudio, 
   const mobile = useMobileLayout()
   if (mobile) return null
   return (
-    <header className={styles.header} data-desktop-header="">
+    <Localized>{(<header className={styles.header} data-desktop-header="">
       {/* 左上角卡片：滚轮驱动两卡 3D 循环换位；悬浮切黄色、单击返回 hero */}
       <CardSwap
         className={styles.card}
@@ -27,8 +28,8 @@ export default function SectionTopBar({ onBack, onHome, audioOn, onToggleAudio, 
         emailClassName={styles.email}
       />
       {/* 左侧标签：与主页面一致（Launch 垂直居中、Scroll 底部）；文案可由子页面覆盖 */}
-      <span className={styles.launch}>{leftLabel}</span>
-      <span className={styles.scroll}>Scroll</span>
-    </header>
+      <span lang="en" className={styles.launch}>{leftLabel}</span>
+      <span lang="en" className={styles.scroll}>Scroll</span>
+    </header>)}</Localized>
   )
 }

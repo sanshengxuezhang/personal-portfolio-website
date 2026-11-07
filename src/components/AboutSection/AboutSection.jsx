@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import styles from './AboutSection.module.css'
@@ -103,7 +104,7 @@ const AboutSection = forwardRef(function AboutSection({ visible = false, scrollO
   }, [visible])
 
   return (
-    <div ref={ref} className={styles.container}>
+    <Localized>{(<div ref={ref} className={styles.container}>
       <div ref={innerRef} className={styles.inner}>
 
         {/* ===== ABOUT ME ===== */}
@@ -133,7 +134,7 @@ const AboutSection = forwardRef(function AboutSection({ visible = false, scrollO
         </div>
 
       </div>
-    </div>
+    </div>)}</Localized>
   )
 })
 

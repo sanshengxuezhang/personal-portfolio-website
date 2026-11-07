@@ -1,3 +1,4 @@
+import { Localized } from '../../i18n/Language'
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, extend, useFrame } from '@react-three/fiber'
 import { Environment, Html, Lightformer, useGLTF, useTexture } from '@react-three/drei'
@@ -47,7 +48,7 @@ export default function LanyardBadge({ className = '', visible = false, active =
   }, [])
 
   return (
-    <>
+    <Localized>{(<>
     {visible && !ready && <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#aaa', pointerEvents: 'none' }}>正在准备工牌…</div>}
     <div ref={surfaceRef} style={{ opacity: 0 }} data-badge-running={running && active} className={className} aria-label="Interactive portfolio badge">
       <Canvas
@@ -97,7 +98,7 @@ export default function LanyardBadge({ className = '', visible = false, active =
         </Suspense>
       </Canvas>
     </div>
-    </>
+    </>)}</Localized>
   )
 }
 
@@ -398,7 +399,7 @@ function BadgeRig({ isMobile, visible, surfaceRef, onHidden, onReady }) {
   strapTexture.wrapT = THREE.RepeatWrapping
 
   return (
-    <>
+    <Localized>{(<>
       <group position={[0, 3.5, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
         <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
@@ -485,7 +486,7 @@ function BadgeRig({ isMobile, visible, surfaceRef, onHidden, onReady }) {
           lineWidth={1}
         />
       </mesh>
-    </>
+    </>)}</Localized>
   )
 }
 
