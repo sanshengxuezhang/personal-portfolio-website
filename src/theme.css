@@ -18,7 +18,7 @@
   background:linear-gradient(180deg,transparent 45%,rgba(6,0,16,.42) 100%),rgba(6,0,16,.10);
 }
 
-.language-toggle { position:fixed; z-index:81; right:calc(32.6% - 190px); top:var(--topbar-center); transform:translate(132px,-50%); display:flex; align-items:center; justify-content:center; gap:4px; min-width:60px; min-height:32px; padding:0 4px; border:0; background:none; color:rgb(var(--ink,255,255,255)); font:var(--topbar-label-size)/1.2 Arial,sans-serif; cursor:pointer; }
+.language-toggle { position:fixed; z-index:81; right:calc(32.6% - 190px); top:var(--topbar-center); transform:translate(132px,-50%); display:grid; place-items:center; min-width:60px; min-height:32px; padding:0 4px; border:0; background:none; color:rgb(var(--ink,255,255,255)); font:calc(var(--topbar-label-size) * .85)/1 Arial,sans-serif; cursor:pointer; }
 .language-toggle:hover { text-decoration:underline; text-underline-offset:7px; }
 .language-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .language-toggle--mobile { position:absolute; top:auto; right:20px; bottom:calc(30px + env(safe-area-inset-bottom,0px)); transform:none; min-height:44px; color:#fff; font-size:12px; }

@@ -12,7 +12,9 @@ const FRAMES = [
   "/卡片/开屏动画/卡片动画 (7).a1cfc2c5c33d.webp",
   "/卡片/开屏动画/卡片动画 (8).4872755ca295.webp",
   "/卡片/开屏动画/卡片动画 (9).53b5d47655b1.webp",
-  "/卡片/开屏动画/卡片动画 (10).8cc07e2c4dc4.webp"
+  "/卡片/开屏动画/卡片动画 (10).8cc07e2c4dc4.webp",
+  "/卡片/开屏动画/卡片动画 (11).4ddf08ad4e0d.webp",
+  "/卡片/开屏动画/卡片动画 (12).c48432167e36.webp"
 ]
 const DURATION = 2000
 
@@ -44,7 +46,7 @@ export default function PaintProgress({ progress, failed, onDone }) {
         const index = reduced ? images.length - 1 : Math.min(images.length - 1, Math.floor(shown * images.length))
         if (index !== lastFrame) {
           ctx.clearRect(0, 0, canvas.width, canvas.height)
-          ctx.drawImage(images[index], 0, 0)
+          ctx.drawImage(images[index], 0, 0, canvas.width, canvas.height)
           lastFrame = index
           setReady(true)
         }
