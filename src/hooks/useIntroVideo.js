@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 
 export const INTRO_VIDEO_URL = '/10月3日(8)-scrub-gop4.mp4'
+const MOBILE_INTRO_VIDEO_URL = '/intro-mobile-scrub-540p.mp4'
 
 // A complete local Blob avoids network seeks during wheel-driven playback.
 // Keep one URL for returning home; the browser releases it when the page closes.
-let cachedVideoUrl
+const cachedVideoUrls = new Map()
 
-export default function useIntroVideo(videoRef) {
+export default function useIntroVideo(videoRef, mobile = false) {
+  const source = mobile ? MOBILE_INTRO_VIDEO_URL : INTRO_VIDEO_URL
   const [status, setStatus] = useState({ progress: 0, ready: false, failed: false })
   useEffect(() => {
     const video = videoRef.current
@@ -21,9 +23,9 @@ export default function useIntroVideo(videoRef) {
       if (disposed || controller.signal.aborted) return
       controller.abort()
       window.clearTimeout(timeout)
-      if (assignedUrl && assignedUrl === cachedVideoUrl) {
+      if (assignedUrl && assignedUrl === cachedVideoUrls.get(source)) {
         URL.revokeObjectURL(cachedVideoUrl)
-        cachedVideoUrl = undefined
+        cachedVideoUrls.delete(source)
       }
       setStatus({ progress: null, ready: false, failed: true })
     }
@@ -39,13 +41,13 @@ export default function useIntroVideo(videoRef) {
     }
     video.addEventListener('loadeddata', decoded)
     video.addEventListener('error', fail)
-    pending(cachedVideoUrl ? 99 : 0)
+    pending(cachedVideoUrls.has(source) ? 99 : 0)
     armTimeout()
 
     async function load() {
       try {
-        if (!cachedVideoUrl) {
-          const response = await fetch(INTRO_VIDEO_URL, { signal: controller.signal })
+        if (!cachedVideoUrls.has(source)) {
+          const response = await fetch(source, { signal: controller.signal })
           if (!response.ok) throw new Error('Video download failed')
           const total = Number(response.headers.get('Content-Length'))
           pending(total > 0 ? 0 : null)
@@ -62,10 +64,10 @@ export default function useIntroVideo(videoRef) {
             pending(total > 0 ? Math.min(99, Math.floor(received / total * 100)) : null)
           }
           if (!received || (total > 0 && received !== total)) throw new Error('Incomplete video')
-          cachedVideoUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }))
+          cachedVideoUrls.set(source, URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' })))
         }
         if (disposed || controller.signal.aborted) return
-        assignedUrl = cachedVideoUrl
+        assignedUrl = cachedVideoUrls.get(source)
         pending(99)
         video.preload = 'auto'
         video.src = assignedUrl
@@ -86,6 +88,6 @@ export default function useIntroVideo(videoRef) {
       video.removeAttribute('src')
       video.load()
     }
-  }, [videoRef])
+  }, [videoRef, source])
   return status
 }

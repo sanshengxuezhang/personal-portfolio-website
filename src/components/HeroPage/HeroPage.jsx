@@ -16,8 +16,8 @@ const FADE_DURATION = 1          // seconds of video to fade hero content
 const TITLE_SCALE_BASE = 1
 const TITLE_SCALE_TARGET = 170 / 150  // 1.133 → 170px at 1920px canvas
 
-export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, onEnter }) {
-  const { progress, ready, failed } = useIntroVideo(videoRef)
+export default function HeroPage({ videoRef, audioOn, onToggleAudio, onReady, onEnter, mobile }) {
+  const { progress, ready, failed } = useIntroVideo(videoRef, mobile)
   const [minSplashDone, setMinSplashDone] = useState(false)
   const [splashHidden, setSplashHidden] = useState(false) // 画面淡出结束后才真正移除
   const [paintDone, setPaintDone] = useState(false) // 卡片帧播放完毕（或超时兜底）

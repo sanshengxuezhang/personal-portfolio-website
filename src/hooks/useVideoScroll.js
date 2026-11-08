@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 // 滚轮驱动背景视频逐帧 scrub。滚到结尾时调用一次 onEnd（用于切换到作品主界面），
 // 之后不再拦截滚轮事件（放行给轮播的 scroll controller）。
 // disabled：外部已离开 intro（如点击 WORK 直接进主界面）时，立即停止拦截滚轮。
-export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, disabled = false } = {}, resetKey = 0) {
+export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, disabled = false, mobile = false } = {}, resetKey = 0) {
   const endedRef = useRef(false)
   const onEndRef = useRef(onEnd)
   onEndRef.current = onEnd
@@ -65,6 +65,11 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
       }
       // 缓冲增长后自动把目标推进到已下载的位置
       targetTime = Math.min(desiredTime, bufferedEndAt(desiredTime))
+      // On phones, finish decoding the current seek before requesting another.
+      if (mobile && video.seeking) {
+        animating = false
+        return
+      }
       if (desiredTime >= video.duration - 0.01 && video.currentTime >= video.duration - 0.05) {
         animating = false
         finish()
@@ -75,8 +80,12 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
         animating = false // 等待缓冲；progress 事件会重新启动
         return
       }
-      video.currentTime = clamp(video.currentTime + diff * 0.12, 0, video.duration)
-      frame = requestAnimationFrame(tick)
+      const step = mobile
+        ? Math.sign(diff) * Math.min(Math.abs(diff), Math.max(1 / 30, Math.abs(diff) * 0.3))
+        : diff * 0.12
+      video.currentTime = clamp(video.currentTime + step, 0, video.duration)
+      if (mobile && video.seeking) animating = false
+      else frame = requestAnimationFrame(tick)
     }
 
     const pump = () => {
@@ -90,6 +99,7 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
       if (ready && desiredTime > video.currentTime + 0.001) pump()
     }
     video.addEventListener('progress', onProgress)
+    if (mobile) video.addEventListener('seeked', pump)
 
     const onWheel = (e) => {
       if (!ready || !video.duration) return
@@ -135,6 +145,7 @@ export default function useVideoScroll(videoRef, { onEnd, sensitivity = 0.005, d
       window.removeEventListener('touchcancel', onTouchEnd)
       video.removeEventListener('loadedmetadata', onReady)
       video.removeEventListener('progress', onProgress)
+      video.removeEventListener('seeked', pump)
     }
-  }, [videoRef, sensitivity, resetKey, disabled])
+  }, [videoRef, sensitivity, resetKey, disabled, mobile])
 }

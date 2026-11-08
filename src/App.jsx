@@ -131,6 +131,7 @@ function App() {
       // 滚动到结尾后同样走黑场过渡，等主界面首帧就绪再揭幕。
       onEnd: () => runTransition(() => setPhase('showcase'), { waitFor: '[data-page="showcase"]' }),
       disabled: phase !== 'intro' || !introReady,
+      mobile: isMobile,
     },
     introKey,
   )
@@ -319,7 +320,7 @@ function App() {
             pointerEvents: phase === 'showcase' ? 'none' : 'auto',
           }}
         >
-          <HeroPage videoRef={videoRef} audioOn={audioOn} onToggleAudio={toggleAudio} onReady={setIntroReady} onEnter={() => setPhase('showcase')} />
+          <HeroPage videoRef={videoRef} mobile={isMobile} audioOn={audioOn} onToggleAudio={toggleAudio} onReady={setIntroReady} onEnter={() => setPhase('showcase')} />
         </div>
       )}
 
