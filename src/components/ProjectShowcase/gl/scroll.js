@@ -74,7 +74,9 @@ export function createScrollController(element, config) {
   const onWheel = (e) => {
     if (inputLocked()) return;
     e.preventDefault();
-    state.target += e.deltaY * config.wheelStrength;
+    // 卡槽索引与列表顺序反向（见 scene.js 的 slotOfCard），正向滚动对应
+    // progress 减小，下一张列表项才会从下方升到中间。
+    state.target -= e.deltaY * config.wheelStrength;
     interrupt();
   };
 
@@ -95,7 +97,7 @@ export function createScrollController(element, config) {
     lastPointerY = e.clientY;
     // 手机端横滑和竖滑都能翻页：取位移更大的方向，横向以明显优势才算横滑。
     const delta = Math.abs(dx) > Math.abs(dy) * 1.3 ? dx : dy;
-    state.target -= delta * config.dragStrength;
+    state.target += delta * config.dragStrength;
     interrupt();
   };
 

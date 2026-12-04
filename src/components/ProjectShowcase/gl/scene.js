@@ -98,6 +98,18 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   let geometry = buildGeometry();
   const cards = [];
 
+  // 列表顺序与螺旋卡槽顺序解耦。项目 j 的第一份卡槽为 (N - j) % N，第二份再 +N：
+  // 数组顺序仍是列表顺序，但螺旋沿索引向下排列，第二项落在正面卡片的下一格。
+  const projectCount = IMAGES.length / 2;
+  const slotOfCard = (i) => {
+    const j = i % projectCount;
+    return (projectCount - j) % projectCount + (i >= projectCount ? projectCount : 0);
+  };
+  const cardOfSlot = (s) => {
+    const j = (projectCount - (s % projectCount)) % projectCount;
+    return j + (s >= projectCount ? projectCount : 0);
+  };
+
   function buildGeometry() {
     // Width segments let the vertex shader wrap the card around the cylinder.
     // Height segments are there purely for the horizontal bend — its falloff
@@ -129,7 +141,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
         uFogFar: { value: config.fogFar / scale },
         uFogStrength: { value: config.fogStrength },
         uProgress: { value: 0 },
-        uIndex: { value: index },
+        uIndex: { value: slotOfCard(index) },
         uCount: { value: IMAGES.length },
         uRadius: { value: config.radius },
         uPitch: { value: config.pitch },
@@ -218,7 +230,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   // 入场螺旋结束时要停在哪张卡。默认居中 index 0（停在 cards.length/2）；
   // 从详情页返回时传入 initialIndex，螺旋会转到并停在对应的卡片上。
   const restoreIndex = initialIndex != null ? initialIndex : null;
-  const entryTarget = restoreIndex != null ? restoreIndex - cards.length / 2 : cards.length / 2;
+  const entryTarget = restoreIndex != null ? slotOfCard(restoreIndex) - cards.length / 2 : cards.length / 2;
 
   // Fisher-Yates. Reshuffled on every run: a fixed order is legible after two
   // or three viewings and starts to read as a sequence being replayed rather
@@ -346,8 +358,9 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
   function focusCard(index) {
     const count = cards.length;
     // A card is centred when its slot equals half the count, and slot is
-    // mod(index - progress, count), so progress has to be index minus half.
-    const base = index - count / 2;
+    // mod(slotOfCard(index) - progress, count), so progress has to be that
+    // minus half.
+    const base = slotOfCard(index) - count / 2;
     // Which is true of infinitely many values a loop apart. Take the nearest to
     // where we already are, otherwise clicking a card just above the top of the
     // frame can unwind the whole helix to reach it the long way round.
@@ -439,7 +452,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
         : performance.now() - entryStart;
     const entryDone = entryElapsed > config.entryDuration + config.entryStagger * total;
 
-    const centred = (((Math.round(progress + total / 2) % total) + total) % total);
+    const centred = cardOfSlot((((Math.round(progress + total / 2) % total) + total) % total));
     if (entryDone && centred !== activeIndex) {
       activeIndex = centred;
       onActiveChange?.(activeIndex);
@@ -478,7 +491,7 @@ export function createCarousel(canvas, { onActiveChange, onCardClick, initialInd
     // are neighbours in the loop but sit at opposite ends of the frame, so
     // wrapping the distance would call them adjacent.
     const slotOf = (i) => {
-      const slot = (i - progress) % count;
+      const slot = (slotOfCard(i) - progress) % count;
       return slot < 0 ? slot + count : slot;
     };
     const hoveredSlot = anyHovered ? slotOf(hovered) : 0;
