@@ -4,12 +4,12 @@
 - 发布前核实：线上 2026-11-17 的部署（`assets/main-DB1FXZye.js`）包含一份从未提交的 V1 更新：`public/projects/v1/overseas/` 34 张长图与 34 张缩略图（38.5 MiB），以及 `src/data/projects.js` 中 V1 的「V1 海外视觉 / V1蓝牙音响海外项目 / 海外视觉适配提案」数据和 34 张 overseas 详情图。该更新已于 11-12 上传图片、11-17 上线，但不在 Git 历史中。
 - 若直接构建 `c3851b7` 会把 V1 退回旧的 25 张 `v1/detail`，因此先从线上回补 68 个文件并逐项核对字节数（68/68 一致），修改 `projects.js` V1 条目，提交 `2521b0a 同步线上 V1 海外视觉更新`。
 - K1 主页面封面替换为用户提供的 `E:\泛歌作品整理\K1\K1.png`（1600×800，全不透明 alpha）。转为无损 WebP（去除 alpha 通道）后 846,450 字节，文件名 `k1-1.89a9ec4481c1.webp`，更新引用并提交 `a19aed7`。
-- 主页面螺旋顺序由 `PROJECTS` 数组顺序决定。先将 TG01 移到数组首位、K1 顺延第二位，id 不变，提交 `f405e39`。第一次上线后发现螺旋索引向上增长，K1 出现在 TG01 上方；随后把 `config.pitch` 改为 `-1.27`，让索引沿螺旋向下增长，提交 `997a9c6`。最终 TG01 停在正面，K1 紧接在其下方，其余项目继续向下，与列表和滚动顺序一致。
-- 构建（最终）：内置 Node v24.14.0，发布集合 1572 文件 / 1682.26 MiB；`index.html` 引用 `assets/main-CjIRzcSi.js`，MD5 `EF2AE02B878809C4B04F1C49233ED184`；`assets/scene-CWc7KgRk.js` 内含 `pitch:-1.27`。构建会改写 `docs/runtime-assets-report.json`，已恢复。
-- 上传：`ossutil v1.7.19` + `deploy/oss-cdn/upload-to-oss.ps1 -Bucket sansheng-site`，未加 `-Delete`；Bucket 现为 3994 对象 / 2,073,697,009 字节。旧对象保留，包括 `k1-1.webp`、`k1-1.1b67fa6f39d7.webp` 与 `v1/detail/*`。
-- CDN：`sansheng.art` 与 `www.sansheng.art` 的 `/` 与 `/index.html` 已刷新（最终刷新任务 33949897923、33949897977）。
-- 验收：`verify-site.mjs` 两个域名各 13/13 通过；线上 index ETag 与本地 MD5 一致；手机视频 `/intro-mobile-scrub-540p.mp4` 返回 206；线上 bundle 中 `v1/overseas` 34 处、`v1/detail` 0 处；TG01 名称在 bundle 中位于 K1 之前；线上 `scene-CWc7KgRk.js` 返回 `pitch:-1.27`；新 K1 封面 200 且 846,450 字节。
-- 本地提交 `2521b0a`、`a19aed7`、`f405e39`、`997a9c6` 尚未推送远端；旧 `dist` 备份在 `.git/oss-release/dist-before-*`。
+- 主页面螺旋顺序由 `PROJECTS` 数组顺序决定。曾把 `config.pitch` 改为 `-1.27` 让索引向下增长（`997a9c6`），但该做法会把整个螺旋上下镜像，已撤销。最终保持 `pitch: 1.27`：TG01 在数组首位、停在正面；K1 移到数组末位，其第二个卡槽落在 TG01 正下方。提交 `f405e39`、`66851e9`。
+- 构建（最终）：内置 Node v24.14.0，发布集合 1572 文件 / 1682.26 MiB；`index.html` 引用 `assets/main-BTLUCKzc.js`，MD5 `2A7319D30F86987CFDFEA30A0B54F706`；`assets/scene-BmwGRyl_.js` 内含 `pitch:1.27`。构建会改写 `docs/runtime-assets-report.json`，已恢复。
+- 上传：`ossutil v1.7.19` + `deploy/oss-cdn/upload-to-oss.ps1 -Bucket sansheng-site`，未加 `-Delete`；Bucket 现为 4056 对象 / 2,078,670,334 字节。旧对象保留，包括 `k1-1.webp`、`k1-1.1b67fa6f39d7.webp` 与 `v1/detail/*`。
+- CDN：`sansheng.art` 与 `www.sansheng.art` 的 `/` 与 `/index.html` 已刷新（最终刷新任务 33949933447、33949933580）。
+- 验收：`verify-site.mjs` 两个域名各 13/13 通过；线上 index ETag 与本地 MD5 一致；手机视频 `/intro-mobile-scrub-540p.mp4` 返回 206；线上 bundle 中 `v1/overseas` 34 处、`v1/detail` 0 处；TG01 位于 H26 之前，K1 位于泛歌APP 之后（数组末位）；线上 `scene-BmwGRyl_.js` 返回 `pitch:1.27`；新 K1 封面 200 且 846,450 字节。
+- 本地提交 `2521b0a`、`a19aed7`、`f405e39`、`997a9c6`、`66851e9` 尚未推送远端；旧 `dist` 备份在 `.git/oss-release/dist-before-*`。
 
 ## 手机开屏滑动优化（2026-11-08）
 - 基于 b1fc02d 优化首页手机端视频滑动。新增 `public/intro-mobile-scrub-540p.mp4`，H.264 960×540、30 fps、GOP 3、无音轨，时长 11.566667 秒，3,998,108 字节。手机按现有布局判断选取此版本，桌面继续使用原 1920×1080、60 fps 视频。原视频保留。
