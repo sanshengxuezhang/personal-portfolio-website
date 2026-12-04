@@ -1,5 +1,16 @@
 # 作品集进度交接
 
+## 正式站发布：回补 V1 海外视觉、更换 K1 封面、TG01 置顶（2026-12-04）
+- 发布前核实：线上 2026-11-17 的部署（`assets/main-DB1FXZye.js`）包含一份从未提交的 V1 更新：`public/projects/v1/overseas/` 34 张长图与 34 张缩略图（38.5 MiB），以及 `src/data/projects.js` 中 V1 的「V1 海外视觉 / V1蓝牙音响海外项目 / 海外视觉适配提案」数据和 34 张 overseas 详情图。该更新已于 11-12 上传图片、11-17 上线，但不在 Git 历史中。
+- 若直接构建 `c3851b7` 会把 V1 退回旧的 25 张 `v1/detail`，因此先从线上回补 68 个文件并逐项核对字节数（68/68 一致），修改 `projects.js` V1 条目，提交 `2521b0a 同步线上 V1 海外视觉更新`。
+- K1 主页面封面替换为用户提供的 `E:\泛歌作品整理\K1\K1.png`（1600×800，全不透明 alpha）。转为无损 WebP（去除 alpha 通道）后 846,450 字节，文件名 `k1-1.89a9ec4481c1.webp`，更新引用并提交 `a19aed7`。
+- 主页面螺旋顺序由 `PROJECTS` 数组顺序决定，将 TG01 移到数组首位、K1 顺延第二位，id 不变，提交 `f405e39`。
+- 构建：内置 Node v24.14.0，发布集合 1572 文件 / 1682.26 MiB；`index.html` 引用 `assets/main-CC74Honu.js`，MD5 `F336C7F6F8903A27EF47F109866AC8B2`。构建会改写 `docs/runtime-assets-report.json`，已恢复。
+- 上传：`ossutil v1.7.19` + `deploy/oss-cdn/upload-to-oss.ps1 -Bucket sansheng-site`，未加 `-Delete`；Bucket 现为 3932 对象 / 2,068,723,683 字节。旧对象保留，包括 `k1-1.webp`、`k1-1.1b67fa6f39d7.webp` 与 `v1/detail/*`。
+- CDN：`sansheng.art` 与 `www.sansheng.art` 的 `/` 与 `/index.html` 已刷新（刷新任务 33949633764、33949633881）。
+- 验收：`verify-site.mjs` 两个域名各 13/13 通过；线上 index ETag 与本地 MD5 一致；手机视频 `/intro-mobile-scrub-540p.mp4` 返回 206；线上 bundle 中 `v1/overseas` 34 处、`v1/detail` 0 处；TG01 名称在 bundle 中位于 K1 之前；新 K1 封面 200 且 846,450 字节。
+- 本地提交 `2521b0a`、`a19aed7`、`f405e39` 尚未推送远端；旧 `dist` 备份在 `.git/oss-release/dist-before-*`。
+
 ## 手机开屏滑动优化（2026-11-08）
 - 基于 b1fc02d 优化首页手机端视频滑动。新增 `public/intro-mobile-scrub-540p.mp4`，H.264 960×540、30 fps、GOP 3、无音轨，时长 11.566667 秒，3,998,108 字节。手机按现有布局判断选取此版本，桌面继续使用原 1920×1080、60 fps 视频。原视频保留。
 - `useIntroVideo` 按视频路径分别缓存完整下载后的 Blob。`useVideoScroll` 在手机端等待当前 seek 完成再追赶最新目标，最小推进约一帧，减少连续请求打断解码。保留滑动快进、回退、进入作品及原有加载门槛。
