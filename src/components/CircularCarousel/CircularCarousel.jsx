@@ -204,6 +204,7 @@ const CircularCarousel = ({
   cornerRadius = 12,
   captions = false,
   film = false,
+  autoplayVideos = false,
   onChange,
   onItemClick,
   className = '',
@@ -336,6 +337,103 @@ const CircularCarousel = ({
   const listRef = useRef(list);
   listRef.current = list;
   const sourcesKey = incoming.map(item => item.src).join('|');
+  const videoSourcesKey = incoming.map(item => item.preview || '').join('|');
+  const videosRef = useRef(new Map());
+  const videoCanvasesRef = useRef(new Map());
+
+  // 每个视频只创建一次隐藏的 <video>，各切片用 canvas 从同一视频取帧，
+  // 避免按瓦片数量复制几十个 video 元素。
+  useEffect(() => {
+    if (!autoplayVideos) return;
+    const videos = new Map();
+    incomingRef.current.forEach(item => {
+      if (!item.preview || videos.has(item.preview)) return;
+      const video = document.createElement('video');
+      video.src = item.preview;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-hidden', 'true');
+      video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
+      document.body.appendChild(video);
+      const play = () => video.play().catch(() => {});
+      video.addEventListener('loadeddata', play, { once: true });
+      play();
+      videos.set(item.preview, video);
+    });
+    videosRef.current = videos;
+    return () => {
+      videos.forEach(video => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.remove();
+      });
+      videosRef.current = new Map();
+    };
+  }, [autoplayVideos, videoSourcesKey]);
+
+  // 约 30fps 把每张瓦片对应的视频切片画进自己的 canvas。
+  useEffect(() => {
+    if (!autoplayVideos) return;
+    let raf = 0;
+    let last = 0;
+    const draw = time => {
+      raf = requestAnimationFrame(draw);
+      if (document.hidden || time - last < 33) return;
+      last = time;
+      const videos = videosRef.current;
+      for (const [key, record] of videoCanvasesRef.current) {
+        if (!record.canvas.isConnected) {
+          videoCanvasesRef.current.delete(key);
+          continue;
+        }
+        const video = videos.get(record.videoKey);
+        if (!video || video.readyState < 2 || !video.videoWidth) continue;
+        const scale = Math.max(
+          record.boxWidth / video.videoWidth,
+          record.boxHeight / video.videoHeight
+        );
+        const padX = (record.boxWidth - video.videoWidth * scale) / 2;
+        const padY = (record.boxHeight - video.videoHeight * scale) / 2;
+        const ctx = record.canvas.getContext('2d');
+        if (!ctx) continue;
+        ctx.drawImage(
+          video,
+          (record.offset - padX) / scale,
+          -padY / scale,
+          record.sliceWidth / scale,
+          record.boxHeight / scale,
+          0,
+          0,
+          record.canvas.width,
+          record.canvas.height
+        );
+      }
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [autoplayVideos]);
+
+  const registerVideoCanvas = (videoKey, offset, sliceWidth, boxWidth, boxHeight) => element => {
+    if (!element) return;
+    const key = `${videoKey}|${offset}|${sliceWidth}|${boxWidth}`;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    element.width = Math.max(1, Math.round(sliceWidth * dpr));
+    element.height = Math.max(1, Math.round(boxHeight * dpr));
+    videoCanvasesRef.current.set(key, {
+      canvas: element,
+      videoKey,
+      offset,
+      sliceWidth,
+      boxWidth,
+      boxHeight
+    });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -879,6 +977,11 @@ const CircularCarousel = ({
         : { left: -offset, top: 0, width: cardW, height: cardH };
     const flip = axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)';
     const gone = leaving?.items[index];
+    // 只在正面、纵向圆柱切片上用 canvas 播放视频；背面继续用静态图，
+    // 让远侧卡片保持原有静态观感，也避免重复解码。
+    const useVideoTile = autoplayVideos && Boolean(item.preview) && !back && axis === 'y';
+    const videoBoxHeight = film ? cardH - filmBar * 2 : cardH;
+    const videoBoxTop = film ? filmBar : 0;
     return (
       <div
         key={`${back ? 'b' : 'f'}${tile.index}`}
@@ -904,6 +1007,13 @@ const CircularCarousel = ({
             decoding="async"
             style={photoStyle}
           />
+          {useVideoTile && (
+            <canvas
+              className="circular-carousel__photo"
+              ref={registerVideoCanvas(item.preview, offset, size, cardW, videoBoxHeight)}
+              style={{ left: 0, top: videoBoxTop, width: size, height: videoBoxHeight }}
+            />
+          )}
           {gone && (
             <img
               key={`leaving-${leaving.id}`}

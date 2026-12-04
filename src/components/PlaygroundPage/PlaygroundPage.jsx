@@ -30,16 +30,16 @@ const ILLUSTRATIONS = categoryImages['插画'].map((item) => ({ src: item.img, t
 //   video —— 网页版成片，public/视频/web/；原始 mp4 留在 public/视频/ 不参与发布
 // 新增作品：封面 PNG 放 public/视频/，转换脚本生成 webp 与卡片图，再在这里加一条。
 const TVC_WORKS = [
-  { id: 'f1', title: 'F1耳机', cover: '/Playground/TVC短视频/F1耳机-poster.webp', video: '/Playground/TVC短视频/F1耳机.mp4', planning: true },
-  { id: 'h22-1', title: 'H22-1', cover: '/视频/H22-1.webp', card: '/视频/cards/H22-1.webp', video: '/视频/web/H22-1.mp4' },
-  { id: 'h23-1', title: 'H23-1', cover: '/视频/H23-1.webp', card: '/视频/cards/H23-1.webp', video: '/视频/web/H23-1.mp4' },
-  { id: 'h32-1', title: 'H32-1', cover: '/视频/H32-1.webp', card: '/视频/cards/H32-1.webp', video: '/视频/web/H32-1.mp4' },
-  { id: 'k1-1', title: 'K1-1', cover: '/视频/K1-1.webp', card: '/视频/cards/K1-1.webp', video: '/视频/web/K1-1.mp4' },
-  { id: 'k1-2', title: 'K1-2', cover: '/视频/K1-2.webp', card: '/视频/cards/K1-2.webp', video: '/视频/web/K1-2.mp4' },
-  { id: 'k1-3', title: 'K1-3', cover: '/视频/K1-3.webp', card: '/视频/cards/K1-3.webp', video: '/视频/web/K1-3.mp4' },
-  { id: 'k1-4', title: 'K1-4', cover: '/视频/K1-4.webp', card: '/视频/cards/K1-4.webp', video: '/视频/web/K1-4.mp4' },
-  { id: 'tg01-1', title: 'TG01-1', cover: '/视频/TG01-1.webp', card: '/视频/cards/TG01-1.webp', video: '/视频/web/TG01-1.mp4' },
-  { id: 'tg01-2', title: 'TG01-2', cover: '/视频/TG01-2.webp', card: '/视频/cards/TG01-2.webp', video: '/视频/web/TG01-2.mp4' },
+  { id: 'f1', title: 'F1耳机', cover: '/Playground/TVC短视频/F1耳机-poster.webp', video: '/Playground/TVC短视频/F1耳机.mp4', preview: '/视频/preview/f1.mp4', planning: true },
+  { id: 'h22-1', title: 'H22-1', cover: '/视频/H22-1.webp', card: '/视频/cards/H22-1.webp', video: '/视频/web/H22-1.mp4', preview: '/视频/preview/h22-1.mp4' },
+  { id: 'h23-1', title: 'H23-1', cover: '/视频/H23-1.webp', card: '/视频/cards/H23-1.webp', video: '/视频/web/H23-1.mp4', preview: '/视频/preview/h23-1.mp4' },
+  { id: 'h32-1', title: 'H32-1', cover: '/视频/H32-1.webp', card: '/视频/cards/H32-1.webp', video: '/视频/web/H32-1.mp4', preview: '/视频/preview/h32-1.mp4' },
+  { id: 'k1-1', title: 'K1-1', cover: '/视频/K1-1.webp', card: '/视频/cards/K1-1.webp', video: '/视频/web/K1-1.mp4', preview: '/视频/preview/k1-1.mp4' },
+  { id: 'k1-2', title: 'K1-2', cover: '/视频/K1-2.webp', card: '/视频/cards/K1-2.webp', video: '/视频/web/K1-2.mp4', preview: '/视频/preview/k1-2.mp4' },
+  { id: 'k1-3', title: 'K1-3', cover: '/视频/K1-3.webp', card: '/视频/cards/K1-3.webp', video: '/视频/web/K1-3.mp4', preview: '/视频/preview/k1-3.mp4' },
+  { id: 'k1-4', title: 'K1-4', cover: '/视频/K1-4.webp', card: '/视频/cards/K1-4.webp', video: '/视频/web/K1-4.mp4', preview: '/视频/preview/k1-4.mp4' },
+  { id: 'tg01-1', title: 'TG01-1', cover: '/视频/TG01-1.webp', card: '/视频/cards/TG01-1.webp', video: '/视频/web/TG01-1.mp4', preview: '/视频/preview/tg01-1.mp4' },
+  { id: 'tg01-2', title: 'TG01-2', cover: '/视频/TG01-2.webp', card: '/视频/cards/TG01-2.webp', video: '/视频/web/TG01-2.mp4', preview: '/视频/preview/tg01-2.mp4' },
 ]
 
 const TVC_ITEMS = TVC_WORKS.map((work) => ({
@@ -235,6 +235,7 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
               depthFade={0.75}
               captions
               film
+              autoplayVideos
               onItemClick={(item) => {
                 if (!item.video) return
                 // F1 有详情页（封面 + 策划图），其余作品点卡片直接进播放
