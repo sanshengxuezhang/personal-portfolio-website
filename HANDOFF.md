@@ -1,5 +1,17 @@
 # 作品集进度交接
 
+## 圆环性能优化、高清预览、去胶片与 V3 视频封面（2026-12-04，本节优先）
+- 问题：上一节「视频制作圆环封面自动播放」上线后桌面端明显卡顿。自动化实测（1440×900 Chromium）：10 个隐藏 video 全部播放、81 个 canvas 以 30fps 重绘，3 秒仅 47 帧，平均 66.4ms（约 15fps），全部帧超过 34ms。
+- 性能方案（`CircularCarousel.jsx`）：只为当前居中卡片创建播放器，左右各一张仅预加载不解码，其余保持静态封面；只有当前卡片挂 canvas，绘制循环跳过非当前卡片；离开窗口立即暂停并释放解码器。改后线上实测：3 个 video（1 个播放）、9 个 canvas、3 秒 225 帧，平均 13.4ms，0 帧超过 34ms，无控制台报错。
+- 模糊修复：原预览片仅 432×324。按原配方（原片 1.0s 起截 5 秒、中心裁 4:3、无音轨）重制为原生裁切分辨率：竖屏源 1080×810，F1 1440×1080，TG01-1 960×720；10 个共约 11 MiB。与旧预览片逐帧 SSIM 0.93–0.96，确认构图与起止时间一致。线上 videoWidth 验证为 1080×810（F1 1440×1080）。画布 DPR 恢复 2，并开启 `imageSmoothingQuality='high'`。
+- 去胶片：`PlaygroundPage.jsx` 不再传 `film`，卡片改为普通圆角卡片，图片/视频铺满 4:3；线上 `.circular-carousel__film` 数量为 0。
+- V3 视频封面：用 `E:\泛歌作品整理\V3\V3.png`（1600×800）转 WebP q86，96,330 字节，文件 `public/projects/v3/viede/V3-video-cover.75c1de6fa790.webp`，更新 `projects.js` 的 `videoCover`。线上 bundle 新路径 1 处、旧路径 0 处；旧封面对象保留在 OSS。
+- CDN 刷新注意：中文路径必须用 percent-encoded URL（`/%E8%A7%86%E9%A2%91/...`）提交；用原始中文路径时任务显示 Complete 但缓存不失效。10 个预览片与 `runtime-assets.json` 已按编码路径刷新，双域生效。
+- 最终构建：内置 Node v24.14.0，发布集合 1582 文件 / 1692.51 MiB；`index.html` 引用 `assets/main-DHAGmK2a.js`。上传未加 `-Delete`；Bucket 现为 4441 对象 / 2,120,312,974 字节，旧对象全部保留。
+- 验收：`verify-site.mjs` 双域各 13/13；新 V3 封面返回 200、image/webp、96,330 字节；预览片新尺寸已生效（如 h22-1 714,739 字节）；圆环 3 video / 1 播放 / 9 canvas / 0 胶片元素。
+- 风险与待办：无头 Chromium 软件解码下高清预览约 35–44fps，真实显卡与真机观感待用户复核；若仍模糊可再提高预览分辨率，若卡顿可降到 864×648 或画布 DPR 1.5。
+- 本次改动文件：`CircularCarousel.jsx`、`PlaygroundPage.jsx`、`src/data/projects.js`、10 个 `public/视频/preview/*.mp4`、新增 V3 封面 WebP。`docs/runtime-assets-report.json` 构建后已恢复。本机此前 12 个未推送提交（V1 回补、K1 顺序、自动播放等）随本次一并推送。
+
 ## 视频制作圆环封面自动播放（2026-12-04）
 - 创意空间 → 视频制作：圆环卡片封面改为自动播放。为 10 个 TVC/短视频生成 432×324、5 秒、无音轨的轻量预览片，合计约 1.1 MiB，放在 `public/视频/preview/<id>.mp4`，已提交。
 - `CircularCarousel` 新增 `autoplayVideos`：每个作品只创建一个隐藏的 `<video>`，正面 8 个圆柱切片用 canvas 约 30fps 从同一预览片取帧绘制；背面继续用静态图；静态封面保留在 canvas 下方作为加载兜底。点击卡片仍播放原完整视频，未改动。

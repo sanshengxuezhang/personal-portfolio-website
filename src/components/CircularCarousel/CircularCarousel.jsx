@@ -338,18 +338,53 @@ const CircularCarousel = ({
   listRef.current = list;
   const sourcesKey = incoming.map(item => item.src).join('|');
   const videoSourcesKey = incoming.map(item => item.preview || '').join('|');
+  const activePreview = (list[active] || incoming[active])?.preview || '';
+  const activePreviewRef = useRef(activePreview);
+  activePreviewRef.current = activePreview;
   const videosRef = useRef(new Map());
   const videoCanvasesRef = useRef(new Map());
 
-  // 每个视频只创建一次隐藏的 <video>，各切片用 canvas 从同一视频取帧，
-  // 避免按瓦片数量复制几十个 video 元素。
+  // 只给当前居中的卡片创建播放器，相邻卡片仅预加载不解码。
+  // 之前为全部 10 张卡片各创建一个 <video> 同时播放，桌面端也会明显掉帧。
+  useEffect(() => {
+    if (!autoplayVideos) return undefined;
+    return () => {
+      videosRef.current.forEach(video => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.remove();
+      });
+      videosRef.current = new Map();
+    };
+  }, [autoplayVideos, videoSourcesKey]);
+
   useEffect(() => {
     if (!autoplayVideos) return;
-    const videos = new Map();
-    incomingRef.current.forEach(item => {
-      if (!item.preview || videos.has(item.preview)) return;
+    const items = listRef.current;
+    if (!items.length) return;
+    const count = items.length;
+    const index = ((active % count) + count) % count;
+    const wanted = new Set();
+    for (const delta of [-1, 0, 1]) {
+      const item = items[(index + delta + count) % count];
+      if (item?.preview) wanted.add(item.preview);
+    }
+    const videos = videosRef.current;
+    // 移出窗口的播放器：暂停并释放解码器
+    for (const [key, video] of videos) {
+      if (wanted.has(key)) continue;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+      videos.delete(key);
+    }
+    // 新进入窗口的播放器：先加载缓冲，不播放
+    for (const key of wanted) {
+      if (videos.has(key)) continue;
       const video = document.createElement('video');
-      video.src = item.preview;
+      video.src = key;
       video.muted = true;
       video.defaultMuted = true;
       video.loop = true;
@@ -360,22 +395,19 @@ const CircularCarousel = ({
       video.setAttribute('aria-hidden', 'true');
       video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
       document.body.appendChild(video);
-      const play = () => video.play().catch(() => {});
-      video.addEventListener('loadeddata', play, { once: true });
-      play();
-      videos.set(item.preview, video);
-    });
-    videosRef.current = videos;
-    return () => {
-      videos.forEach(video => {
+      videos.set(key, video);
+    }
+    // 只播放居中的那张
+    for (const [key, video] of videos) {
+      if (key !== activePreviewRef.current) {
         video.pause();
-        video.removeAttribute('src');
-        video.load();
-        video.remove();
-      });
-      videosRef.current = new Map();
-    };
-  }, [autoplayVideos, videoSourcesKey]);
+        continue;
+      }
+      const play = () => video.play().catch(() => {});
+      if (video.readyState >= 2) play();
+      else video.addEventListener('loadeddata', play, { once: true });
+    }
+  }, [autoplayVideos, active, videoSourcesKey, activePreview]);
 
   // 约 30fps 把每张瓦片对应的视频切片画进自己的 canvas。
   useEffect(() => {
@@ -387,7 +419,9 @@ const CircularCarousel = ({
       if (document.hidden || time - last < 33) return;
       last = time;
       const videos = videosRef.current;
+      const activeKey = activePreviewRef.current;
       for (const [key, record] of videoCanvasesRef.current) {
+        if (record.videoKey !== activeKey) continue;
         if (!record.canvas.isConnected) {
           videoCanvasesRef.current.delete(key);
           continue;
@@ -425,6 +459,11 @@ const CircularCarousel = ({
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     element.width = Math.max(1, Math.round(sliceWidth * dpr));
     element.height = Math.max(1, Math.round(boxHeight * dpr));
+    const ctx = element.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+    }
     videoCanvasesRef.current.set(key, {
       canvas: element,
       videoKey,
@@ -977,9 +1016,9 @@ const CircularCarousel = ({
         : { left: -offset, top: 0, width: cardW, height: cardH };
     const flip = axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)';
     const gone = leaving?.items[index];
-    // 只在正面、纵向圆柱切片上用 canvas 播放视频；背面继续用静态图，
-    // 让远侧卡片保持原有静态观感，也避免重复解码。
-    const useVideoTile = autoplayVideos && Boolean(item.preview) && !back && axis === 'y';
+    // 只有当前居中卡片的正面纵向切片用 canvas 播放视频；
+    // 其余卡片继续用静态封面，避免多路视频同时解码和逐帧重绘。
+    const useVideoTile = autoplayVideos && Boolean(item.preview) && !back && axis === 'y' && item.preview === activePreview;
     const videoBoxHeight = film ? cardH - filmBar * 2 : cardH;
     const videoBoxTop = film ? filmBar : 0;
     return (

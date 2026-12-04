@@ -174,7 +174,7 @@ export const PROJECTS = [
       '复古木质机身与金色网罩的双麦K歌音响，把HiFi音质、无线双麦与便携提手整合进家庭聚会和户外休闲场景。视觉以暖调生活实拍还原真实欢聚氛围，用材质细节建立品质信任，让音响从播放设备变成承载情绪的生活方式符号。',
     image: '/projects/v3.webp',
     video: '/projects/v3/viede/V3-web.mp4',
-    videoCover: '/projects/v3/viede/V3%20video%20cover.webp',
+    videoCover: '/projects/v3/viede/V3-video-cover.75c1de6fa790.webp',
     detailImages: [
       '/projects/v3/detail/01.webp',
       '/projects/v3/detail/acceptance.ae34b97fa904.webp',

@@ -234,7 +234,6 @@ export default function PlaygroundPage({ active = true, sceneActive = active, re
               pauseOnHover={false}
               depthFade={0.75}
               captions
-              film
               autoplayVideos
               onItemClick={(item) => {
                 if (!item.video) return
