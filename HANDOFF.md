@@ -1,5 +1,14 @@
 # 作品集进度交接
 
+## 清理未引用组件与过期素材（2026-12-04）
+- 删除 11 组未被任何入口或动态引用使用的组件：AboutSection、AstroZoom、CategoryCapsule、GooeyNav、GradientText、IconTicker、Particles、SplitText、TagButton、TextPressure，以及 `PaintProgress/paintEngine.js`；共 18 个源码文件，未改运行时逻辑。
+- 删除根目录调试与导出产物：3 张旧截图、`image.png`、`jimeng-2026-05-26-9727-补全两侧.png`、`figma-data.json`、`figma-help.txt`、`node-239-10.json`、`node-295-100.json`、`node-239-10.txt`、`node-136-13.json`、`mobile-preview.html`、`test-align.mjs`、`test-smooth.mjs`、`首页背景视频.mp4`、`Kaychuu - Midnight Rendezvous.mp3`、`头像/` 源图、`julilaoshi-design/`。
+- 删除已被替代的公开素材：旧 K1 封面 `k1-1.webp`、`k1-1.1b67fa6f39d7.webp`、`k1-1.89a9ec4481c1.webp`，旧 V3 封面 `V3 video cover.webp`，以及 `v1/detail` 25 张旧详情图（现用 `v1/overseas`）。
+- 合计 106 个跟踪文件，工作区减少约 81.4 MiB。
+- 验证：`node --test scripts/release-assets.test.mjs` 6 组通过；`git diff --check` 通过；生产构建 Exit 0，发布集合仍为 1582 文件 / 1692.51 MiB，入口仍 `assets/main-DHAGmK2a.js`，说明清理项都未进入发布集合。
+- 保留：`public/` 下约 2.6 GiB 构建未引用素材是刻意保留的源文件/母版，`release-assets.test.mjs` 明确要求部分原片留在仓库（如 `10月3日(8)-smooth.mp4`、`K1-7.12(2).mp4`、`V3 video_x264.mp4`、`bgm.mp3`），本轮未删。
+- 体积说明：普通删除只减小当前分支检出体积，不会减少 GitHub 历史包体（本机 `.git` pack 约 3.25 GiB）；要显著缩小仓库需重写历史并强推，风险高且与现有交接约束冲突，本轮未做。另本机 `.git/objects/pack` 存在大量孤儿 `.idx` 与 `tmp_pack_*` 垃圾，git 会告警，但不影响本次提交与推送。
+
 ## 圆环性能优化、高清预览、去胶片与 V3 视频封面（2026-12-04，本节优先）
 - 问题：上一节「视频制作圆环封面自动播放」上线后桌面端明显卡顿。自动化实测（1440×900 Chromium）：10 个隐藏 video 全部播放、81 个 canvas 以 30fps 重绘，3 秒仅 47 帧，平均 66.4ms（约 15fps），全部帧超过 34ms。
 - 性能方案（`CircularCarousel.jsx`）：只为当前居中卡片创建播放器，左右各一张仅预加载不解码，其余保持静态封面；只有当前卡片挂 canvas，绘制循环跳过非当前卡片；离开窗口立即暂停并释放解码器。改后线上实测：3 个 video（1 个播放）、9 个 canvas、3 秒 225 帧，平均 13.4ms，0 帧超过 34ms，无控制台报错。
