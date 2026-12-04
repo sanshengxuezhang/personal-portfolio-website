@@ -7,9 +7,7 @@ import { PROJECTS as PROJECTS_DATA } from "../../../data/projects.js";
 export const config = {
   // Helix
   radius: 3.8,
-  // 负值让索引沿螺旋向下增长：PROJECTS 第一位停在正面，后续项目依次出现在下方，
-  // 与列表和滚动顺序一致。正值为向上增长，会把第二位排到第一位的上方。
-  pitch: -1.27,
+  pitch: 1.27,
   // 每个项目重复两次形成螺旋卡槽，沿用现有间距。
   angleStep: 0.8,
   curve: 1.0,
